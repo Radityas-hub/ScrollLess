@@ -70,6 +70,8 @@ class ReminderOutcomeAdapter extends TypeAdapter<ReminderOutcome> {
         return ReminderOutcome.takenBreak;
       case 2:
         return ReminderOutcome.continued;
+      case 3:
+        return ReminderOutcome.demoSimulated;
       default:
         return ReminderOutcome.shown;
     }
@@ -84,6 +86,8 @@ class ReminderOutcomeAdapter extends TypeAdapter<ReminderOutcome> {
         writer.writeByte(1);
       case ReminderOutcome.continued:
         writer.writeByte(2);
+      case ReminderOutcome.demoSimulated:
+        writer.writeByte(3);
     }
   }
 

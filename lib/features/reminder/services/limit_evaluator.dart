@@ -79,6 +79,7 @@ Future<void> runBackgroundLimitCheck({
   required ReminderHistoryStore history,
   required DateTime now,
   NotifyLimitExceeded? notify,
+  ReminderOutcome outcome = ReminderOutcome.shown,
 }) async {
   final rules = await limitRuleRepository.getAll();
   if (rules.isEmpty) return;
@@ -107,6 +108,7 @@ Future<void> runBackgroundLimitCheck({
         notifiedAt: now,
         usageMinutes: pending.usageMinutes,
         limitMinutes: pending.limitMinutes,
+        outcome: outcome,
       ),
     );
     try {

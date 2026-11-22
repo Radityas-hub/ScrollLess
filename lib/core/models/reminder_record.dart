@@ -13,6 +13,10 @@ enum ReminderOutcome {
 
   @HiveField(2)
   continued,
+
+  /// Khusus simulasi DEMO_MODE. BUKAN pelanggaran nyata (Bab 9.1).
+  @HiveField(3)
+  demoSimulated,
 }
 
 /// Satu kejadian notifikasi reminder yang terkirim (owned modul reminder).

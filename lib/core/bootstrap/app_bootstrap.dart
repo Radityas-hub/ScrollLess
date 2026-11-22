@@ -1,10 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
+import 'package:scrollless/core/config/app_config.dart';
 import 'package:scrollless/core/models/limit_rule.dart';
 import 'package:scrollless/core/models/reminder_record.dart';
 import 'package:scrollless/core/models/violation.dart';
+import 'package:scrollless/core/repositories/limit_rule_repository.dart';
+import 'package:scrollless/core/repositories/usage_repository.dart';
 import 'package:scrollless/core/services/notification_service.dart';
+import 'package:scrollless/features/reminder/services/demo_repositories.dart';
 import 'package:scrollless/features/reminder/services/limit_evaluator.dart';
 import 'package:scrollless/features/reminder/services/reminder_history_store.dart';
 import 'package:scrollless/features/tracking/services/android_usage_repository.dart';
@@ -24,11 +28,23 @@ void callbackDispatcher() {
       // Eventual check (bukan timer presisi): komposisi concrete repository
       // dilakukan di sini; logika evaluasi murni ada di limit_evaluator.
       await NotificationService.instance.initialize();
+      // SATU-SATUNYA cabang demo di codebase (Bab 9.1, docs/architecture.md).
+      // Jangan tambah if (AppConfig.demoMode) di file lain.
+      const useDemo = AppConfig.demoMode;
+      final UsageRepository usageRepository = useDemo
+          ? DemoUsageRepository()
+          : AndroidUsageRepository();
+      final LimitRuleRepository limitRuleRepository = useDemo
+          ? DemoLimitRuleRepository()
+          : HiveLimitRuleRepository();
       await runBackgroundLimitCheck(
-        usageRepository: AndroidUsageRepository(),
-        limitRuleRepository: HiveLimitRuleRepository(),
+        usageRepository: usageRepository,
+        limitRuleRepository: limitRuleRepository,
         history: await ReminderHistoryStore.open(),
         now: DateTime.now(),
+        outcome: useDemo
+            ? ReminderOutcome.demoSimulated
+            : ReminderOutcome.shown,
       );
     }
     return true;
