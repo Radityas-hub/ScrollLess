@@ -25,6 +25,9 @@ class ReminderHistoryStore {
     return records;
   }
 
+  /// null bila belum pernah dikirim (dipakai guard idempotent R2).
+  ReminderRecord? getById(String id) => _box.get(id);
+
   /// Untuk testing/dev reset. Jangan dipakai di jalur produksi.
   Future<void> clear() => _box.clear();
 }

@@ -5,6 +5,10 @@ import 'package:scrollless/core/models/limit_rule.dart';
 import 'package:scrollless/core/models/reminder_record.dart';
 import 'package:scrollless/core/models/violation.dart';
 import 'package:scrollless/core/services/notification_service.dart';
+import 'package:scrollless/features/reminder/services/limit_evaluator.dart';
+import 'package:scrollless/features/reminder/services/reminder_history_store.dart';
+import 'package:scrollless/features/tracking/services/android_usage_repository.dart';
+import 'package:scrollless/features/tracking/services/hive_limit_rule_repository.dart';
 import 'package:workmanager/workmanager.dart';
 
 const backgroundLimitCheckTask = 'background-limit-check';
@@ -17,9 +21,15 @@ void callbackDispatcher() {
     _registerHiveAdapters();
 
     if (task == backgroundLimitCheckTask) {
-      // Integrate the tracking repository here once limit evaluation is ready.
-      // WorkManager is intentionally used as an eventual check, not a timer.
+      // Eventual check (bukan timer presisi): komposisi concrete repository
+      // dilakukan di sini; logika evaluasi murni ada di limit_evaluator.
       await NotificationService.instance.initialize();
+      await runBackgroundLimitCheck(
+        usageRepository: AndroidUsageRepository(),
+        limitRuleRepository: HiveLimitRuleRepository(),
+        history: await ReminderHistoryStore.open(),
+        now: DateTime.now(),
+      );
     }
     return true;
   });
