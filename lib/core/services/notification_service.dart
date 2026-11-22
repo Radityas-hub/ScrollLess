@@ -20,11 +20,29 @@ class NotificationService {
   }
 
   Future<bool> requestPermission() async {
-    final android = _plugin
-        .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin
-        >();
-    return await android?.requestNotificationsPermission() ?? false;
+    try {
+      final android = _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
+      return await android?.requestNotificationsPermission() ?? false;
+    } catch (_) {
+      // Plugin tak tersedia (mis. unit test): anggap belum diberi.
+      return false;
+    }
+  }
+
+  /// Status saat ini tanpa memicu dialog. false bila belum pernah diberi.
+  Future<bool> areNotificationsEnabled() async {
+    try {
+      final android = _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
+      return await android?.areNotificationsEnabled() ?? false;
+    } catch (_) {
+      return false;
+    }
   }
 
   Future<void> showLimitExceeded({

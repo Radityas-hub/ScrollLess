@@ -1,3 +1,4 @@
+import 'package:hive_ce/hive.dart';
 import 'package:scrollless/core/models/limit_rule.dart';
 import 'package:scrollless/core/models/reminder_record.dart';
 import 'package:scrollless/core/models/usage_snapshot.dart';
@@ -5,6 +6,11 @@ import 'package:scrollless/core/repositories/limit_rule_repository.dart';
 import 'package:scrollless/core/repositories/usage_repository.dart';
 import 'package:scrollless/core/services/notification_service.dart';
 import 'package:scrollless/features/reminder/services/reminder_history_store.dart';
+
+/// Nama Box + key metadata reminder (lastChecked). Box untyped:
+/// hanya String ISO-8601, tanpa adapter.
+const reminderMetaBoxName = 'reminder_meta';
+const lastCheckedKey = 'lastCheckedIso';
 
 /// Satu kandidat pengingat: rule yang terbukti terlampaui.
 class PendingReminder {
@@ -115,4 +121,7 @@ Future<void> runBackgroundLimitCheck({
       // Record sudah tersimpan → retry tidak akan spam.
     }
   }
+
+  final meta = await Hive.openBox(reminderMetaBoxName);
+  await meta.put(lastCheckedKey, now.toIso8601String());
 }
