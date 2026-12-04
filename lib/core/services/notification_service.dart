@@ -48,8 +48,10 @@ class NotificationService {
   Future<void> showLimitExceeded({
     required int id,
     required String appName,
+    required int usageMinutes,
     required int limitMinutes,
   }) async {
+    final overMinutes = usageMinutes - limitMinutes;
     const details = NotificationDetails(
       android: AndroidNotificationDetails(
         'screen_time_limit',
@@ -63,7 +65,9 @@ class NotificationService {
     await _plugin.show(
       id: id,
       title: 'Waktunya berhenti scrolling',
-      body: '$appName sudah melewati batas $limitMinutes menit.',
+      body:
+          '$appName sudah dipakai $usageMinutes menit, lewat $overMinutes '
+          'menit dari batas $limitMinutes menit.',
       notificationDetails: details,
       payload: appName,
     );

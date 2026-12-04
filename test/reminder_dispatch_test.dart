@@ -134,6 +134,8 @@ void main() {
     late Directory tempDir;
     late ReminderHistoryStore history;
     late List<String> notifiedApps;
+    int? lastUsage;
+    int? lastLimit;
 
     setUpAll(() async {
       tempDir = await Directory.systemTemp.createTemp('reminder_dispatch');
@@ -151,6 +153,8 @@ void main() {
       await history.clear();
       await (await Hive.openBox(reminderMetaBoxName)).clear();
       notifiedApps = [];
+      lastUsage = null;
+      lastLimit = null;
     });
 
     tearDownAll(() async {
@@ -161,9 +165,12 @@ void main() {
     Future<void> fakeNotify({
       required int id,
       required String appName,
+      required int usageMinutes,
       required int limitMinutes,
     }) async {
       notifiedApps.add(appName);
+      lastUsage = usageMinutes;
+      lastLimit = limitMinutes;
     }
 
     Future<void> runWith({
@@ -184,6 +191,13 @@ void main() {
 
       expect(notifiedApps, ['Instagram']);
       expect(history.listDesc(), hasLength(1));
+    });
+
+    test('notify menerima usage aktual dan limit', () async {
+      await runWith(rules: const [rule], usage: [snapshot(34)]);
+
+      expect(lastUsage, 34);
+      expect(lastLimit, 30);
     });
 
     test('run ulang hari sama → tidak notify lagi', () async {
@@ -241,6 +255,7 @@ void main() {
         Future<void> throwingNotify({
           required int id,
           required String appName,
+          required int usageMinutes,
           required int limitMinutes,
         }) async {
           throw StateError('notifikasi diblokir');
@@ -260,6 +275,41 @@ void main() {
         expect(history.listDesc(), hasLength(1));
       },
     );
+
+    test(
+      'izin notifikasi mati → tanpa record, lastChecked tetap ditulis',
+      () async {
+        await runBackgroundLimitCheck(
+          usageRepository: _FakeUsageRepository([snapshot(32)]),
+          limitRuleRepository: _FakeLimitRuleRepository(const [rule]),
+          history: history,
+          now: now,
+          notify: fakeNotify,
+          notificationsEnabled: false,
+        );
+
+        final meta = await Hive.openBox(reminderMetaBoxName);
+        expect(notifiedApps, isEmpty);
+        expect(history.listDesc(), isEmpty);
+        expect(meta.get(lastCheckedKey), now.toIso8601String());
+      },
+    );
+
+    test('izin dinyalakan lagi → cek berikutnya mengirim', () async {
+      await runBackgroundLimitCheck(
+        usageRepository: _FakeUsageRepository([snapshot(32)]),
+        limitRuleRepository: _FakeLimitRuleRepository(const [rule]),
+        history: history,
+        now: now,
+        notify: fakeNotify,
+        notificationsEnabled: false,
+      );
+
+      await runWith(rules: const [rule], usage: [snapshot(35)]);
+
+      expect(notifiedApps, ['Instagram']);
+      expect(history.listDesc(), hasLength(1));
+    });
 
     test('outcome demoSimulated tersimpan apa adanya', () async {
       await runBackgroundLimitCheck(
