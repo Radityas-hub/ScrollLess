@@ -28,6 +28,20 @@ class _FakeUsageRepository implements UsageRepository {
   }) async => snapshots;
 }
 
+class _ThrowingUsageRepository implements UsageRepository {
+  @override
+  Future<bool> hasUsagePermission() async => true;
+
+  @override
+  Future<void> requestUsagePermission() async {}
+
+  @override
+  Future<List<UsageSnapshot>> getUsage({
+    required DateTime start,
+    required DateTime end,
+  }) async => throw StateError('usage_stats tidak tersedia');
+}
+
 class _FakeLimitRuleRepository implements LimitRuleRepository {
   _FakeLimitRuleRepository(this.rules);
 
@@ -94,6 +108,26 @@ void main() {
       );
       expect(findOverLimits(rules: const [rule], usage: const []), isEmpty);
     });
+
+    test('dua aplikasi melewati limit → dua pending', () {
+      const tiktokRule = LimitRule(
+        packageName: 'com.zhiliaoapp.musically',
+        appName: 'TikTok',
+        dailyLimitMinutes: 20,
+      );
+      final tiktokUsage = UsageSnapshot(
+        packageName: 'com.zhiliaoapp.musically',
+        foregroundDuration: const Duration(minutes: 25),
+        capturedAt: now,
+      );
+
+      final pending = findOverLimits(
+        rules: const [rule, tiktokRule],
+        usage: [snapshot(32), tiktokUsage],
+      );
+
+      expect(pending.map((e) => e.appName), ['Instagram', 'TikTok']);
+    });
   });
 
   group('runBackgroundLimitCheck', () {
@@ -115,6 +149,7 @@ void main() {
 
     setUp(() async {
       await history.clear();
+      await (await Hive.openBox(reminderMetaBoxName)).clear();
       notifiedApps = [];
     });
 
@@ -164,6 +199,79 @@ void main() {
 
       expect(notifiedApps, isEmpty);
       expect(history.listDesc(), isEmpty);
+    });
+
+    test('sukses → lastCheckedIso ditulis', () async {
+      await runWith(rules: const [rule], usage: [snapshot(32)]);
+
+      final meta = await Hive.openBox(reminderMetaBoxName);
+      expect(meta.get(lastCheckedKey), now.toIso8601String());
+    });
+
+    test(
+      'rules kosong → berhenti awal, tanpa record dan tanpa lastChecked',
+      () async {
+        await runWith(rules: const [], usage: [snapshot(32)]);
+
+        final meta = await Hive.openBox(reminderMetaBoxName);
+        expect(notifiedApps, isEmpty);
+        expect(history.listDesc(), isEmpty);
+        expect(meta.get(lastCheckedKey), isNull);
+      },
+    );
+
+    test('gagal baca usage → skip diam-diam', () async {
+      await runBackgroundLimitCheck(
+        usageRepository: _ThrowingUsageRepository(),
+        limitRuleRepository: _FakeLimitRuleRepository(const [rule]),
+        history: history,
+        now: now,
+        notify: fakeNotify,
+      );
+
+      final meta = await Hive.openBox(reminderMetaBoxName);
+      expect(notifiedApps, isEmpty);
+      expect(history.listDesc(), isEmpty);
+      expect(meta.get(lastCheckedKey), isNull);
+    });
+
+    test(
+      'notifikasi gagal → record tetap tersimpan, run ulang tidak mencoba lagi',
+      () async {
+        Future<void> throwingNotify({
+          required int id,
+          required String appName,
+          required int limitMinutes,
+        }) async {
+          throw StateError('notifikasi diblokir');
+        }
+
+        await runBackgroundLimitCheck(
+          usageRepository: _FakeUsageRepository([snapshot(32)]),
+          limitRuleRepository: _FakeLimitRuleRepository(const [rule]),
+          history: history,
+          now: now,
+          notify: throwingNotify,
+        );
+        expect(history.listDesc(), hasLength(1));
+
+        await runWith(rules: const [rule], usage: [snapshot(40)]);
+        expect(notifiedApps, isEmpty);
+        expect(history.listDesc(), hasLength(1));
+      },
+    );
+
+    test('outcome demoSimulated tersimpan apa adanya', () async {
+      await runBackgroundLimitCheck(
+        usageRepository: _FakeUsageRepository([snapshot(32)]),
+        limitRuleRepository: _FakeLimitRuleRepository(const [rule]),
+        history: history,
+        now: now,
+        notify: fakeNotify,
+        outcome: ReminderOutcome.demoSimulated,
+      );
+
+      expect(history.listDesc().single.outcome, ReminderOutcome.demoSimulated);
     });
   });
 }
