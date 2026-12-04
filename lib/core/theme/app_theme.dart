@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 abstract class AppColors {
   static const actionPrimary = Color(0xFFC7EB80); // CTA, chip, pilihan aktif
-  static const textPrimary = Color(0xFF24364A); // teks utama, ikon, aksi inverse
+  static const textPrimary = Color(
+    0xFF24364A,
+  ); // teks utama, ikon, aksi inverse
   static const textSecondary = Color(0xFF687883); // deskripsi, metadata
   static const surfaceDefault = Color(0xFFFFFFFF); // kartu netral
   static const backgroundDefault = Color(0xFFFAF9F2); // latar mockup
@@ -61,22 +63,100 @@ abstract class AppShadows {
 abstract class AppTextStyles {
   static const font = 'Nunito';
 
-  static const display = TextStyle(fontFamily: font, fontSize: 44, height: 56 / 44, fontWeight: FontWeight.w900, color: AppColors.textPrimary);
-  static const headlineLarge = TextStyle(fontFamily: font, fontSize: 34, height: 40 / 34, fontWeight: FontWeight.w900, color: AppColors.textPrimary);
-  static const headlineMedium = TextStyle(fontFamily: font, fontSize: 32, height: 40 / 32, fontWeight: FontWeight.w900, color: AppColors.textPrimary);
-  static const headlineSmall = TextStyle(fontFamily: font, fontSize: 28, height: 36 / 28, fontWeight: FontWeight.w900, color: AppColors.textPrimary);
+  static const display = TextStyle(
+    fontFamily: font,
+    fontSize: 44,
+    height: 56 / 44,
+    fontWeight: FontWeight.w900,
+    color: AppColors.textPrimary,
+  );
+  static const headlineLarge = TextStyle(
+    fontFamily: font,
+    fontSize: 34,
+    height: 40 / 34,
+    fontWeight: FontWeight.w900,
+    color: AppColors.textPrimary,
+  );
+  static const headlineMedium = TextStyle(
+    fontFamily: font,
+    fontSize: 32,
+    height: 40 / 32,
+    fontWeight: FontWeight.w900,
+    color: AppColors.textPrimary,
+  );
+  static const headlineSmall = TextStyle(
+    fontFamily: font,
+    fontSize: 28,
+    height: 36 / 28,
+    fontWeight: FontWeight.w900,
+    color: AppColors.textPrimary,
+  );
 
-  static const titleLarge = TextStyle(fontFamily: font, fontSize: 20, height: 28 / 20, fontWeight: FontWeight.w900, color: AppColors.textPrimary);
-  static const titleSection = TextStyle(fontFamily: font, fontSize: 18, height: 24 / 18, fontWeight: FontWeight.w900, color: AppColors.textPrimary);
-  static const titleMedium = TextStyle(fontFamily: font, fontSize: 16, height: 24 / 16, fontWeight: FontWeight.w800, color: AppColors.textPrimary);
+  static const titleLarge = TextStyle(
+    fontFamily: font,
+    fontSize: 20,
+    height: 28 / 20,
+    fontWeight: FontWeight.w900,
+    color: AppColors.textPrimary,
+  );
+  static const titleSection = TextStyle(
+    fontFamily: font,
+    fontSize: 18,
+    height: 24 / 18,
+    fontWeight: FontWeight.w900,
+    color: AppColors.textPrimary,
+  );
+  static const titleMedium = TextStyle(
+    fontFamily: font,
+    fontSize: 16,
+    height: 24 / 16,
+    fontWeight: FontWeight.w800,
+    color: AppColors.textPrimary,
+  );
 
-  static const bodyLarge = TextStyle(fontFamily: font, fontSize: 16, height: 24 / 16, fontWeight: FontWeight.w600, color: AppColors.textPrimary);
-  static const bodyMedium = TextStyle(fontFamily: font, fontSize: 14, height: 20 / 14, fontWeight: FontWeight.w600, color: AppColors.textSecondary);
-  static const bodySmall = TextStyle(fontFamily: font, fontSize: 12, height: 16 / 12, fontWeight: FontWeight.w600, color: AppColors.textSecondary);
+  static const bodyLarge = TextStyle(
+    fontFamily: font,
+    fontSize: 16,
+    height: 24 / 16,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textPrimary,
+  );
+  static const bodyMedium = TextStyle(
+    fontFamily: font,
+    fontSize: 14,
+    height: 20 / 14,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textSecondary,
+  );
+  static const bodySmall = TextStyle(
+    fontFamily: font,
+    fontSize: 12,
+    height: 16 / 12,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textSecondary,
+  );
 
-  static const labelLarge = TextStyle(fontFamily: font, fontSize: 14, height: 20 / 14, fontWeight: FontWeight.w800, color: AppColors.textPrimary);
-  static const labelMedium = TextStyle(fontFamily: font, fontSize: 12, height: 16 / 12, fontWeight: FontWeight.w800, color: AppColors.textPrimary);
-  static const labelSmall = TextStyle(fontFamily: font, fontSize: 11, height: 16 / 11, fontWeight: FontWeight.w700, color: AppColors.textSecondary);
+  static const labelLarge = TextStyle(
+    fontFamily: font,
+    fontSize: 14,
+    height: 20 / 14,
+    fontWeight: FontWeight.w800,
+    color: AppColors.textPrimary,
+  );
+  static const labelMedium = TextStyle(
+    fontFamily: font,
+    fontSize: 12,
+    height: 16 / 12,
+    fontWeight: FontWeight.w800,
+    color: AppColors.textPrimary,
+  );
+  static const labelSmall = TextStyle(
+    fontFamily: font,
+    fontSize: 11,
+    height: 16 / 11,
+    fontWeight: FontWeight.w700,
+    color: AppColors.textSecondary,
+  );
 }
 
 class AppTheme {
@@ -144,14 +224,19 @@ class AppTheme {
       ),
       chipTheme: ChipThemeData(
         color: const WidgetStatePropertyAll(AppColors.surfaceStatus),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.pill)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.pill),
+        ),
         side: BorderSide.none,
         labelStyle: AppTextStyles.labelMedium,
       ),
       switchTheme: SwitchThemeData(
         thumbColor: const WidgetStatePropertyAll(AppColors.textPrimary),
-        trackColor: WidgetStateProperty.resolveWith((s) =>
-            s.contains(WidgetState.selected) ? AppColors.actionPrimary : AppColors.stepInactive),
+        trackColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected)
+              ? AppColors.actionPrimary
+              : AppColors.stepInactive,
+        ),
       ),
       navigationBarTheme: NavigationBarThemeData(
         height: AppSpacing.navBarHeight,
@@ -167,7 +252,9 @@ class AppTheme {
           foregroundColor: AppColors.textPrimary,
           textStyle: AppTextStyles.labelLarge,
           elevation: 0,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.pill)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.pill),
+          ),
         ),
       ),
     );
