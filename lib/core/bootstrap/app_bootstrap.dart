@@ -8,6 +8,7 @@ import 'package:scrollless/core/models/violation.dart';
 import 'package:scrollless/core/repositories/limit_rule_repository.dart';
 import 'package:scrollless/core/repositories/usage_repository.dart';
 import 'package:scrollless/core/services/notification_service.dart';
+import 'package:scrollless/features/reminder/services/background_task_service.dart';
 import 'package:scrollless/features/reminder/services/demo_repositories.dart';
 import 'package:scrollless/features/reminder/services/limit_evaluator.dart';
 import 'package:scrollless/features/reminder/services/reminder_history_store.dart';
@@ -61,6 +62,7 @@ class AppBootstrap {
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
       await NotificationService.instance.initialize();
       await Workmanager().initialize(callbackDispatcher);
+      await BackgroundTaskService.registerLimitCheck();
     }
   }
 }
