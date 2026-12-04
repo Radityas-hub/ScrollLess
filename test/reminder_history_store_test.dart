@@ -81,4 +81,35 @@ void main() {
     final list = store.listDesc();
     expect(list.map((e) => e.id), ['a:2026-11-22', 'a:2026-11-20']);
   });
+
+  test('getById null bila belum ada, terisi setelah save', () async {
+    const id = 'com.instagram.android:2026-11-22';
+    expect(store.getById(id), isNull);
+
+    await store.save(record(id: id, usageMinutes: 31));
+    expect(store.getById(id)?.usageMinutes, 31);
+  });
+
+  test('clear mengosongkan riwayat', () async {
+    await store.save(record(id: 'a:2026-11-22', usageMinutes: 31));
+    await store.clear();
+
+    expect(store.listDesc(), isEmpty);
+  });
+
+  test('outcome default adalah shown', () async {
+    await store.save(record(id: 'a:2026-11-22', usageMinutes: 31));
+
+    expect(store.listDesc().single.outcome, ReminderOutcome.shown);
+  });
+
+  test('idFor mem-pad bulan dan tanggal satu digit', () {
+    expect(
+      ReminderRecord.idFor(
+        packageName: 'com.tiktok',
+        date: DateTime(2026, 1, 5, 8),
+      ),
+      'com.tiktok:2026-01-05',
+    );
+  });
 }
