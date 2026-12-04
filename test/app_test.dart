@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scrollless/app.dart';
 import 'package:scrollless/core/models/usage_snapshot.dart';
 import 'package:scrollless/core/repositories/usage_repository.dart';
+import 'package:scrollless/core/services/notification_service.dart';
 import 'package:scrollless/features/tracking/providers/tracking_providers.dart';
 
 class FakeUsageRepository implements UsageRepository {
@@ -41,5 +42,28 @@ void main() {
     await tester.tap(find.byKey(const Key('progress-tab')));
     await tester.pumpAndSettle();
     expect(find.text('Progress'), findsWidgets);
+  });
+
+  testWidgets('tap notifikasi memilih tab Reminder', (tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          usageRepositoryProvider.overrideWithValue(FakeUsageRepository()),
+        ],
+        child: const ScrollLessApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    NavigationBar navigationBar() =>
+        tester.widget<NavigationBar>(find.byType(NavigationBar));
+
+    expect(navigationBar().selectedIndex, 0);
+
+    NotificationService.instance.tappedPayload.value = 'Instagram';
+    await tester.pumpAndSettle();
+
+    expect(navigationBar().selectedIndex, 1);
+    expect(NotificationService.instance.tappedPayload.value, isNull);
   });
 }
