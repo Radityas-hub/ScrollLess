@@ -99,6 +99,13 @@ abstract class AppTextStyles {
     fontWeight: FontWeight.w900,
     color: AppColors.textPrimary,
   );
+  static const wordmark = TextStyle(
+    fontFamily: font,
+    fontSize: 24,
+    height: 32 / 24,
+    fontWeight: FontWeight.w900,
+    color: AppColors.textPrimary,
+  );
   static const titleSection = TextStyle(
     fontFamily: font,
     fontSize: 18,

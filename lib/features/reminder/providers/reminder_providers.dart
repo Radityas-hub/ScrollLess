@@ -3,6 +3,7 @@ import 'package:hive_ce/hive.dart';
 import 'package:scrollless/core/models/reminder_record.dart';
 import 'package:scrollless/core/services/notification_service.dart';
 import 'package:scrollless/features/reminder/services/limit_evaluator.dart';
+import 'package:scrollless/features/reminder/services/notification_settings_opener.dart';
 import 'package:scrollless/features/reminder/services/reminder_history_store.dart';
 import 'package:scrollless/features/reminder/services/reminder_outcome_recorder.dart';
 
@@ -54,4 +55,9 @@ final notificationPermissionProvider =
 /// Dipakai pemanggil dialog over-limit untuk mencatat pilihan pengguna.
 final reminderOutcomeRecorderProvider = Provider<ReminderOutcomeRecorder>(
   (ref) => const ReminderOutcomeRecorder(),
+);
+
+/// Membuka Notification Settings aplikasi saat izin ditolak.
+final notificationSettingsOpenerProvider = Provider<NotificationSettingsOpener>(
+  (ref) => const AppSettingsNotificationOpener(),
 );
