@@ -42,6 +42,18 @@ class ReminderRecord {
     return '$packageName:$y-$m-$d';
   }
 
+  /// Salinan dengan outcome baru (dipakai saat pengguna memilih tombol dialog).
+  ReminderRecord copyWith({ReminderOutcome? outcome}) {
+    return ReminderRecord(
+      id: id,
+      packageName: packageName,
+      notifiedAt: notifiedAt,
+      usageMinutes: usageMinutes,
+      limitMinutes: limitMinutes,
+      outcome: outcome ?? this.outcome,
+    );
+  }
+
   @HiveField(0)
   final String id;
 

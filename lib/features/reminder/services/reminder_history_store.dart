@@ -28,6 +28,27 @@ class ReminderHistoryStore {
   /// null bila belum pernah dikirim (dipakai guard idempotent R2).
   ReminderRecord? getById(String id) => _box.get(id);
 
+  /// Ubah outcome record yang sudah ada. false bila record tidak ditemukan,
+  /// sehingga pilihan dialog tidak pernah membuat record baru.
+  Future<bool> updateOutcome(String id, ReminderOutcome outcome) async {
+    final existing = _box.get(id);
+    if (existing == null) return false;
+    await _box.put(id, existing.copyWith(outcome: outcome));
+    return true;
+  }
+
+  /// Versi berbasis package + tanggal (dipakai dialog over-limit).
+  Future<bool> updateOutcomeForDate({
+    required String packageName,
+    required DateTime date,
+    required ReminderOutcome outcome,
+  }) {
+    return updateOutcome(
+      ReminderRecord.idFor(packageName: packageName, date: date),
+      outcome,
+    );
+  }
+
   /// Untuk testing/dev reset. Jangan dipakai di jalur produksi.
   Future<void> clear() => _box.clear();
 }
