@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scrollless/app.dart';
+import 'package:scrollless/core/models/reminder_record.dart';
 import 'package:scrollless/core/models/usage_snapshot.dart';
 import 'package:scrollless/core/repositories/usage_repository.dart';
+import 'package:scrollless/core/services/notification_service.dart';
+import 'package:scrollless/features/reminder/providers/reminder_providers.dart';
 import 'package:scrollless/features/tracking/providers/tracking_providers.dart';
 
 class FakeUsageRepository implements UsageRepository {
@@ -26,6 +29,9 @@ void main() {
       ProviderScope(
         overrides: [
           usageRepositoryProvider.overrideWithValue(FakeUsageRepository()),
+          historyListProvider.overrideWith(
+            (ref) async => const <ReminderRecord>[],
+          ),
         ],
         child: const ScrollLessApp(),
       ),
@@ -41,5 +47,52 @@ void main() {
     await tester.tap(find.byKey(const Key('progress-tab')));
     await tester.pumpAndSettle();
     expect(find.text('Progress'), findsWidgets);
+  });
+
+  testWidgets('tap notifikasi memilih tab Reminder', (tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          usageRepositoryProvider.overrideWithValue(FakeUsageRepository()),
+          historyListProvider.overrideWith(
+            (ref) async => const <ReminderRecord>[],
+          ),
+        ],
+        child: const ScrollLessApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    NavigationBar navigationBar() =>
+        tester.widget<NavigationBar>(find.byType(NavigationBar));
+
+    expect(navigationBar().selectedIndex, 0);
+
+    NotificationService.instance.tappedPayload.value = 'Instagram';
+    await tester.pumpAndSettle();
+
+    expect(navigationBar().selectedIndex, 1);
+    expect(NotificationService.instance.tappedPayload.value, isNull);
+  });
+
+  testWidgets('Edit Limit membuka Set Daily Limit', (tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          usageRepositoryProvider.overrideWithValue(FakeUsageRepository()),
+          historyListProvider.overrideWith(
+            (ref) async => const <ReminderRecord>[],
+          ),
+        ],
+        child: const ScrollLessApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Edit Limit').first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Set Daily Limit'), findsOneWidget);
+    expect(find.text('A gentle nudge'), findsOneWidget);
   });
 }

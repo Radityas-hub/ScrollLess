@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:scrollless/core/config/app_config.dart';
 import 'package:scrollless/core/constants/tracked_apps.dart';
 import 'package:scrollless/features/tracking/providers/tracking_providers.dart';
+import 'package:scrollless/features/tracking/screens/set_daily_limit_screen.dart';
 import 'package:scrollless/shared/widgets/section_card.dart';
 
 class TrackingScreen extends ConsumerWidget {
@@ -67,8 +68,18 @@ class TrackingScreen extends ConsumerWidget {
                   contentPadding: EdgeInsets.zero,
                   leading: const CircleAvatar(child: Icon(Icons.phone_android)),
                   title: Text(app.name),
-                  subtitle: Text(app.packageName),
-                  trailing: const Text('30 menit'),
+                  subtitle: Text('${app.packageName} · 30 menit'),
+                  trailing: TextButton(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => SetDailyLimitScreen(
+                          appName: app.name,
+                          packageName: app.packageName,
+                        ),
+                      ),
+                    ),
+                    child: const Text('Edit Limit'),
+                  ),
                 ),
             ],
           ),

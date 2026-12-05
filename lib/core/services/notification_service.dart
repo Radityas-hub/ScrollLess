@@ -1,9 +1,14 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 class NotificationService {
   NotificationService._();
 
   static final instance = NotificationService._();
+
+  /// Payload notifikasi yang terakhir diketuk. Didengar HomeScreen untuk
+  /// memindahkan tab (lihat issue #13).
+  final ValueNotifier<String?> tappedPayload = ValueNotifier<String?>(null);
 
   final FlutterLocalNotificationsPlugin _plugin =
       FlutterLocalNotificationsPlugin();
@@ -15,7 +20,19 @@ class NotificationService {
     const settings = InitializationSettings(
       android: AndroidInitializationSettings('@mipmap/ic_launcher'),
     );
-    await _plugin.initialize(settings: settings);
+    await _plugin.initialize(
+      settings: settings,
+      onDidReceiveNotificationResponse: (response) {
+        tappedPayload.value = response.payload;
+      },
+    );
+
+    // Kasus app mati lalu dibuka dari notifikasi.
+    final launchDetails = await _plugin.getNotificationAppLaunchDetails();
+    if (launchDetails?.didNotificationLaunchApp ?? false) {
+      tappedPayload.value = launchDetails?.notificationResponse?.payload;
+    }
+
     _initialized = true;
   }
 
@@ -48,8 +65,10 @@ class NotificationService {
   Future<void> showLimitExceeded({
     required int id,
     required String appName,
+    required int usageMinutes,
     required int limitMinutes,
   }) async {
+    final overMinutes = usageMinutes - limitMinutes;
     const details = NotificationDetails(
       android: AndroidNotificationDetails(
         'screen_time_limit',
@@ -63,7 +82,9 @@ class NotificationService {
     await _plugin.show(
       id: id,
       title: 'Waktunya berhenti scrolling',
-      body: '$appName sudah melewati batas $limitMinutes menit.',
+      body:
+          '$appName sudah dipakai $usageMinutes menit, lewat $overMinutes '
+          'menit dari batas $limitMinutes menit.',
       notificationDetails: details,
       payload: appName,
     );
