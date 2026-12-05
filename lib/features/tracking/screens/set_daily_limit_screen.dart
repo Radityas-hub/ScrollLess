@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:scrollless/core/services/notification_service.dart';
 import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/features/reminder/widgets/gentle_nudge_card.dart';
 import 'package:scrollless/features/reminder/widgets/limit_reached_dialog.dart';
@@ -13,11 +14,15 @@ class SetDailyLimitScreen extends StatelessWidget {
     required this.appName,
     required this.packageName,
     this.limitMinutes = 30,
+    this.onTestNotification,
   });
 
   final String appName;
   final String packageName;
   final int limitMinutes;
+
+  /// Hook untuk widget test; produksi memakai NotificationService.
+  final Future<void> Function()? onTestNotification;
 
   @override
   Widget build(BuildContext context) {
@@ -51,22 +56,51 @@ class SetDailyLimitScreen extends StatelessWidget {
           const SizedBox(height: AppSpacing.s24),
           GentleNudgeCard(appName: appName, limitMinutes: limitMinutes),
           const SizedBox(height: AppSpacing.s16),
-          SizedBox(
-            width: double.infinity,
-            child: OutlinedButton.icon(
-              onPressed: () => _showBlockPreview(context),
-              icon: const Icon(Icons.visibility_outlined, size: AppSpacing.s24),
-              label: const Text('Preview Popup'),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.textPrimary,
-                side: const BorderSide(color: AppColors.borderDefault),
-                minimumSize: const Size(double.infinity, AppSpacing.ctaHeight),
-                textStyle: AppTextStyles.labelLarge,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppRadius.pill),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: () => _showBlockPreview(context),
+                  icon: const Icon(Icons.visibility_outlined, size: 18),
+                  label: const Text('Preview'),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.textPrimary,
+                    side: const BorderSide(color: AppColors.borderDefault),
+                    minimumSize: const Size(0, 44),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.s12,
+                    ),
+                    textStyle: AppTextStyles.labelMedium,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                    ),
+                  ),
                 ),
               ),
-            ),
+              const SizedBox(width: AppSpacing.s12),
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: _sendTestNotification,
+                  icon: const Icon(
+                    Icons.notifications_active_outlined,
+                    size: 18,
+                  ),
+                  label: const Text('Test Notif'),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.textPrimary,
+                    side: const BorderSide(color: AppColors.borderDefault),
+                    minimumSize: const Size(0, 44),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.s12,
+                    ),
+                    textStyle: AppTextStyles.labelMedium,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -82,6 +116,28 @@ class SetDailyLimitScreen extends StatelessWidget {
         limitMinutes: limitMinutes,
         isPreview: true,
       ),
+    );
+  }
+
+  Future<void> _sendTestNotification() async {
+    if (onTestNotification != null) {
+      await onTestNotification!();
+      return;
+    }
+
+    final service = NotificationService.instance;
+    if (!await service.areNotificationsEnabled()) {
+      final granted = await service.requestPermission();
+      if (!granted) return;
+    }
+
+    // Notifikasi uji: tidak menulis history dan memakai id tetap agar
+    // penekanan berulang hanya memperbarui notifikasi yang sama.
+    await service.showLimitExceeded(
+      id: 9001,
+      appName: appName,
+      usageMinutes: limitMinutes + 5,
+      limitMinutes: limitMinutes,
     );
   }
 }
