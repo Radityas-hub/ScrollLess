@@ -66,4 +66,22 @@ void main() {
     expect(navigationBar().selectedIndex, 1);
     expect(NotificationService.instance.tappedPayload.value, isNull);
   });
+
+  testWidgets('Edit Limit membuka Set Daily Limit', (tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          usageRepositoryProvider.overrideWithValue(FakeUsageRepository()),
+        ],
+        child: const ScrollLessApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Edit Limit').first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Set Daily Limit'), findsOneWidget);
+    expect(find.text('A gentle nudge'), findsOneWidget);
+  });
 }
