@@ -13,6 +13,11 @@ abstract class AppColors {
   static const surfaceStatus = Color(0xFFEEF2E3); // badge, statistik
   static const progressTrack = Color(0xFFEEF2E9); // jalur progress
 
+  // Snapshot Reminder History (R8). Hex merah masih sementara sampai mockup
+  // final menentukan warna status over-limit.
+  static const statusWithin = Color(0xFFC7EB80);
+  static const statusOver = Color(0xFFE06C6C);
+
   static const borderDefault = Color(0xFFDCE4D3); // outline, divider
   static const borderSubtle = Color(0xFFEDF0E9); // pemisah ringan
 
