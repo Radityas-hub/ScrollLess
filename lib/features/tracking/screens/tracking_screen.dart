@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:scrollless/core/config/app_config.dart';
 import 'package:scrollless/features/tracking/providers/tracking_providers.dart';
+import 'package:scrollless/features/tracking/screens/monitored_apps_screen.dart';
 import 'package:scrollless/features/tracking/theme/tracking_palette.dart';
 import 'package:scrollless/features/tracking/widgets/today_screen_time_card.dart';
 import 'package:scrollless/features/tracking/widgets/usage_permission_banner.dart';
@@ -39,6 +40,16 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen>
 
   Future<void> _refresh() {
     return ref.read(trackingSummaryProvider.notifier).refresh();
+  }
+
+  void _openMonitoredApps() {
+    unawaited(
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (context) => const MonitoredAppsScreen(),
+        ),
+      ),
+    );
   }
 
   @override
@@ -96,6 +107,20 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen>
                   ),
                 ),
                 IconButton(
+                  key: const Key('open-monitored-apps-icon'),
+                  tooltip: 'Monitored Apps',
+                  onPressed: _openMonitoredApps,
+                  style: IconButton.styleFrom(
+                    backgroundColor: TrackingPalette.surface,
+                    side: const BorderSide(color: TrackingPalette.border),
+                  ),
+                  icon: const Icon(
+                    Icons.tune_rounded,
+                    color: TrackingPalette.navy,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                IconButton(
                   key: const Key('dashboard-refresh-button'),
                   tooltip: 'Refresh screen time',
                   onPressed: () => unawaited(_refresh()),
@@ -151,7 +176,20 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen>
                 if (summary.apps.isEmpty) {
                   return const _SummaryEmptyCard();
                 }
-                return TodayScreenTimeCard(summary: summary);
+                return Column(
+                  children: [
+                    TodayScreenTimeCard(
+                      summary: summary,
+                      onAppTap: (_) => _openMonitoredApps(),
+                    ),
+                    const SizedBox(height: 16),
+                    _MonitoredAppsEntryCard(
+                      activeCount: summary.activeAppCount,
+                      totalCount: summary.apps.length,
+                      onTap: _openMonitoredApps,
+                    ),
+                  ],
+                );
               },
             ),
           ],
@@ -272,6 +310,83 @@ class _SummaryEmptyCard extends StatelessWidget {
             style: TextStyle(fontSize: 13, color: TrackingPalette.muted),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _MonitoredAppsEntryCard extends StatelessWidget {
+  const _MonitoredAppsEntryCard({
+    required this.activeCount,
+    required this.totalCount,
+    required this.onTap,
+  });
+
+  final int activeCount;
+  final int totalCount;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: TrackingPalette.surface,
+      borderRadius: BorderRadius.circular(22),
+      child: InkWell(
+        key: const Key('open-monitored-apps-card'),
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(22),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(color: TrackingPalette.border),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: TrackingPalette.limeSoft,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: const Icon(
+                  Icons.grid_view_rounded,
+                  color: TrackingPalette.limeText,
+                  size: 20,
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Monitored Apps',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: TrackingPalette.navy,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '$activeCount of $totalCount actively tracked',
+                      style: const TextStyle(
+                        fontSize: 12.5,
+                        color: TrackingPalette.muted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(
+                Icons.chevron_right_rounded,
+                color: TrackingPalette.muted,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
