@@ -49,6 +49,39 @@ void main() {
     expect(find.text('Progress'), findsWidgets);
   });
 
+  testWidgets('ikon setting membuka halaman Pengaturan berisi overlay', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          usageRepositoryProvider.overrideWithValue(FakeUsageRepository()),
+          historyListProvider.overrideWith(
+            (ref) async => const <ReminderRecord>[],
+          ),
+        ],
+        child: const ScrollLessApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('reminder-tab')));
+    await tester.pumpAndSettle();
+    expect(find.text('Overlay batas waktu'), findsNothing);
+
+    await tester.tap(find.byKey(const Key('settings-button')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('settings-screen')), findsOneWidget);
+    expect(find.text('Pengaturan'), findsOneWidget);
+    expect(find.text('Overlay batas waktu'), findsOneWidget);
+    expect(find.textContaining('Panduan MIUI/POCO'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('reminder-screen')), findsOneWidget);
+  });
+
   testWidgets('tap notifikasi memilih tab Reminder', (tester) async {
     await tester.pumpWidget(
       ProviderScope(

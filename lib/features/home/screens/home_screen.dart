@@ -9,6 +9,7 @@ import 'package:scrollless/features/reminder/providers/reminder_providers.dart';
 import 'package:scrollless/features/reminder/screens/reminder_screen.dart';
 import 'package:scrollless/features/reminder/services/reminder_dialog_trigger.dart';
 import 'package:scrollless/features/reminder/widgets/limit_reached_dialog.dart';
+import 'package:scrollless/features/settings/screens/settings_screen.dart';
 import 'package:scrollless/features/tracking/screens/tracking_screen.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
@@ -47,6 +48,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
+      // Segarkan history bila record/outcome ditulis saat app di background
+      // (WorkManager atau overlay #20).
+      ref.invalidate(historyListProvider);
       _maybeShowLimitDialog();
     }
   }
@@ -128,8 +132,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
         title: const Text('ScrollLess'),
         actions: [
           IconButton(
+            key: const Key('settings-button'),
             tooltip: 'Pengaturan',
-            onPressed: () {},
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
+            ),
             icon: const Icon(Icons.settings_outlined),
           ),
         ],
