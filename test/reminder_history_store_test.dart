@@ -114,6 +114,73 @@ void main() {
     );
   });
 
+  test('idForLevel: level 1 memakai id dasar, level 2 ber-suffix', () {
+    final date = DateTime(2026, 11, 22, 23, 59);
+    const pkg = 'com.instagram.android';
+    final base = ReminderRecord.idFor(packageName: pkg, date: date);
+
+    expect(
+      ReminderRecord.idForLevel(packageName: pkg, date: date, level: 1),
+      base,
+    );
+    expect(
+      ReminderRecord.idForLevel(packageName: pkg, date: date, level: 2),
+      '$base:2',
+    );
+  });
+
+  test('levelFromId membaca level dan menolak id asing', () {
+    final date = DateTime(2026, 11, 22);
+    const pkg = 'com.instagram.android';
+    final base = ReminderRecord.idFor(packageName: pkg, date: date);
+
+    expect(
+      ReminderRecord.levelFromId(id: base, packageName: pkg, date: date),
+      1,
+    );
+    expect(
+      ReminderRecord.levelFromId(id: '$base:3', packageName: pkg, date: date),
+      3,
+    );
+    expect(
+      ReminderRecord.levelFromId(
+        id: 'com.zhiliaoapp.musically:2026-11-22',
+        packageName: pkg,
+        date: date,
+      ),
+      0,
+    );
+  });
+
+  test('latestLevelForDate mengembalikan level tertinggi hari itu', () async {
+    final date = DateTime(2026, 11, 22, 14, 32);
+    const pkg = 'com.instagram.android';
+    await store.save(
+      record(
+        id: ReminderRecord.idFor(packageName: pkg, date: date),
+        usageMinutes: 31,
+      ),
+    );
+    await store.save(
+      record(
+        id: ReminderRecord.idForLevel(packageName: pkg, date: date, level: 2),
+        usageMinutes: 61,
+      ),
+    );
+    await store.save(
+      record(
+        id: ReminderRecord.idForLevel(packageName: pkg, date: date, level: 4),
+        usageMinutes: 121,
+      ),
+    );
+
+    expect(store.latestLevelForDate(packageName: pkg, date: date), 4);
+    expect(
+      store.latestLevelForDate(packageName: pkg, date: DateTime(2026, 11, 21)),
+      0,
+    );
+  });
+
   test('updateOutcome mengubah outcome tanpa mengubah data lain', () async {
     const id = 'com.instagram.android:2026-11-22';
     await store.save(record(id: id, usageMinutes: 31));
@@ -174,4 +241,32 @@ void main() {
     expect(recorded, isTrue);
     expect(store.getById(id)?.outcome, ReminderOutcome.takenBreak);
   });
+
+  test(
+    'recorder dengan recordId hanya mengubah record milestone itu',
+    () async {
+      final now = DateTime(2026, 11, 22, 15);
+      const pkg = 'com.instagram.android';
+      final base = ReminderRecord.idFor(packageName: pkg, date: now);
+      final level2 = ReminderRecord.idForLevel(
+        packageName: pkg,
+        date: now,
+        level: 2,
+      );
+      await store.save(record(id: base, usageMinutes: 31, notifiedAt: now));
+      await store.save(record(id: level2, usageMinutes: 61, notifiedAt: now));
+
+      const recorder = ReminderOutcomeRecorder();
+      final recorded = await recorder.record(
+        recordId: level2,
+        packageName: pkg,
+        outcome: ReminderOutcome.continued,
+        now: now,
+      );
+
+      expect(recorded, isTrue);
+      expect(store.getById(level2)?.outcome, ReminderOutcome.continued);
+      expect(store.getById(base)?.outcome, ReminderOutcome.shown);
+    },
+  );
 }

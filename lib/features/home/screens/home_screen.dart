@@ -82,12 +82,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
           limitMinutes: record.limitMinutes,
           onTakeBreak: () async {
             await recorder.record(
+              recordId: record.id,
               packageName: record.packageName,
               outcome: ReminderOutcome.takenBreak,
             );
           },
           onContinue: () async {
             await recorder.record(
+              recordId: record.id,
               packageName: record.packageName,
               outcome: ReminderOutcome.continued,
             );

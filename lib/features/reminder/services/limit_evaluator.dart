@@ -72,6 +72,8 @@ typedef NotifyLimitExceeded = Future<void> Function({
 ///
 /// - Baca via interface repository (komposisi concrete ada di dispatcher).
 /// - Record-before-notify: catat dulu ke store, BARU notify → aman di-run ulang.
+/// - Notif diulang setiap kelipatan limit tercapai (limit, 2x, 3x, ...) dalam
+///   satu hari; level tertinggi yang sudah dikirim dibaca dari history.
 /// - Kegagalan baca usage (mis. plugin tak tersedia di background isolate)
 ///   = skip diam-diam, bukan error.
 /// - Bila izin notifikasi sedang mati, jangan catat reminder: pengguna tidak
@@ -107,11 +109,22 @@ Future<void> runBackgroundLimitCheck({
   final sendNotification =
       notify ?? NotificationService.instance.showLimitExceeded;
   for (final pending in findOverLimits(rules: rules, usage: snapshots)) {
-    final id = ReminderRecord.idFor(
+    // Notif lagi setiap kelipatan limit tercapai: limit, 2x, 3x, dst.
+    // Contoh limit 30: level 1 saat >30, level 2 saat 60, level 3 saat 90.
+    final level = pending.limitMinutes <= 0
+        ? 1
+        : pending.usageMinutes ~/ pending.limitMinutes;
+    final lastLevel = history.latestLevelForDate(
       packageName: pending.packageName,
       date: now,
     );
-    if (history.getById(id) != null) continue; // sudah dikirim hari ini
+    if (level <= lastLevel) continue;
+
+    final id = ReminderRecord.idForLevel(
+      packageName: pending.packageName,
+      date: now,
+      level: level,
+    );
 
     await history.save(
       ReminderRecord(
@@ -124,8 +137,8 @@ Future<void> runBackgroundLimitCheck({
       ),
     );
     try {
-      // int id notifikasi cukup stabil-untuk-hari-ini; pengaman ganda
-      // anti-notif-berulang tetap dijamin record di atas.
+      // ID notifikasi berbeda per level; pengaman ganda anti-notif-berulang
+      // tetap dijamin record di atas.
       await sendNotification(
         id: id.hashCode & 0x7fffffff,
         appName: pending.appName,
