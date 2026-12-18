@@ -123,6 +123,7 @@ class OverlayMonitor {
     } catch (_) {
       // Biarkan; status UI tetap diperbarui pemanggil.
     }
+    await _syncEnabledToNative(enabled);
     if (enabled) {
       await _startService();
       _startTimer();
@@ -134,10 +135,22 @@ class OverlayMonitor {
 
   Future<void> startIfEnabled() async {
     _ensureHandler();
-    if (!await isEnabled()) return;
+    final enabled = await isEnabled();
+    await _syncEnabledToNative(enabled);
+    if (!enabled) return;
     if (!await canDrawOverlays()) return;
     await _startService();
     _startTimer();
+  }
+
+  Future<void> _syncEnabledToNative(bool enabled) async {
+    try {
+      await _channel.invokeMethod<void>('setOverlayEnabled', {
+        'enabled': enabled,
+      });
+    } catch (_) {
+      // Channel tidak tersedia (mis. test).
+    }
   }
 
   Future<void> _startService() async {

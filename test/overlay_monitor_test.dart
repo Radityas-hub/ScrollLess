@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scrollless/features/reminder/services/overlay_monitor.dart';
 
@@ -106,4 +107,27 @@ void main() {
       'overlaySeen:com.instagram.android:2026-12-18',
     );
   });
+
+  test(
+    'startIfEnabled menyamakan flag native dengan status tersimpan',
+    () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      final calls = <MethodCall>[];
+      const channel = MethodChannel(overlayChannelName);
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        calls.add(call);
+        return null;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
+      // Hive belum dibuka di test → isEnabled() false.
+      await OverlayMonitor.instance.startIfEnabled();
+
+      final sync = calls.where((call) => call.method == 'setOverlayEnabled');
+      expect(sync, hasLength(1));
+      expect(sync.single.arguments, {'enabled': false});
+    },
+  );
 }

@@ -69,6 +69,11 @@ object OverlayBridge {
                     appContext.stopService(Intent(appContext, OverlayMonitorService::class.java))
                     result.success(null)
                 }
+                "setOverlayEnabled" -> {
+                    val enabled = call.argument<Boolean>("enabled") ?: false
+                    OverlayPrefs.setEnabled(appContext, enabled)
+                    result.success(null)
+                }
                 "getForegroundPackage" -> result.success(foregroundPackage(appContext))
                 "isOverlayShowing" -> result.success(isOverlayShowing())
                 "showOverlay" -> {
