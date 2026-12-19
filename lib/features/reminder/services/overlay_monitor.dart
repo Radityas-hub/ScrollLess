@@ -5,6 +5,7 @@ import 'package:hive_ce/hive.dart';
 import 'package:scrollless/core/models/limit_rule.dart';
 import 'package:scrollless/core/models/reminder_record.dart';
 import 'package:scrollless/core/models/usage_snapshot.dart';
+import 'package:scrollless/features/punishment/services/punishment_reminder_bridge.dart';
 import 'package:scrollless/features/reminder/services/limit_evaluator.dart';
 import 'package:scrollless/features/reminder/services/reminder_history_store.dart';
 import 'package:scrollless/features/reminder/services/reminder_outcome_recorder.dart';
@@ -73,12 +74,9 @@ class OverlayMonitor {
     final outcome = outcomeName == 'takenBreak'
         ? ReminderOutcome.takenBreak
         : ReminderOutcome.continued;
-    await ReminderOutcomeRecorder().record(
-      recordId: recordId,
-      packageName: packageName,
-      outcome: outcome,
-    );
-    // TODO(#18): teruskan ke kontrak penalty Dev 3 setelah tersedia.
+    await const ReminderOutcomeRecorder(
+      onRecorded: handleRecordedReminderOutcome,
+    ).record(recordId: recordId, packageName: packageName, outcome: outcome);
     return null;
   }
 
