@@ -1,14 +1,18 @@
 import 'package:scrollless/core/models/reminder_record.dart';
 import 'package:scrollless/features/reminder/services/reminder_history_store.dart';
 
+typedef ReminderOutcomeHook = Future<void> Function(ReminderRecord updated);
+
 /// Mencatat pilihan pengguna pada dialog over-limit
 /// (`takenBreak` / `continued`) ke history reminder.
 ///
-/// Ini BUKAN pelanggaran berpoin. Penalty dan streak milik modul punishment
-/// (lihat `docs/architecture.md`), jadi tidak ada yang ditulis ke `Violation`
-/// di sini.
+/// Bila [onRecorded] diberikan, hasil record yang diperbarui diteruskan ke
+/// modul lain (mis. pencatatan penalty Dev 3 saat `continued`) tanpa
+/// mencampur penyimpanan `Violation` secara langsung di sini.
 class ReminderOutcomeRecorder {
-  const ReminderOutcomeRecorder();
+  const ReminderOutcomeRecorder({this.onRecorded});
+
+  final ReminderOutcomeHook? onRecorded;
 
   /// false bila record yang dituju tidak ditemukan.
   ///
@@ -22,13 +26,22 @@ class ReminderOutcomeRecorder {
     DateTime? now,
   }) async {
     final history = await ReminderHistoryStore.open();
-    if (recordId != null) {
-      return history.updateOutcome(recordId, outcome);
+    final targetId =
+        recordId ??
+        ReminderRecord.idFor(
+          packageName: packageName,
+          date: now ?? DateTime.now(),
+        );
+    final updated = await history.updateOutcome(targetId, outcome);
+    if (!updated) return false;
+
+    final hook = onRecorded;
+    if (hook != null) {
+      final saved = history.getById(targetId);
+      if (saved != null) {
+        await hook(saved);
+      }
     }
-    return history.updateOutcomeForDate(
-      packageName: packageName,
-      date: now ?? DateTime.now(),
-      outcome: outcome,
-    );
+    return true;
   }
 }
