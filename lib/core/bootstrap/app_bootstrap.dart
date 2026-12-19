@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:scrollless/core/config/app_config.dart';
+import 'package:scrollless/core/models/focus_challenge_session.dart';
 import 'package:scrollless/core/models/limit_rule.dart';
 import 'package:scrollless/core/models/reminder_record.dart';
 import 'package:scrollless/core/models/violation.dart';
@@ -82,5 +83,8 @@ void _registerHiveAdapters() {
   }
   if (!Hive.isAdapterRegistered(3)) {
     Hive.registerAdapter(ReminderOutcomeAdapter());
+  }
+  if (!Hive.isAdapterRegistered(4)) {
+    Hive.registerAdapter(FocusChallengeSessionAdapter());
   }
 }
