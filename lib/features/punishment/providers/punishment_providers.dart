@@ -18,18 +18,27 @@ final punishmentNowProvider = Provider<DateTime Function()>(
   (ref) => DateTime.now,
 );
 
-/// Kontrak penyimpanan violation (dapat di-override di test atau Demo Mode).
+/// Kontrak penyimpanan violation (memakai box terpisah pada DEMO_MODE agar
+/// data simulasi tidak mencampur data produksi).
 final violationRepositoryProvider = Provider<ViolationRepository>(
-  (ref) => const HiveViolationRepository(),
+  (ref) => const HiveViolationRepository(
+    boxName: AppConfig.demoMode
+        ? 'demo_violations'
+        : HiveViolationRepository.defaultBoxName,
+  ),
 );
 
 final penaltyServiceProvider = Provider<PenaltyService>(
   (ref) => PenaltyService(ref.watch(violationRepositoryProvider)),
 );
 
-/// Store sesi Focus Challenge yang selesai (dapat di-override di test).
+/// Store sesi Focus Challenge yang selesai (box terpisah pada DEMO_MODE).
 final focusChallengeStoreProvider = FutureProvider<FocusChallengeStore>(
-  (ref) => FocusChallengeStore.open(),
+  (ref) => FocusChallengeStore.open(
+    boxName: AppConfig.demoMode
+        ? 'demo_focus_challenges'
+        : FocusChallengeStore.defaultBoxName,
+  ),
 );
 
 /// Daftar pelanggaran berpoin terurut terbaru lebih dulu.
