@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/features/onboarding/providers/onboarding_providers.dart';
+import 'package:scrollless/features/onboarding/screens/splash_screen.dart';
 
 /// Memilih layar awal berdasarkan flag "onboarding selesai".
 ///
@@ -24,21 +24,8 @@ class StartupGate extends ConsumerWidget {
         .when(
           data: (completed) =>
               completed ? homeBuilder(context) : onboardingBuilder(context),
-          loading: () => const _StartupSplash(),
+          loading: () => const SplashScreen(),
           error: (_, _) => homeBuilder(context),
         );
-  }
-}
-
-class _StartupSplash extends StatelessWidget {
-  const _StartupSplash();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: CircularProgressIndicator(color: AppColors.actionPrimary),
-      ),
-    );
   }
 }
