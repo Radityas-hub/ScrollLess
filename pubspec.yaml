@@ -40,6 +40,7 @@ dependencies:
   hive_ce: ^2.22.0
   hive_ce_flutter: ^2.5.0
   intl: ^0.20.3
+  app_settings: ^9.1.0
 
 dev_dependencies:
   flutter_test:

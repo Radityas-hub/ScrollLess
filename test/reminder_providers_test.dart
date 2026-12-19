@@ -136,6 +136,7 @@ void main() {
       notify: ({
         required int id,
         required String appName,
+        required int usageMinutes,
         required int limitMinutes,
       }) async {},
     );

@@ -38,11 +38,14 @@ void callbackDispatcher() {
       final LimitRuleRepository limitRuleRepository = useDemo
           ? DemoLimitRuleRepository()
           : HiveLimitRuleRepository();
+      final notificationsEnabled = await NotificationService.instance
+          .areNotificationsEnabled();
       await runBackgroundLimitCheck(
         usageRepository: usageRepository,
         limitRuleRepository: limitRuleRepository,
         history: await ReminderHistoryStore.open(),
         now: DateTime.now(),
+        notificationsEnabled: notificationsEnabled,
         outcome: useDemo
             ? ReminderOutcome.demoSimulated
             : ReminderOutcome.shown,

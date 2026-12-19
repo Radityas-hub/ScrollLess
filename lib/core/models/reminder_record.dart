@@ -42,6 +42,46 @@ class ReminderRecord {
     return '$packageName:$y-$m-$d';
   }
 
+  /// ID untuk kelipatan limit ke-[level] pada hari tersebut.
+  ///
+  /// Level 1 memakai [idFor] agar record lama tetap kompatibel; level
+  /// berikutnya memakai `{packageName}:{yyyy-MM-dd}:{level}`.
+  static String idForLevel({
+    required String packageName,
+    required DateTime date,
+    required int level,
+  }) {
+    final base = idFor(packageName: packageName, date: date);
+    return level <= 1 ? base : '$base:$level';
+  }
+
+  /// Kebalikan [idForLevel]: 1 untuk ID dasar, level untuk ID ber-suffix,
+  /// dan 0 bila ID bukan milik package + tanggal tersebut.
+  static int levelFromId({
+    required String id,
+    required String packageName,
+    required DateTime date,
+  }) {
+    final base = idFor(packageName: packageName, date: date);
+    if (id == base) return 1;
+    final prefix = '$base:';
+    if (!id.startsWith(prefix)) return 0;
+    final parsed = int.tryParse(id.substring(prefix.length));
+    return (parsed == null || parsed < 2) ? 0 : parsed;
+  }
+
+  /// Salinan dengan outcome baru (dipakai saat pengguna memilih tombol dialog).
+  ReminderRecord copyWith({ReminderOutcome? outcome}) {
+    return ReminderRecord(
+      id: id,
+      packageName: packageName,
+      notifiedAt: notifiedAt,
+      usageMinutes: usageMinutes,
+      limitMinutes: limitMinutes,
+      outcome: outcome ?? this.outcome,
+    );
+  }
+
   @HiveField(0)
   final String id;
 

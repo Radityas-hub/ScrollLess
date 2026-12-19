@@ -13,6 +13,11 @@ abstract class AppColors {
   static const surfaceStatus = Color(0xFFEEF2E3); // badge, statistik
   static const progressTrack = Color(0xFFEEF2E9); // jalur progress
 
+  // Snapshot Reminder History (R8). Hex merah masih sementara sampai mockup
+  // final menentukan warna status over-limit.
+  static const statusWithin = Color(0xFFC7EB80);
+  static const statusOver = Color(0xFFE06C6C);
+
   static const borderDefault = Color(0xFFDCE4D3); // outline, divider
   static const borderSubtle = Color(0xFFEDF0E9); // pemisah ringan
 
@@ -96,6 +101,13 @@ abstract class AppTextStyles {
     fontFamily: font,
     fontSize: 20,
     height: 28 / 20,
+    fontWeight: FontWeight.w900,
+    color: AppColors.textPrimary,
+  );
+  static const wordmark = TextStyle(
+    fontFamily: font,
+    fontSize: 24,
+    height: 32 / 24,
     fontWeight: FontWeight.w900,
     color: AppColors.textPrimary,
   );

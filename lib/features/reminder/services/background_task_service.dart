@@ -9,7 +9,9 @@ class BackgroundTaskService {
       'scrollless-periodic-limit-check',
       backgroundLimitCheckTask,
       frequency: const Duration(minutes: 15),
-      existingWorkPolicy: ExistingPeriodicWorkPolicy.update,
+      // `keep` agar membuka aplikasi tidak menjadwal ulang dan menunda cek.
+      // Dengan `update`, setiap app start memindahkan jadwal 15 menit ke depan.
+      existingWorkPolicy: ExistingPeriodicWorkPolicy.keep,
     );
   }
 }

@@ -134,6 +134,9 @@ void main() {
     late Directory tempDir;
     late ReminderHistoryStore history;
     late List<String> notifiedApps;
+    late List<int> notifiedIds;
+    int? lastUsage;
+    int? lastLimit;
 
     setUpAll(() async {
       tempDir = await Directory.systemTemp.createTemp('reminder_dispatch');
@@ -151,6 +154,9 @@ void main() {
       await history.clear();
       await (await Hive.openBox(reminderMetaBoxName)).clear();
       notifiedApps = [];
+      notifiedIds = [];
+      lastUsage = null;
+      lastLimit = null;
     });
 
     tearDownAll(() async {
@@ -161,9 +167,13 @@ void main() {
     Future<void> fakeNotify({
       required int id,
       required String appName,
+      required int usageMinutes,
       required int limitMinutes,
     }) async {
       notifiedApps.add(appName);
+      notifiedIds.add(id);
+      lastUsage = usageMinutes;
+      lastLimit = limitMinutes;
     }
 
     Future<void> runWith({
@@ -186,12 +196,107 @@ void main() {
       expect(history.listDesc(), hasLength(1));
     });
 
+    test('notify menerima usage aktual dan limit', () async {
+      await runWith(rules: const [rule], usage: [snapshot(34)]);
+
+      expect(lastUsage, 34);
+      expect(lastLimit, 30);
+    });
+
     test('run ulang hari sama → tidak notify lagi', () async {
       await runWith(rules: const [rule], usage: [snapshot(32)]);
       await runWith(rules: const [rule], usage: [snapshot(45)]);
 
       expect(notifiedApps, ['Instagram']);
       expect(history.listDesc(), hasLength(1));
+    });
+
+    test('mencapai 2x limit → notif lagi dan record level 2', () async {
+      await runWith(rules: const [rule], usage: [snapshot(32)]);
+      await runWith(rules: const [rule], usage: [snapshot(60)]);
+
+      expect(notifiedApps, ['Instagram', 'Instagram']);
+      expect(notifiedIds.toSet(), hasLength(2));
+      expect(history.listDesc(), hasLength(2));
+      expect(
+        history.getById(
+          ReminderRecord.idFor(packageName: packageName, date: now),
+        ),
+        isNotNull,
+      );
+      expect(
+        history.getById(
+          ReminderRecord.idForLevel(
+            packageName: packageName,
+            date: now,
+            level: 2,
+          ),
+        ),
+        isNotNull,
+      );
+    });
+
+    test('belum mencapai 2x limit → tidak notif lagi', () async {
+      await runWith(rules: const [rule], usage: [snapshot(32)]);
+      await runWith(rules: const [rule], usage: [snapshot(59)]);
+
+      expect(notifiedApps, ['Instagram']);
+      expect(history.listDesc(), hasLength(1));
+    });
+
+    test('interval mengikuti limit aplikasi: limit 20 → 20, 40, 60', () async {
+      const rule20 = LimitRule(
+        packageName: packageName,
+        appName: 'Instagram',
+        dailyLimitMinutes: 20,
+      );
+
+      await runWith(rules: const [rule20], usage: [snapshot(25)]);
+      await runWith(rules: const [rule20], usage: [snapshot(45)]);
+      await runWith(rules: const [rule20], usage: [snapshot(65)]);
+
+      expect(notifiedApps, hasLength(3));
+      expect(notifiedIds.toSet(), hasLength(3));
+      expect(history.listDesc(), hasLength(3));
+      for (final level in [1, 2, 3]) {
+        expect(
+          history.getById(
+            ReminderRecord.idForLevel(
+              packageName: packageName,
+              date: now,
+              level: level,
+            ),
+          ),
+          isNotNull,
+        );
+      }
+    });
+
+    test('usage melompati satu level → satu notif di level terbaru', () async {
+      await runWith(rules: const [rule], usage: [snapshot(32)]);
+      await runWith(rules: const [rule], usage: [snapshot(95)]);
+
+      expect(notifiedApps, ['Instagram', 'Instagram']);
+      expect(
+        history.getById(
+          ReminderRecord.idForLevel(
+            packageName: packageName,
+            date: now,
+            level: 3,
+          ),
+        ),
+        isNotNull,
+      );
+      expect(
+        history.getById(
+          ReminderRecord.idForLevel(
+            packageName: packageName,
+            date: now,
+            level: 2,
+          ),
+        ),
+        isNull,
+      );
     });
 
     test('under-limit → no-op', () async {
@@ -241,6 +346,7 @@ void main() {
         Future<void> throwingNotify({
           required int id,
           required String appName,
+          required int usageMinutes,
           required int limitMinutes,
         }) async {
           throw StateError('notifikasi diblokir');
@@ -260,6 +366,41 @@ void main() {
         expect(history.listDesc(), hasLength(1));
       },
     );
+
+    test(
+      'izin notifikasi mati → tanpa record, lastChecked tetap ditulis',
+      () async {
+        await runBackgroundLimitCheck(
+          usageRepository: _FakeUsageRepository([snapshot(32)]),
+          limitRuleRepository: _FakeLimitRuleRepository(const [rule]),
+          history: history,
+          now: now,
+          notify: fakeNotify,
+          notificationsEnabled: false,
+        );
+
+        final meta = await Hive.openBox(reminderMetaBoxName);
+        expect(notifiedApps, isEmpty);
+        expect(history.listDesc(), isEmpty);
+        expect(meta.get(lastCheckedKey), now.toIso8601String());
+      },
+    );
+
+    test('izin dinyalakan lagi → cek berikutnya mengirim', () async {
+      await runBackgroundLimitCheck(
+        usageRepository: _FakeUsageRepository([snapshot(32)]),
+        limitRuleRepository: _FakeLimitRuleRepository(const [rule]),
+        history: history,
+        now: now,
+        notify: fakeNotify,
+        notificationsEnabled: false,
+      );
+
+      await runWith(rules: const [rule], usage: [snapshot(35)]);
+
+      expect(notifiedApps, ['Instagram']);
+      expect(history.listDesc(), hasLength(1));
+    });
 
     test('outcome demoSimulated tersimpan apa adanya', () async {
       await runBackgroundLimitCheck(
