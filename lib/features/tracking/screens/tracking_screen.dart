@@ -1,8 +1,8 @@
 import 'dart:async';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:scrollless/core/config/app_config.dart';
 import 'package:scrollless/features/tracking/providers/tracking_providers.dart';
 import 'package:scrollless/features/tracking/screens/monitored_apps_screen.dart';
