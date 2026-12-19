@@ -3,19 +3,27 @@
 // Check in to version control
 
 import 'package:hive_ce/hive_ce.dart';
+import 'package:scrollless/core/models/focus_challenge_session.dart';
 import 'package:scrollless/core/models/limit_rule.dart';
+import 'package:scrollless/core/models/reminder_record.dart';
 import 'package:scrollless/core/models/violation.dart';
 
 extension HiveRegistrar on HiveInterface {
   void registerAdapters() {
+    registerAdapter(FocusChallengeSessionAdapter());
     registerAdapter(LimitRuleAdapter());
+    registerAdapter(ReminderOutcomeAdapter());
+    registerAdapter(ReminderRecordAdapter());
     registerAdapter(ViolationAdapter());
   }
 }
 
 extension IsolatedHiveRegistrar on IsolatedHiveInterface {
   void registerAdapters() {
+    registerAdapter(FocusChallengeSessionAdapter());
     registerAdapter(LimitRuleAdapter());
+    registerAdapter(ReminderOutcomeAdapter());
+    registerAdapter(ReminderRecordAdapter());
     registerAdapter(ViolationAdapter());
   }
 }

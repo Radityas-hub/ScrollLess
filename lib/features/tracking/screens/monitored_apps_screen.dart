@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:scrollless/features/tracking/models/tracking_summary.dart';
 import 'package:scrollless/features/tracking/providers/tracking_providers.dart';
+import 'package:scrollless/features/tracking/screens/set_daily_limit_screen.dart';
 import 'package:scrollless/features/tracking/theme/tracking_palette.dart';
 import 'package:scrollless/features/tracking/widgets/monitored_app_card.dart';
 import 'package:scrollless/features/tracking/widgets/tracking_mascot.dart';
@@ -50,11 +51,14 @@ class _MonitoredAppsScreenState extends ConsumerState<MonitoredAppsScreen> {
       callback(app);
       return;
     }
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          'Batas harian ${app.appName}: '
-          '${TrackingPalette.formatMinutes(app.dailyLimitMinutes)}.',
+    unawaited(
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => SetDailyLimitScreen(
+            appName: app.appName,
+            packageName: app.packageName,
+            limitMinutes: app.dailyLimitMinutes,
+          ),
         ),
       ),
     );
