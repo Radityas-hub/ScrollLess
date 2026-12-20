@@ -5,6 +5,7 @@ import 'package:scrollless/core/models/reminder_record.dart';
 import 'package:scrollless/core/services/notification_service.dart';
 import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/features/home/providers/navigation_provider.dart';
+import 'package:scrollless/features/punishment/providers/punishment_providers.dart';
 import 'package:scrollless/features/punishment/screens/focus_challenge_screen.dart';
 import 'package:scrollless/features/punishment/screens/progress_screen.dart';
 import 'package:scrollless/features/reminder/providers/reminder_providers.dart';
@@ -88,6 +89,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
               packageName: record.packageName,
               outcome: ReminderOutcome.takenBreak,
             );
+            ref.invalidate(violationListProvider);
+            ref.invalidate(punishmentSummaryProvider);
           },
           onContinue: () async {
             await recorder.record(
@@ -95,6 +98,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
               packageName: record.packageName,
               outcome: ReminderOutcome.continued,
             );
+            ref.invalidate(violationListProvider);
+            ref.invalidate(punishmentSummaryProvider);
           },
         ),
       );

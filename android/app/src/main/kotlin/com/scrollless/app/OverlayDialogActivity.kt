@@ -1,5 +1,6 @@
 package com.scrollless.app
 
+import android.content.Intent
 import android.os.Bundle
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -37,6 +38,19 @@ class OverlayDialogActivity : FlutterActivity() {
                     "finishOverlay" -> {
                         val takenBreak = call.argument<Boolean>("takenBreak") ?: false
                         reportClosed(if (takenBreak) "takenBreak" else "continued")
+                        if (takenBreak) {
+                            // Bawa pengguna keluar dari Instagram atau TikTok ke layar utama ponsel agar jeda benar-benar terasa.
+                            try {
+                                startActivity(
+                                    Intent(Intent.ACTION_MAIN).apply {
+                                        addCategory(Intent.CATEGORY_HOME)
+                                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                    },
+                                )
+                            } catch (_: Throwable) {
+                                // Kalau launcher tidak bisa dibuka, cukup tutup overlay saja.
+                            }
+                        }
                         finish()
                         result.success(null)
                     }
