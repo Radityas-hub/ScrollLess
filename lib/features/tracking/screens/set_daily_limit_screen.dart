@@ -12,9 +12,8 @@ import 'package:scrollless/features/tracking/theme/tracking_palette.dart';
 import 'package:scrollless/shared/assets.dart';
 import 'package:scrollless/shared/widgets/tracked_app_logo.dart';
 
-/// Layar Set Daily Limit sesuai desain Figma (`ScrollLess · Set Daily Limit`),
-/// terintegrasi antara modul tracking (pengaturan & penyimpanan batas harian)
-/// dan modul reminder (preview gentle nudge, popup blokir, serta notifikasi uji).
+// Halaman Set Daily Limit: atur & simpan batas harian (Dev 1) digabung dengan
+// preview GentleNudgeCard, popup over-limit, dan notifikasi uji dari modul Reminder (Dev 2).
 class SetDailyLimitScreen extends StatefulWidget {
   const SetDailyLimitScreen({
     required this.appName,
@@ -29,10 +28,10 @@ class SetDailyLimitScreen extends StatefulWidget {
   final String packageName;
   final int limitMinutes;
 
-  /// Hook opsional untuk widget test; produksi memakai [limitRulesProvider].
+  // Opsional buat widget test biar nggak perlu ProviderScope; default pakai limitRulesProvider.
   final Future<void> Function(int dailyLimitMinutes)? onSaveLimit;
 
-  /// Hook untuk widget test; produksi memakai NotificationService.
+  // Opsional buat widget test; kalau null langsung panggil NotificationService.
   final Future<void> Function()? onTestNotification;
 
   @override
@@ -70,6 +69,7 @@ class _SetDailyLimitScreenState extends State<SetDailyLimitScreen> {
     return rem == 0 ? '${hours}h' : '${hours}h ${rem}m';
   }
 
+  // Bottom sheet custom time biar layar utama tetap ringkas dan nggak penuh slider.
   Future<void> _openCustomTimeSheet() async {
     var draftMinutes = _selectedMinutes;
     final chosen = await showModalBottomSheet<int>(

@@ -7,6 +7,8 @@ import 'package:scrollless/features/onboarding/widgets/onboarding_permissions_fl
 import 'package:scrollless/features/onboarding/widgets/startup_gate.dart';
 import 'package:scrollless/features/tracking/widgets/usage_access_permission_card.dart';
 
+// Root aplikasi ScrollLess: Splash -> cek status onboarding di StartupGate ->
+// intro 3 slide + halaman izin (Usage Access Dev 1 & Notifikasi Dev 2) -> Home.
 class ScrollLessApp extends StatelessWidget {
   const ScrollLessApp({super.key});
 

@@ -17,10 +17,13 @@ import 'package:scrollless/features/tracking/theme/tracking_palette.dart';
 import 'package:scrollless/features/tracking/widgets/today_screen_time_card.dart';
 import 'package:scrollless/features/tracking/widgets/usage_permission_banner.dart';
 
+// Halaman Home Dashboard (tab 0 — bagian Dev 1).
+// Menampilkan sapaan harian, banner izin/maskot, ring screen time, kartu app,
+// shortcut Focus Challenge, dan ringkasan mini stats dari modul Dev 3.
 class TrackingScreen extends ConsumerStatefulWidget {
   const TrackingScreen({this.onStartFocusChallenge, super.key});
 
-  /// Hook opsional untuk berpindah ke tab Focus saat dipakai di HomeScreen.
+  // Callback buat pindah ke tab Focus waktu dipakai di HomeScreen.
   final VoidCallback? onStartFocusChallenge;
 
   @override
@@ -43,6 +46,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Otomatis segarkan data pas user balik dari Android Settings atau habis buka IG/TikTok.
     if (state == AppLifecycleState.resumed) {
       unawaited(_refresh());
     }
@@ -238,6 +242,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen>
   }
 }
 
+// Baris mini stats di bawah tombol Focus; datanya ngambil dari punishmentSummaryProvider (Dev 3).
 class _DailyMiniStatsCard extends StatelessWidget {
   const _DailyMiniStatsCard({this.summary, this.onTapInsights});
 

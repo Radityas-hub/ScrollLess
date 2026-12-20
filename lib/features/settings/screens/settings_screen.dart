@@ -7,7 +7,8 @@ import 'package:scrollless/features/reminder/providers/reminder_providers.dart';
 import 'package:scrollless/features/reminder/widgets/overlay_settings_card.dart';
 import 'package:scrollless/shared/widgets/section_card.dart';
 
-/// Halaman Pengaturan, dibuka dari tombol settings di kanan atas Home Dashboard.
+// Halaman Pengaturan (dibuka dari ikon kanan atas di Home):
+// berisi toggle Overlay, status izin notifikasi, dan info jadwal WorkManager.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 

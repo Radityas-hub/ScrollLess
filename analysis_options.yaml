@@ -11,10 +11,8 @@ include: package:flutter_lints/flutter.yaml
 
 analyzer:
   errors:
-    # Flutter 3.47+ menandai package:flutter/material.dart sebagai deprecated
-    # sementara seluruh codebase masih memakai package:flutter/material.dart.
-    # Mengabaikan hint ini juga mencegah IDE auto-fix mengganti sebagian file
-    # ke package:material_ui/material_ui.dart yang memicu crash MaterialLocalizations.
+    # Abaikan hint deprecate flutter/material.dart di SDK terbaru biar seluruh tim
+    # tetap memakai import standar yang sama dan tidak bentrok saat merge.
     deprecated_member_use: ignore
   exclude:
     - build/**

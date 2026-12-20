@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:scrollless/core/theme/app_theme.dart';
 
+// Helper warna dan format waktu buat modul tracking.
+// Warnanya ngambil langsung dari AppColors biar tetap selaras dengan modul lain.
 class TrackingPalette {
   const TrackingPalette._();
 
@@ -49,13 +51,5 @@ class TrackingPalette {
       return 'Good afternoon';
     }
     return 'Good evening';
-  }
-
-  static IconData iconForApp(String packageName) {
-    return switch (packageName) {
-      'com.instagram.android' => Icons.camera_alt_outlined,
-      'com.zhiliaoapp.musically' => Icons.music_note_rounded,
-      _ => Icons.apps_rounded,
-    };
   }
 }

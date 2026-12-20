@@ -74,6 +74,8 @@ class AppBootstrap {
   }
 }
 
+// Seed rule awal Instagram & TikTok (30 menit) saat install pertama supaya
+// WorkManager dan OverlayMonitor (Dev 2) langsung punya data tanpa nunggu user edit limit.
 Future<void> _seedDefaultLimitRules() async {
   final repository = HiveLimitRuleRepository();
   final existing = await repository.getAll();

@@ -4,30 +4,29 @@ import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/features/tracking/screens/set_daily_limit_screen.dart';
 
 void main() {
-  testWidgets(
-    'menampilkan header Figma, kontrol limit, dan kartu gentle nudge',
-    (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: AppTheme.light,
-          home: const SetDailyLimitScreen(
-            appName: 'Instagram',
-            packageName: 'com.instagram.android',
-          ),
+  testWidgets('menampilkan header, kontrol limit, dan kartu gentle nudge', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: const SetDailyLimitScreen(
+          appName: 'Instagram',
+          packageName: 'com.instagram.android',
         ),
-      );
+      ),
+    );
 
-      expect(find.text('Set Daily Limit'), findsOneWidget);
-      expect(find.text('Instagram'), findsOneWidget);
-      expect(find.text('Current limit · 30 min / day'), findsOneWidget);
-      expect(find.text('Your daily limit'), findsOneWidget);
-      expect(find.text('Resets at midnight'), findsOneWidget);
-      expect(find.byKey(const Key('selected-limit-label')), findsOneWidget);
-      expect(find.text('Custom time'), findsOneWidget);
-      expect(find.text('A gentle nudge'), findsOneWidget);
-      expect(find.text('ScrollLess · At 30 min of Instagram'), findsOneWidget);
-    },
-  );
+    expect(find.text('Set Daily Limit'), findsOneWidget);
+    expect(find.text('Instagram'), findsOneWidget);
+    expect(find.text('Current limit · 30 min / day'), findsOneWidget);
+    expect(find.text('Your daily limit'), findsOneWidget);
+    expect(find.text('Resets at midnight'), findsOneWidget);
+    expect(find.byKey(const Key('selected-limit-label')), findsOneWidget);
+    expect(find.text('Custom time'), findsOneWidget);
+    expect(find.text('A gentle nudge'), findsOneWidget);
+    expect(find.text('ScrollLess · At 30 min of Instagram'), findsOneWidget);
+  });
 
   testWidgets('mengubah preset memperbarui preview nudge dan menyimpan limit', (
     tester,

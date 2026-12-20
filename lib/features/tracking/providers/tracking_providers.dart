@@ -7,10 +7,13 @@ import 'package:scrollless/features/tracking/services/android_usage_repository.d
 import 'package:scrollless/features/tracking/services/app_usage_tracking_service.dart';
 import 'package:scrollless/features/tracking/services/hive_limit_rule_repository.dart';
 
+// Provider Riverpod modul tracking (Dev 1).
+// Clock dipisah jadi provider sendiri biar waktu test nggak tergantung jam sistem.
 final trackingClockProvider = Provider<DateTime Function()>(
   (ref) => DateTime.now,
 );
 
+// Dipakai bareng sama modul Punishment (WeeklyUsageService) — jangan ganti nama provider ini.
 final usageRepositoryProvider = Provider<UsageRepository>(
   (ref) => AndroidUsageRepository(),
 );
@@ -26,6 +29,7 @@ final appUsageTrackingServiceProvider = Provider<AppUsageTrackingService>(
   ),
 );
 
+// Controller izin Usage Access; dipanggil di onboarding dan banner dashboard.
 class UsagePermissionController extends AsyncNotifier<bool> {
   @override
   Future<bool> build() {
@@ -53,6 +57,7 @@ final usagePermissionProvider =
       UsagePermissionController.new,
     );
 
+// Controller aturan batas harian (simpan menit & toggle aktif/pause).
 class LimitRulesController extends AsyncNotifier<List<LimitRule>> {
   @override
   Future<List<LimitRule>> build() {
@@ -104,6 +109,7 @@ final limitRulesProvider =
       LimitRulesController.new,
     );
 
+// Gabungan status izin + rule limit + durasi pakai hari ini untuk UI tracking.
 class TrackingSummaryController extends AsyncNotifier<DailyTrackingSummary> {
   @override
   Future<DailyTrackingSummary> build() async {

@@ -4,6 +4,8 @@ import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/features/tracking/theme/tracking_palette.dart';
 import 'package:scrollless/shared/assets.dart';
 
+// Banner di atas Dashboard: tampil sapaan maskot kalau Usage Access sudah aktif,
+// atau peringatan + tombol ke Android Settings kalau izinnya belum diberikan.
 class UsagePermissionBanner extends StatelessWidget {
   const UsagePermissionBanner({
     required this.permission,

@@ -13,6 +13,8 @@ import 'package:scrollless/features/reminder/widgets/limit_reached_dialog.dart';
 import 'package:scrollless/features/tracking/screens/monitored_apps_screen.dart';
 import 'package:scrollless/features/tracking/screens/tracking_screen.dart';
 
+// Shell navigasi utama 4 tab (Home, Apps, Focus, Insights).
+// Juga mendengarkan tap notifikasi & dialog over-limit saat aplikasi kembali aktif.
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
@@ -138,7 +140,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       body: SafeArea(
         child: IndexedStack(index: selectedIndex, children: screens),
       ),
-      bottomNavigationBar: _FigmaBottomNavigationBar(
+      bottomNavigationBar: _BottomNavBar(
         selectedIndex: selectedIndex,
         onSelected: ref.read(navigationIndexProvider.notifier).select,
       ),
@@ -146,11 +148,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   }
 }
 
-class _FigmaBottomNavigationBar extends StatelessWidget {
-  const _FigmaBottomNavigationBar({
-    required this.selectedIndex,
-    required this.onSelected,
-  });
+class _BottomNavBar extends StatelessWidget {
+  const _BottomNavBar({required this.selectedIndex, required this.onSelected});
 
   final int selectedIndex;
   final ValueChanged<int> onSelected;

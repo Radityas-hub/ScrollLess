@@ -27,7 +27,7 @@ void main() {
     );
   }
 
-  group('TrackingScreen (Figma Home Dashboard)', () {
+  group('TrackingScreen (Home Dashboard)', () {
     testWidgets(
       'renders greeting, banner, ring totals, per-app cards, focus CTA, and mini stats',
       (tester) async {

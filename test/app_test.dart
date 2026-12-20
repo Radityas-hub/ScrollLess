@@ -45,7 +45,7 @@ class FakeLimitRuleRepository implements LimitRuleRepository {
 }
 
 void main() {
-  testWidgets('shows all four Figma navigation tabs', (tester) async {
+  testWidgets('shows all four navigation tabs', (tester) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
