@@ -9,6 +9,7 @@ import 'package:scrollless/features/tracking/screens/monitored_apps_screen.dart'
 import 'package:scrollless/features/tracking/theme/tracking_palette.dart';
 import 'package:scrollless/features/tracking/widgets/today_screen_time_card.dart';
 import 'package:scrollless/features/tracking/widgets/usage_permission_banner.dart';
+import 'package:scrollless/shared/widgets/tracked_app_logo.dart';
 
 class TrackingScreen extends ConsumerStatefulWidget {
   const TrackingScreen({super.key});
@@ -343,17 +344,47 @@ class _MonitoredAppsEntryCard extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Container(
-                width: 42,
-                height: 42,
-                decoration: BoxDecoration(
-                  color: TrackingPalette.limeSoft,
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: const Icon(
-                  Icons.grid_view_rounded,
-                  color: TrackingPalette.limeText,
-                  size: 20,
+              SizedBox(
+                width: 50,
+                height: 36,
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Positioned(
+                      left: 0,
+                      top: 3,
+                      child: Container(
+                        padding: const EdgeInsets.all(1.5),
+                        decoration: BoxDecoration(
+                          color: TrackingPalette.surface,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: const TrackedAppLogo(
+                          packageName: 'com.instagram.android',
+                          appName: 'Instagram',
+                          size: 28,
+                          borderRadius: 8,
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      left: 20,
+                      top: 3,
+                      child: Container(
+                        padding: const EdgeInsets.all(1.5),
+                        decoration: BoxDecoration(
+                          color: TrackingPalette.surface,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: const TrackedAppLogo(
+                          packageName: 'com.zhiliaoapp.musically',
+                          appName: 'TikTok',
+                          size: 28,
+                          borderRadius: 8,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(width: 14),
@@ -371,7 +402,7 @@ class _MonitoredAppsEntryCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '$activeCount of $totalCount actively tracked',
+                      'Instagram & TikTok · $activeCount of $totalCount actively tracked',
                       style: const TextStyle(
                         fontSize: 12.5,
                         color: TrackingPalette.muted,

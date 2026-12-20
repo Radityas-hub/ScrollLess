@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/features/onboarding/widgets/onboarding_background.dart';
 import 'package:scrollless/shared/assets.dart';
+import 'package:scrollless/shared/widgets/tracked_app_logo.dart';
 
 /// Ilustrasi hero Slide 1 ("Stop endless scrolling.") sesuai Figma:
 /// mockup ponsel feed miring, panah lengkung, lencana hati, dan maskot utama.
@@ -128,20 +129,18 @@ class OnboardingSlide2Visual extends StatelessWidget {
             Expanded(
               child: _MiniAppLimitCard(
                 name: 'Instagram',
+                packageName: 'com.instagram.android',
                 subtitle: '25 / 30 min daily limit',
                 progress: 25 / 30,
-                icon: Icons.camera_alt_outlined,
-                iconBg: AppColors.surfaceStatus,
               ),
             ),
             SizedBox(width: AppSpacing.s12),
             Expanded(
               child: _MiniAppLimitCard(
                 name: 'TikTok',
+                packageName: 'com.zhiliaoapp.musically',
                 subtitle: '15 / 30 min daily limit',
                 progress: 15 / 30,
-                icon: Icons.music_note_rounded,
-                iconBg: AppColors.surfaceTonal,
               ),
             ),
           ],
@@ -230,17 +229,15 @@ class OnboardingSlide3Visual extends StatelessWidget {
 class _MiniAppLimitCard extends StatelessWidget {
   const _MiniAppLimitCard({
     required this.name,
+    required this.packageName,
     required this.subtitle,
     required this.progress,
-    required this.icon,
-    required this.iconBg,
   });
 
   final String name;
+  final String packageName;
   final String subtitle;
   final double progress;
-  final IconData icon;
-  final Color iconBg;
 
   @override
   Widget build(BuildContext context) {
@@ -256,14 +253,11 @@ class _MiniAppLimitCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Container(
-                width: 28,
-                height: 28,
-                decoration: BoxDecoration(
-                  color: iconBg,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(icon, size: 16, color: AppColors.textPrimary),
+              TrackedAppLogo(
+                packageName: packageName,
+                appName: name,
+                size: 28,
+                borderRadius: 8,
               ),
               const SizedBox(width: AppSpacing.s8),
               Expanded(

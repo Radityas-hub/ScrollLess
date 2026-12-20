@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:scrollless/features/tracking/models/tracking_summary.dart';
 import 'package:scrollless/features/tracking/theme/tracking_palette.dart';
 import 'package:scrollless/features/tracking/widgets/screen_time_ring.dart';
+import 'package:scrollless/shared/widgets/tracked_app_logo.dart';
 
 class TodayScreenTimeCard extends StatelessWidget {
   const TodayScreenTimeCard({required this.summary, this.onAppTap, super.key});
@@ -275,18 +276,11 @@ class _AppMiniCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Container(
-                    width: 28,
-                    height: 28,
-                    decoration: BoxDecoration(
-                      color: TrackingPalette.surface,
-                      borderRadius: BorderRadius.circular(9),
-                    ),
-                    child: Icon(
-                      TrackingPalette.iconForApp(app.packageName),
-                      size: 16,
-                      color: TrackingPalette.navy,
-                    ),
+                  TrackedAppLogo(
+                    packageName: app.packageName,
+                    appName: app.appName,
+                    size: 28,
+                    borderRadius: 8,
                   ),
                   const SizedBox(width: 8),
                   Expanded(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:scrollless/features/tracking/models/tracking_summary.dart';
 import 'package:scrollless/features/tracking/theme/tracking_palette.dart';
+import 'package:scrollless/shared/widgets/tracked_app_logo.dart';
 
 class MonitoredAppCard extends StatelessWidget {
   const MonitoredAppCard({
@@ -38,18 +39,11 @@ class MonitoredAppCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: TrackingPalette.surfaceSoft,
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Icon(
-                  TrackingPalette.iconForApp(app.packageName),
-                  size: 22,
-                  color: TrackingPalette.navy,
-                ),
+              TrackedAppLogo(
+                packageName: app.packageName,
+                appName: app.appName,
+                size: 44,
+                borderRadius: 12,
               ),
               const SizedBox(width: 12),
               Expanded(

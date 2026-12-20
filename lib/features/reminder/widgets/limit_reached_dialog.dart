@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/shared/assets.dart';
+import 'package:scrollless/shared/widgets/tracked_app_logo.dart';
 
 /// Dialog over-limit (R5). Dumb widget: hanya menerima data dan callback.
 ///
@@ -88,10 +89,10 @@ class LimitReachedDialog extends StatelessWidget {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Icon(
-                              Icons.camera_alt_outlined,
-                              size: AppSpacing.s16,
-                              color: AppColors.textPrimary,
+                            TrackedAppLogo(
+                              appName: appName,
+                              size: 20,
+                              borderRadius: 6,
                             ),
                             const SizedBox(width: AppSpacing.s8),
                             Text(

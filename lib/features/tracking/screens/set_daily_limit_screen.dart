@@ -9,6 +9,7 @@ import 'package:scrollless/features/reminder/widgets/limit_reached_dialog.dart';
 import 'package:scrollless/features/tracking/providers/tracking_providers.dart';
 import 'package:scrollless/features/tracking/services/app_usage_tracking_service.dart';
 import 'package:scrollless/features/tracking/theme/tracking_palette.dart';
+import 'package:scrollless/shared/widgets/tracked_app_logo.dart';
 
 /// Layar Set Daily Limit terintegrasi antara modul tracking (pengaturan &
 /// penyimpanan batas harian) dan modul reminder (preview gentle nudge,
@@ -177,18 +178,11 @@ class _SetDailyLimitScreenState extends State<SetDailyLimitScreen> {
               children: [
                 Row(
                   children: [
-                    Container(
-                      width: 44,
-                      height: 44,
-                      decoration: BoxDecoration(
-                        color: TrackingPalette.surfaceSoft,
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: Icon(
-                        TrackingPalette.iconForApp(widget.packageName),
-                        color: TrackingPalette.navy,
-                        size: 22,
-                      ),
+                    TrackedAppLogo(
+                      packageName: widget.packageName,
+                      appName: widget.appName,
+                      size: 44,
+                      borderRadius: 12,
                     ),
                     const SizedBox(width: AppSpacing.s12),
                     Expanded(
