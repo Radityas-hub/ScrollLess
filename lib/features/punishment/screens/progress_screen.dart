@@ -115,7 +115,10 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen>
       child: ListView(
         key: const Key('progress-screen'),
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.all(AppSpacing.s16),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.gutter,
+          vertical: AppSpacing.s16,
+        ),
         children: [
           Text('Your Progress', style: AppTextStyles.headlineSmall),
           const SizedBox(height: AppSpacing.s4),

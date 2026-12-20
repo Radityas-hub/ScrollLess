@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:scrollless/core/config/app_config.dart';
+import 'package:scrollless/core/constants/tracked_apps.dart';
 import 'package:scrollless/core/models/focus_challenge_session.dart';
 import 'package:scrollless/core/models/limit_rule.dart';
 import 'package:scrollless/core/models/reminder_record.dart';
@@ -14,6 +15,7 @@ import 'package:scrollless/features/reminder/services/demo_repositories.dart';
 import 'package:scrollless/features/reminder/services/limit_evaluator.dart';
 import 'package:scrollless/features/reminder/services/reminder_history_store.dart';
 import 'package:scrollless/features/tracking/services/android_usage_repository.dart';
+import 'package:scrollless/features/tracking/services/app_usage_tracking_service.dart';
 import 'package:scrollless/features/tracking/services/hive_limit_rule_repository.dart';
 import 'package:workmanager/workmanager.dart';
 
@@ -62,12 +64,31 @@ class AppBootstrap {
   static Future<void> initialize() async {
     await Hive.initFlutter();
     _registerHiveAdapters();
+    await _seedDefaultLimitRules();
 
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
       await NotificationService.instance.initialize();
       await Workmanager().initialize(callbackDispatcher);
       await BackgroundTaskService.registerLimitCheck();
     }
+  }
+}
+
+// Seed rule awal Instagram & TikTok (30 menit) saat install pertama supaya
+// WorkManager dan OverlayMonitor (Dev 2) langsung punya data tanpa nunggu user edit limit.
+Future<void> _seedDefaultLimitRules() async {
+  final repository = HiveLimitRuleRepository();
+  final existing = await repository.getAll();
+  if (existing.isNotEmpty) return;
+
+  for (final app in supportedApps) {
+    await repository.save(
+      LimitRule(
+        packageName: app.packageName,
+        appName: app.name,
+        dailyLimitMinutes: AppUsageTrackingService.defaultDailyLimitMinutes,
+      ),
+    );
   }
 }
 

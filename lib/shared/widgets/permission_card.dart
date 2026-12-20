@@ -18,6 +18,7 @@ class PermissionCard extends StatelessWidget {
     this.grantedLabel = 'Enabled',
     this.deniedLabel = 'Not enabled',
     this.busyLabel = 'Checking…',
+    this.iconBackgroundColor = AppColors.surfaceStatus,
   });
 
   final IconData icon;
@@ -32,6 +33,7 @@ class PermissionCard extends StatelessWidget {
   final String grantedLabel;
   final String deniedLabel;
   final String busyLabel;
+  final Color iconBackgroundColor;
 
   String get _statusLabel {
     if (granted) return grantedLabel;
@@ -61,17 +63,13 @@ class PermissionCard extends StatelessWidget {
           Row(
             children: [
               Container(
-                width: 40,
-                height: 40,
+                width: 36,
+                height: 36,
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceStatus,
+                  color: iconBackgroundColor,
                   borderRadius: BorderRadius.circular(AppSpacing.s12),
                 ),
-                child: Icon(
-                  icon,
-                  size: AppSpacing.s24,
-                  color: AppColors.textPrimary,
-                ),
+                child: Icon(icon, size: 20, color: AppColors.textPrimary),
               ),
               const SizedBox(width: AppSpacing.s12),
               Expanded(child: Text(title, style: AppTextStyles.titleSection)),

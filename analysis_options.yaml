@@ -10,6 +10,10 @@
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
+  errors:
+    # Abaikan hint deprecate flutter/material.dart di SDK terbaru biar seluruh tim
+    # tetap memakai import standar yang sama dan tidak bentrok saat merge.
+    deprecated_member_use: ignore
   exclude:
     - build/**
     - android/**

@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:scrollless/core/constants/tracked_apps.dart';
 import 'package:scrollless/core/models/reminder_record.dart';
 import 'package:scrollless/core/theme/app_theme.dart';
+import 'package:scrollless/shared/widgets/tracked_app_logo.dart';
 
 /// Satu baris snapshot reminder, dipakai kartu Insights dan layar kalender.
 class ReminderHistoryRow extends StatelessWidget {
@@ -34,18 +35,11 @@ class ReminderHistoryRow extends StatelessWidget {
         children: [
           Row(
             children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: AppColors.surfaceStatus,
-                  borderRadius: BorderRadius.circular(AppSpacing.s12),
-                ),
-                child: const Icon(
-                  Icons.phone_android,
-                  size: 22,
-                  color: AppColors.textPrimary,
-                ),
+              TrackedAppLogo(
+                packageName: record.packageName,
+                appName: reminderAppName(record.packageName),
+                size: 40,
+                borderRadius: AppSpacing.s12,
               ),
               const SizedBox(width: AppSpacing.s12),
               Expanded(

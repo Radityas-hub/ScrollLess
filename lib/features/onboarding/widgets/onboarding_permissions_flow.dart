@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:scrollless/features/onboarding/providers/onboarding_providers.dart';
@@ -13,12 +15,18 @@ class OnboardingPermissionsFlow extends ConsumerWidget {
   /// Slot kartu "Usage Access Permission" (Dev 1).
   final Widget usageAccessCard;
 
+  Future<void> _completeOnboarding(BuildContext context, WidgetRef ref) async {
+    await ref.read(onboardingCompletedProvider.notifier).complete();
+    if (context.mounted) {
+      Navigator.of(context).popUntil((route) => route.isFirst);
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return OnboardingPermissionsScreen(
       usageAccessCard: usageAccessCard,
-      onContinue: () =>
-          ref.read(onboardingCompletedProvider.notifier).complete(),
+      onContinue: () => unawaited(_completeOnboarding(context, ref)),
     );
   }
 }

@@ -56,6 +56,7 @@ final focusChallengeListProvider = FutureProvider<List<FocusChallengeSession>>((
 
 /// Ringkasan pemakaian 7 hari terakhir untuk kartu Weekly Usage di Insights.
 final weeklyUsageProvider = FutureProvider<WeeklyUsageSummary>((ref) async {
+  ref.watch(limitRulesProvider);
   final service = WeeklyUsageService(
     usageRepository: ref.watch(usageRepositoryProvider),
     limitRuleRepository: ref.watch(limitRuleRepositoryProvider),

@@ -4,7 +4,9 @@ import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/features/tracking/screens/set_daily_limit_screen.dart';
 
 void main() {
-  testWidgets('menampilkan header dan kartu gentle nudge', (tester) async {
+  testWidgets('menampilkan header, kontrol limit, dan kartu gentle nudge', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.light,
@@ -16,12 +18,42 @@ void main() {
     );
 
     expect(find.text('Set Daily Limit'), findsOneWidget);
-    expect(
-      find.textContaining('Pengaturan limit untuk Instagram'),
-      findsOneWidget,
-    );
+    expect(find.text('Instagram'), findsOneWidget);
+    expect(find.text('Current limit · 30 min / day'), findsOneWidget);
+    expect(find.text('Your daily limit'), findsOneWidget);
+    expect(find.text('Resets at midnight'), findsOneWidget);
+    expect(find.byKey(const Key('selected-limit-label')), findsOneWidget);
+    expect(find.text('Custom time'), findsOneWidget);
     expect(find.text('A gentle nudge'), findsOneWidget);
     expect(find.text('ScrollLess · At 30 min of Instagram'), findsOneWidget);
+  });
+
+  testWidgets('mengubah preset memperbarui preview nudge dan menyimpan limit', (
+    tester,
+  ) async {
+    int? savedMinutes;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: SetDailyLimitScreen(
+          appName: 'Instagram',
+          packageName: 'com.instagram.android',
+          onSaveLimit: (minutes) async => savedMinutes = minutes,
+        ),
+      ),
+    );
+
+    await tester.tap(find.byKey(const Key('limit-preset-45')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('ScrollLess · At 45 min of Instagram'), findsOneWidget);
+
+    final saveButton = find.byKey(const Key('save-limit-button'));
+    await tester.scrollUntilVisible(saveButton, 150);
+    await tester.tap(saveButton);
+    await tester.pumpAndSettle();
+
+    expect(savedMinutes, 45);
   });
 
   testWidgets('Preview Popup membuka dialog mode preview dan bisa ditutup', (
@@ -41,7 +73,9 @@ void main() {
       ),
     );
 
-    await tester.tap(find.text('Preview'));
+    final previewButton = find.text('Preview');
+    await tester.scrollUntilVisible(previewButton, 150);
+    await tester.tap(previewButton);
     await tester.pumpAndSettle();
 
     expect(find.text('Take a Break'), findsOneWidget);
@@ -72,7 +106,9 @@ void main() {
       ),
     );
 
-    await tester.tap(find.text('Test Notif'));
+    final testNotifButton = find.text('Test Notif');
+    await tester.scrollUntilVisible(testNotifButton, 150);
+    await tester.tap(testNotifButton);
     await tester.pumpAndSettle();
 
     expect(called, 1);

@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:scrollless/core/constants/tracked_apps.dart';
 import 'package:scrollless/core/models/violation.dart';
 import 'package:scrollless/core/theme/app_theme.dart';
+import 'package:scrollless/shared/widgets/tracked_app_logo.dart';
 
 String resolveTrackedAppName(String packageName) {
   for (final app in supportedApps) {
@@ -30,18 +31,11 @@ class PenaltyHistoryRow extends StatelessWidget {
 
     return Row(
       children: [
-        Container(
-          width: 36,
-          height: 36,
-          decoration: BoxDecoration(
-            color: AppColors.statusOver.withValues(alpha: 0.14),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: const Icon(
-            Icons.warning_amber_rounded,
-            size: 20,
-            color: AppColors.statusOver,
-          ),
+        TrackedAppLogo(
+          packageName: violation.packageName,
+          appName: appName,
+          size: 36,
+          borderRadius: 10,
         ),
         const SizedBox(width: AppSpacing.s12),
         Expanded(
