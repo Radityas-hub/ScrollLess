@@ -40,15 +40,15 @@ class GentleNudgeCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: AppSpacing.touchTarget - AppSpacing.s8,
-                height: AppSpacing.touchTarget - AppSpacing.s8,
-                decoration: const BoxDecoration(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
                   color: AppColors.surfaceTonal,
-                  shape: BoxShape.circle,
+                  borderRadius: BorderRadius.circular(14),
                 ),
                 child: const Icon(
                   Icons.notifications_none,
-                  size: AppSpacing.s24,
+                  size: 19,
                   color: AppColors.textPrimary,
                 ),
               ),

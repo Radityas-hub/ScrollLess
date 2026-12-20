@@ -56,12 +56,13 @@ class LimitReachedDialog extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: _cardTopGap - _mascotOverlap),
             child: Stack(
+              clipBehavior: Clip.none,
               children: [
                 Container(
                   width: double.infinity,
                   padding: const EdgeInsets.fromLTRB(
                     AppSpacing.s24,
-                    _mascotOverlap + AppSpacing.s8,
+                    _mascotOverlap + AppSpacing.s16,
                     AppSpacing.s24,
                     AppSpacing.s24,
                   ),
@@ -168,28 +169,64 @@ class LimitReachedDialog extends StatelessWidget {
                     ),
                   ),
                 ),
+                Positioned(
+                  top: 8,
+                  right: 8,
+                  child: Material(
+                    color: AppColors.surfaceDefault,
+                    shape: const CircleBorder(),
+                    elevation: 0,
+                    child: InkWell(
+                      key: const Key('limit-dialog-dismiss'),
+                      customBorder: const CircleBorder(),
+                      onTap: () => Navigator.of(context).pop(),
+                      child: Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(color: AppColors.borderSubtle),
+                          boxShadow: AppShadows.cardSubtle,
+                        ),
+                        child: const Icon(
+                          Icons.close_rounded,
+                          size: 20,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
           Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.s24,
-                  vertical: AppSpacing.s16,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.surfaceTonal,
-                  borderRadius: BorderRadius.circular(AppRadius.pill),
-                  boxShadow: AppShadows.speech,
-                ),
-                child: Text(
-                  'Whoa, thumb workout again? 👀',
-                  style: AppTextStyles.titleMedium,
-                ),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.s24,
+                      vertical: AppSpacing.s16,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.surfaceTonal,
+                      borderRadius: BorderRadius.circular(20),
+                      boxShadow: AppShadows.speech,
+                    ),
+                    child: Text(
+                      'Whoa, thumb workout again? 👀',
+                      style: AppTextStyles.titleMedium,
+                    ),
+                  ),
+                  const CustomPaint(
+                    size: Size(20, 10),
+                    painter: _SpeechTailPainter(),
+                  ),
+                ],
               ),
-              const SizedBox(height: AppSpacing.s8),
               Image.asset(
                 AppAssets.mascotBreak,
                 height: _mascotHeight,
@@ -201,4 +238,21 @@ class LimitReachedDialog extends StatelessWidget {
       ),
     );
   }
+}
+
+class _SpeechTailPainter extends CustomPainter {
+  const _SpeechTailPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path()
+      ..moveTo(0, 0)
+      ..lineTo(size.width / 2, size.height)
+      ..lineTo(size.width, 0)
+      ..close();
+    canvas.drawPath(path, Paint()..color = AppColors.surfaceTonal);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

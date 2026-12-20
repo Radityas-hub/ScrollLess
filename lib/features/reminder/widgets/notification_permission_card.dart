@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/features/reminder/providers/reminder_providers.dart';
 import 'package:scrollless/shared/widgets/permission_card.dart';
 
@@ -52,6 +53,7 @@ class _NotificationPermissionCardState
       busy: permission.isLoading,
       enableLabel: needsSettings ? 'Open Settings' : 'Enable',
       deniedLabel: needsSettings ? 'Denied' : 'Not enabled',
+      iconBackgroundColor: AppColors.surfaceTonal,
       onPressed: needsSettings ? _openSettings : _enable,
     );
   }

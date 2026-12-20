@@ -15,7 +15,7 @@ void main() {
   final sampleNow = DateTime(2026, 11, 2, 14, 41);
 
   group('MonitoredAppsScreen (Part 3)', () {
-    testWidgets('displays monitored apps, usage, limits, and active count', (
+    testWidgets('displays monitored apps, usage, limits, Add App, and banner', (
       tester,
     ) async {
       final usageRepo = InMemoryUsageRepository(
@@ -55,9 +55,10 @@ void main() {
       expect(find.text('2 actively tracked'), findsOneWidget);
       expect(find.text('Instagram'), findsOneWidget);
       expect(find.text('TikTok'), findsOneWidget);
-      expect(find.text('28 min'), findsOneWidget);
-      expect(find.text('19 min'), findsOneWidget);
+      expect(find.textContaining('28 min'), findsOneWidget);
+      expect(find.textContaining('19 min'), findsOneWidget);
       expect(find.text('Tracking active'), findsNWidgets(2));
+      expect(find.text('Add App'), findsOneWidget);
       expect(find.text('Small limits. Big wins.'), findsOneWidget);
     });
 
@@ -149,7 +150,7 @@ void main() {
     });
 
     testWidgets(
-      'navigates from TrackingScreen to MonitoredAppsScreen and syncs updates back',
+      'tapping app card on TrackingScreen opens SetDailyLimitScreen and syncs updates back',
       (tester) async {
         final usageRepo = InMemoryUsageRepository(
           snapshots: [
@@ -183,22 +184,22 @@ void main() {
         expect(find.text('2 apps'), findsOneWidget);
         expect(find.text('of 60 min'), findsOneWidget);
 
-        await tester.tap(find.byKey(const Key('open-monitored-apps-icon')));
-        await tester.pumpAndSettle();
-
-        expect(find.byKey(const Key('monitored-apps-screen')), findsOneWidget);
-
         await tester.tap(
-          find.byKey(const Key('toggle-tracking-$tiktokPackage')),
+          find.byKey(const Key('dashboard-app-card-$tiktokPackage')),
         );
         await tester.pumpAndSettle();
-        expect(find.text('1 actively tracked'), findsOneWidget);
 
-        await tester.pageBack();
+        expect(find.byKey(const Key('set-daily-limit-screen')), findsOneWidget);
+
+        await tester.tap(find.byKey(const Key('limit-preset-45')));
         await tester.pumpAndSettle();
 
-        expect(find.text('1 app'), findsOneWidget);
-        expect(find.text('of 30 min'), findsOneWidget);
+        final saveButton = find.byKey(const Key('save-limit-button'));
+        await tester.scrollUntilVisible(saveButton, 150);
+        await tester.tap(saveButton);
+        await tester.pumpAndSettle();
+
+        expect(find.text('of 75 min'), findsOneWidget);
       },
     );
   });

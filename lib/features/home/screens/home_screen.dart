@@ -3,13 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:scrollless/core/constants/tracked_apps.dart';
 import 'package:scrollless/core/models/reminder_record.dart';
 import 'package:scrollless/core/services/notification_service.dart';
+import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/features/home/providers/navigation_provider.dart';
+import 'package:scrollless/features/punishment/screens/focus_challenge_screen.dart';
 import 'package:scrollless/features/punishment/screens/progress_screen.dart';
 import 'package:scrollless/features/reminder/providers/reminder_providers.dart';
-import 'package:scrollless/features/reminder/screens/reminder_screen.dart';
 import 'package:scrollless/features/reminder/services/reminder_dialog_trigger.dart';
 import 'package:scrollless/features/reminder/widgets/limit_reached_dialog.dart';
-import 'package:scrollless/features/settings/screens/settings_screen.dart';
+import 'package:scrollless/features/tracking/screens/monitored_apps_screen.dart';
 import 'package:scrollless/features/tracking/screens/tracking_screen.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
@@ -21,12 +22,6 @@ class HomeScreen extends ConsumerStatefulWidget {
 
 class _HomeScreenState extends ConsumerState<HomeScreen>
     with WidgetsBindingObserver {
-  static const _screens = <Widget>[
-    TrackingScreen(),
-    ReminderScreen(),
-    ProgressScreen(),
-  ];
-
   bool _checkingLimitDialog = false;
 
   @override
@@ -61,7 +56,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
 
     // Kosongkan agar tap yang sama tidak memindahkan tab berulang kali.
     NotificationService.instance.tappedPayload.value = null;
-    ref.read(navigationIndexProvider.notifier).select(1);
+    // Pindah ke tab Insights (index 3) yang menampilkan Reminder History.
+    ref.read(navigationIndexProvider.notifier).select(3);
   }
 
   Future<void> _maybeShowLimitDialog() async {
@@ -125,50 +121,118 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
 
   @override
   Widget build(BuildContext context) {
-    final selectedIndex = ref.watch(navigationIndexProvider);
+    final selectedIndex = ref.watch(navigationIndexProvider).clamp(0, 3);
+
+    final screens = <Widget>[
+      TrackingScreen(
+        onStartFocusChallenge: () =>
+            ref.read(navigationIndexProvider.notifier).select(2),
+      ),
+      const MonitoredAppsScreen(showAppBar: false),
+      const FocusChallengeScreen(showAppBar: false),
+      const ProgressScreen(),
+    ];
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('ScrollLess'),
-        actions: [
-          IconButton(
-            key: const Key('settings-button'),
-            tooltip: 'Pengaturan',
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
-            ),
-            icon: const Icon(Icons.settings_outlined),
-          ),
-        ],
-      ),
+      backgroundColor: AppColors.backgroundDefault,
       body: SafeArea(
-        child: IndexedStack(index: selectedIndex, children: _screens),
+        child: IndexedStack(index: selectedIndex, children: screens),
       ),
-      bottomNavigationBar: NavigationBar(
+      bottomNavigationBar: _FigmaBottomNavigationBar(
         selectedIndex: selectedIndex,
-        onDestinationSelected: ref
-            .read(navigationIndexProvider.notifier)
-            .select,
-        destinations: const [
-          NavigationDestination(
-            key: Key('tracking-tab'),
-            icon: Icon(Icons.query_stats_outlined),
-            selectedIcon: Icon(Icons.query_stats),
-            label: 'Tracking',
+        onSelected: ref.read(navigationIndexProvider.notifier).select,
+      ),
+    );
+  }
+}
+
+class _FigmaBottomNavigationBar extends StatelessWidget {
+  const _FigmaBottomNavigationBar({
+    required this.selectedIndex,
+    required this.onSelected,
+  });
+
+  final int selectedIndex;
+  final ValueChanged<int> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    const items = <({Key key, IconData icon, String label})>[
+      (key: Key('home-tab'), icon: Icons.home_outlined, label: 'Home'),
+      (key: Key('apps-tab'), icon: Icons.grid_view_rounded, label: 'Apps'),
+      (key: Key('focus-tab'), icon: Icons.timer_outlined, label: 'Focus'),
+      (
+        key: Key('insights-tab'),
+        icon: Icons.bar_chart_rounded,
+        label: 'Insights',
+      ),
+    ];
+
+    return Container(
+      decoration: const BoxDecoration(
+        color: AppColors.surfaceDefault,
+        border: Border(top: BorderSide(color: AppColors.borderSubtle)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: SizedBox(
+          height: 76,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 9, 12, 7),
+            child: Row(
+              children: [
+                for (var i = 0; i < items.length; i++)
+                  Expanded(
+                    child: InkWell(
+                      key: items[i].key,
+                      onTap: () => onSelected(i),
+                      borderRadius: BorderRadius.circular(16),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          AnimatedContainer(
+                            duration: const Duration(milliseconds: 180),
+                            width: 60,
+                            height: 32,
+                            decoration: BoxDecoration(
+                              color: selectedIndex == i
+                                  ? AppColors.actionPrimary
+                                  : Colors.transparent,
+                              borderRadius: BorderRadius.circular(
+                                AppRadius.pill,
+                              ),
+                            ),
+                            child: Icon(
+                              items[i].icon,
+                              size: 21,
+                              color: selectedIndex == i
+                                  ? AppColors.textPrimary
+                                  : AppColors.textSecondary,
+                            ),
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            items[i].label,
+                            style: TextStyle(
+                              fontFamily: AppTextStyles.font,
+                              fontSize: 12,
+                              fontWeight: selectedIndex == i
+                                  ? FontWeight.w900
+                                  : FontWeight.w700,
+                              color: selectedIndex == i
+                                  ? AppColors.textPrimary
+                                  : AppColors.textSecondary,
+                              height: 1.4,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           ),
-          NavigationDestination(
-            key: Key('reminder-tab'),
-            icon: Icon(Icons.notifications_outlined),
-            selectedIcon: Icon(Icons.notifications),
-            label: 'Reminder',
-          ),
-          NavigationDestination(
-            key: Key('progress-tab'),
-            icon: Icon(Icons.emoji_events_outlined),
-            selectedIcon: Icon(Icons.emoji_events),
-            label: 'Progress',
-          ),
-        ],
+        ),
       ),
     );
   }

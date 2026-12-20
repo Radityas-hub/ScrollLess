@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/features/tracking/models/tracking_summary.dart';
 import 'package:scrollless/features/tracking/theme/tracking_palette.dart';
 import 'package:scrollless/shared/widgets/tracked_app_logo.dart';
@@ -21,18 +22,18 @@ class MonitoredAppCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isPaused = !app.enabled;
     final progressColor = isPaused
-        ? TrackingPalette.muted
+        ? AppColors.textSecondary
         : app.isOverLimit
         ? TrackingPalette.dangerAccent
-        : TrackingPalette.lime;
+        : AppColors.actionPrimary;
 
     return Container(
       key: Key('monitored-app-card-${app.packageName}'),
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.all(AppSpacing.s16),
       decoration: BoxDecoration(
-        color: TrackingPalette.surface,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: TrackingPalette.border),
+        color: AppColors.surfaceDefault,
+        borderRadius: BorderRadius.circular(AppRadius.card),
+        boxShadow: AppShadows.cardSubtle,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -53,21 +54,21 @@ class MonitoredAppCard extends StatelessWidget {
                     Text(
                       app.appName,
                       style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
-                        color: TrackingPalette.navy,
+                        fontFamily: AppTextStyles.font,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w900,
+                        color: AppColors.textPrimary,
+                        height: 1.35,
                       ),
                     ),
-                    const SizedBox(height: 2),
                     Text(
                       app.enabled ? 'Tracking active' : 'Tracking paused',
                       key: Key('tracking-status-${app.packageName}'),
-                      style: TextStyle(
-                        fontSize: 12.5,
+                      style: const TextStyle(
+                        fontFamily: AppTextStyles.font,
+                        fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: app.enabled
-                            ? TrackingPalette.limeText
-                            : TrackingPalette.muted,
+                        color: AppColors.textSecondary,
                       ),
                     ),
                   ],
@@ -77,58 +78,77 @@ class MonitoredAppCard extends StatelessWidget {
                 key: Key('toggle-tracking-${app.packageName}'),
                 value: app.enabled,
                 onChanged: isUpdating ? null : onToggleEnabled,
-                activeThumbColor: TrackingPalette.navy,
-                activeTrackColor: TrackingPalette.lime,
-                inactiveThumbColor: TrackingPalette.surface,
-                inactiveTrackColor: TrackingPalette.track,
+                activeThumbColor: AppColors.textPrimary,
+                activeTrackColor: AppColors.actionPrimary,
+                inactiveThumbColor: AppColors.surfaceDefault,
+                inactiveTrackColor: AppColors.stepInactive,
                 trackOutlineColor: const WidgetStatePropertyAll(
                   Colors.transparent,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
           Row(
             crossAxisAlignment: CrossAxisAlignment.baseline,
             textBaseline: TextBaseline.alphabetic,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                TrackingPalette.formatMinutes(app.usedMinutes),
-                key: Key('monitored-used-${app.packageName}'),
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
-                  color: !isPaused && app.isOverLimit
-                      ? TrackingPalette.dangerText
-                      : TrackingPalette.navy,
+              Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: '${app.usedMinutes}',
+                      style: TextStyle(
+                        fontFamily: AppTextStyles.font,
+                        fontSize: 22,
+                        fontWeight: FontWeight.w900,
+                        color: !isPaused && app.isOverLimit
+                            ? TrackingPalette.dangerText
+                            : AppColors.textPrimary,
+                      ),
+                    ),
+                    TextSpan(
+                      text: ' min',
+                      style: TextStyle(
+                        fontFamily: AppTextStyles.font,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w900,
+                        color: !isPaused && app.isOverLimit
+                            ? TrackingPalette.dangerText
+                            : AppColors.textPrimary,
+                      ),
+                    ),
+                  ],
                 ),
+                key: Key('monitored-used-${app.packageName}'),
               ),
               Text(
                 app.isOverLimit && app.enabled
                     ? '${TrackingPalette.formatMinutes(app.overLimitDuration.inMinutes)} over limit'
                     : 'used today',
                 style: TextStyle(
+                  fontFamily: AppTextStyles.font,
                   fontSize: 12,
-                  fontWeight: FontWeight.w500,
+                  fontWeight: FontWeight.w600,
                   color: app.isOverLimit && app.enabled
                       ? TrackingPalette.dangerText
-                      : TrackingPalette.muted,
+                      : AppColors.textSecondary,
                 ),
               ),
             ],
           ),
           const SizedBox(height: 8),
           ClipRRect(
-            borderRadius: BorderRadius.circular(99),
+            borderRadius: BorderRadius.circular(AppRadius.pill),
             child: LinearProgressIndicator(
               value: app.enabled ? app.usageProgress : 0,
-              minHeight: 7,
-              backgroundColor: TrackingPalette.track,
+              minHeight: 6,
+              backgroundColor: AppColors.progressTrack,
               color: progressColor,
             ),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -136,10 +156,12 @@ class MonitoredAppCard extends StatelessWidget {
                 TextSpan(
                   children: [
                     const TextSpan(
-                      text: 'Daily limit: ',
+                      text: 'Daily limit ',
                       style: TextStyle(
+                        fontFamily: AppTextStyles.font,
                         fontSize: 13,
-                        color: TrackingPalette.muted,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.textSecondary,
                       ),
                     ),
                     TextSpan(
@@ -147,9 +169,10 @@ class MonitoredAppCard extends StatelessWidget {
                         app.dailyLimitMinutes,
                       ),
                       style: const TextStyle(
+                        fontFamily: AppTextStyles.font,
                         fontSize: 13,
                         fontWeight: FontWeight.w800,
-                        color: TrackingPalette.navy,
+                        color: AppColors.textPrimary,
                       ),
                     ),
                   ],
@@ -159,21 +182,25 @@ class MonitoredAppCard extends StatelessWidget {
                 key: Key('edit-limit-${app.packageName}'),
                 onPressed: onEditLimit,
                 style: TextButton.styleFrom(
-                  backgroundColor: TrackingPalette.surfaceSoft,
-                  foregroundColor: TrackingPalette.navy,
+                  backgroundColor: AppColors.surfaceTonal,
+                  foregroundColor: AppColors.textPrimary,
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 8,
+                    horizontal: 13,
+                    vertical: 6,
                   ),
-                  minimumSize: Size.zero,
+                  minimumSize: const Size(0, 30),
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(99),
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
                   ),
                 ),
                 child: const Text(
                   'Edit Limit',
-                  style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
+                  style: TextStyle(
+                    fontFamily: AppTextStyles.font,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ),
             ],

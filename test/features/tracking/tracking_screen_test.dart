@@ -27,10 +27,13 @@ void main() {
     );
   }
 
-  group('TrackingScreen (Part 2 Dashboard)', () {
+  group('TrackingScreen (Figma Home Dashboard)', () {
     testWidgets(
-      'renders greeting, ring totals, and per-app cards within limit',
+      'renders greeting, banner, ring totals, per-app cards, focus CTA, and mini stats',
       (tester) async {
+        await tester.binding.setSurfaceSize(const Size(390, 900));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+
         final usageRepo = InMemoryUsageRepository(
           permissionGranted: true,
           snapshots: [
@@ -55,10 +58,13 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(find.text('Dashboard'), findsOneWidget);
         expect(find.text('Good afternoon'), findsOneWidget);
         expect(find.text('Monday, November 2, 2026'), findsOneWidget);
-        expect(find.text('Usage Access active'), findsOneWidget);
+        expect(
+          find.byKey(const Key('usage-permission-granted-banner')),
+          findsOneWidget,
+        );
+        expect(find.text('Ready for a\nmindful break?'), findsOneWidget);
         expect(find.text("Today's screen time"), findsOneWidget);
         expect(find.text('2 apps'), findsOneWidget);
         expect(find.text('Within your limit'), findsOneWidget);
@@ -69,6 +75,10 @@ void main() {
         expect(find.text('TikTok'), findsOneWidget);
         expect(find.textContaining('28 min / 30 min'), findsOneWidget);
         expect(find.textContaining('19 min / 30 min'), findsOneWidget);
+        expect(find.text('Start Focus Challenge'), findsOneWidget);
+        expect(find.text('Current streak'), findsOneWidget);
+        expect(find.text('Penalty points'), findsOneWidget);
+        expect(find.text('Breaks today'), findsOneWidget);
       },
     );
 
@@ -111,7 +121,10 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(find.text('Usage Access active'), findsOneWidget);
+        expect(
+          find.byKey(const Key('usage-permission-granted-banner')),
+          findsOneWidget,
+        );
         expect(find.textContaining('18 min / 30 min'), findsOneWidget);
       },
     );
@@ -148,43 +161,44 @@ void main() {
       expect(find.text('over daily limit'), findsOneWidget);
     });
 
-    testWidgets(
-      'reloads updated usage when dashboard refresh button is tapped',
-      (tester) async {
-        final usageRepo = InMemoryUsageRepository(
-          permissionGranted: true,
-          snapshots: [
-            UsageSnapshot(
-              packageName: instagramPackage,
-              foregroundDuration: const Duration(minutes: 5),
-              capturedAt: sampleNow,
-            ),
-          ],
-        );
-
-        await tester.pumpWidget(
-          buildSubject(
-            usageRepo: usageRepo,
-            limitRepo: InMemoryLimitRuleRepository(),
-          ),
-        );
-        await tester.pumpAndSettle();
-
-        expect(find.textContaining('5 min / 30 min'), findsOneWidget);
-
-        usageRepo.snapshots = [
+    testWidgets('reloads updated usage on pull-to-refresh', (tester) async {
+      final usageRepo = InMemoryUsageRepository(
+        permissionGranted: true,
+        snapshots: [
           UsageSnapshot(
             packageName: instagramPackage,
-            foregroundDuration: const Duration(minutes: 25),
-            capturedAt: sampleNow.add(const Duration(minutes: 20)),
+            foregroundDuration: const Duration(minutes: 5),
+            capturedAt: sampleNow,
           ),
-        ];
+        ],
+      );
 
-        await tester.tap(find.byKey(const Key('dashboard-refresh-button')));
-        await tester.pumpAndSettle();
+      await tester.pumpWidget(
+        buildSubject(
+          usageRepo: usageRepo,
+          limitRepo: InMemoryLimitRuleRepository(),
+        ),
+      );
+      await tester.pumpAndSettle();
 
-        expect(find.textContaining('25 min / 30 min'), findsOneWidget);
-      },
-    );
+      expect(find.textContaining('5 min / 30 min'), findsOneWidget);
+
+      usageRepo.snapshots = [
+        UsageSnapshot(
+          packageName: instagramPackage,
+          foregroundDuration: const Duration(minutes: 25),
+          capturedAt: sampleNow.add(const Duration(minutes: 20)),
+        ),
+      ];
+
+      await tester.fling(
+        find.byKey(const Key('tracking-screen')),
+        const Offset(0, 300),
+        1000,
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('25 min / 30 min'), findsOneWidget);
+    });
   });
 }

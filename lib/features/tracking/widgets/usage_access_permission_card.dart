@@ -36,10 +36,9 @@ class _UsageAccessPermissionCardState
 
     return PermissionCard(
       key: const Key('usage-access-permission-card'),
-      icon: Icons.query_stats_rounded,
+      icon: Icons.bar_chart_rounded,
       title: 'Usage Access Permission',
-      description:
-          'Allow ScrollLess to track daily screen time on monitored apps.',
+      description: 'See how much time you spend in apps and help you stick to your limits.',
       granted: granted,
       busy: permission.isLoading,
       enableLabel: needsSettings ? 'Open Settings' : 'Enable',

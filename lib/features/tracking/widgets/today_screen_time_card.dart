@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/features/tracking/models/tracking_summary.dart';
 import 'package:scrollless/features/tracking/theme/tracking_palette.dart';
 import 'package:scrollless/features/tracking/widgets/screen_time_ring.dart';
@@ -24,127 +25,139 @@ class TodayScreenTimeCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text(
-              "Today's screen time",
-              style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w800,
-                color: TrackingPalette.navy,
+            const Expanded(
+              child: Text(
+                "Today's screen time",
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontFamily: AppTextStyles.font,
+                  fontSize: 19,
+                  fontWeight: FontWeight.w900,
+                  color: AppColors.textPrimary,
+                ),
               ),
             ),
+            const SizedBox(width: AppSpacing.s8),
             Text(
               appCountLabel,
               key: const Key('active-app-count-label'),
               style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: TrackingPalette.muted,
+                fontFamily: AppTextStyles.font,
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                color: AppColors.textSecondary,
               ),
             ),
           ],
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 10),
         Container(
-          padding: const EdgeInsets.all(18),
+          padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: TrackingPalette.surface,
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: TrackingPalette.border),
+            color: AppColors.surfaceDefault,
+            borderRadius: BorderRadius.circular(AppRadius.card),
+            boxShadow: AppShadows.cardSubtle,
           ),
-          child: Column(
+          child: Row(
             children: [
-              Row(
-                children: [
-                  ScreenTimeRing(
-                    usedMinutes: summary.totalUsedMinutes,
-                    limitMinutes: summary.totalLimitMinutes,
-                    progress: summary.totalUsageProgress,
-                    isOverLimit: isOverLimit,
-                  ),
-                  const SizedBox(width: 18),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _LimitStatusPill(
-                          hasActiveApps: hasActiveApps,
-                          isOverLimit: isOverLimit,
-                        ),
-                        const SizedBox(height: 12),
-                        if (!hasActiveApps) ...[
-                          const Text(
-                            'Tracking paused',
-                            style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w800,
-                              color: TrackingPalette.navy,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          const Text(
-                            'Enable an app to start monitoring',
-                            style: TextStyle(
-                              fontSize: 12.5,
-                              color: TrackingPalette.muted,
-                            ),
-                          ),
-                        ] else if (overTotal) ...[
-                          Text(
-                            TrackingPalette.formatMinutes(
-                              summary.totalOverLimitDuration.inMinutes,
-                            ),
-                            key: const Key('summary-headline-duration'),
-                            style: const TextStyle(
-                              fontSize: 24,
-                              fontWeight: FontWeight.w800,
-                              color: TrackingPalette.dangerText,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            summary.totalOverLimitDuration > Duration.zero
-                                ? 'over daily limit'
-                                : 'daily limit reached',
-                            style: const TextStyle(
-                              fontSize: 13,
-                              color: TrackingPalette.muted,
-                            ),
-                          ),
-                        ] else ...[
-                          Text(
-                            TrackingPalette.formatMinutes(
-                              summary.totalRemainingDuration.inMinutes,
-                            ),
-                            key: const Key('summary-headline-duration'),
-                            style: const TextStyle(
-                              fontSize: 24,
-                              fontWeight: FontWeight.w800,
-                              color: TrackingPalette.navy,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          const Text(
-                            'remaining today',
-                            style: TextStyle(
-                              fontSize: 13,
-                              color: TrackingPalette.muted,
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                ],
+              ScreenTimeRing(
+                usedMinutes: summary.totalUsedMinutes,
+                limitMinutes: summary.totalLimitMinutes,
+                progress: summary.totalUsageProgress,
+                isOverLimit: isOverLimit,
               ),
-              if (summary.apps.isNotEmpty) ...[
-                const SizedBox(height: 18),
-                _AppMiniGrid(apps: summary.apps, onAppTap: onAppTap),
-              ],
+              const SizedBox(width: 19),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _LimitStatusPill(
+                      hasActiveApps: hasActiveApps,
+                      isOverLimit: isOverLimit,
+                    ),
+                    const SizedBox(height: 6),
+                    if (!hasActiveApps) ...[
+                      const Text(
+                        'Tracking paused',
+                        style: TextStyle(
+                          fontFamily: AppTextStyles.font,
+                          fontSize: 20,
+                          fontWeight: FontWeight.w900,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      const Text(
+                        'Enable an app to start monitoring',
+                        style: TextStyle(
+                          fontFamily: AppTextStyles.font,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ] else if (overTotal) ...[
+                      Text(
+                        TrackingPalette.formatMinutes(
+                          summary.totalOverLimitDuration.inMinutes,
+                        ),
+                        key: const Key('summary-headline-duration'),
+                        style: const TextStyle(
+                          fontFamily: AppTextStyles.font,
+                          fontSize: 28,
+                          fontWeight: FontWeight.w900,
+                          color: TrackingPalette.dangerText,
+                          height: 1.18,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        summary.totalOverLimitDuration > Duration.zero
+                            ? 'over daily limit'
+                            : 'daily limit reached',
+                        style: const TextStyle(
+                          fontFamily: AppTextStyles.font,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ] else ...[
+                      Text(
+                        TrackingPalette.formatMinutes(
+                          summary.totalRemainingDuration.inMinutes,
+                        ),
+                        key: const Key('summary-headline-duration'),
+                        style: const TextStyle(
+                          fontFamily: AppTextStyles.font,
+                          fontSize: 28,
+                          fontWeight: FontWeight.w900,
+                          color: AppColors.textPrimary,
+                          height: 1.18,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      const Text(
+                        'remaining today',
+                        style: TextStyle(
+                          fontFamily: AppTextStyles.font,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
             ],
           ),
         ),
+        if (summary.apps.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          _AppMiniGrid(apps: summary.apps, onAppTap: onAppTap),
+        ],
       ],
     );
   }
@@ -167,9 +180,9 @@ class _LimitStatusPill extends StatelessWidget {
     final String label;
 
     if (!hasActiveApps) {
-      background = TrackingPalette.surfaceSoft;
-      dotColor = TrackingPalette.muted;
-      textColor = TrackingPalette.muted;
+      background = AppColors.surfaceStatus;
+      dotColor = AppColors.textSecondary;
+      textColor = AppColors.textSecondary;
       label = 'Paused';
     } else if (isOverLimit) {
       background = TrackingPalette.dangerBg;
@@ -177,34 +190,38 @@ class _LimitStatusPill extends StatelessWidget {
       textColor = TrackingPalette.dangerText;
       label = 'Over your limit';
     } else {
-      background = TrackingPalette.limeSoft;
-      dotColor = TrackingPalette.limeText;
-      textColor = TrackingPalette.limeText;
+      background = AppColors.surfaceStatus;
+      dotColor = AppColors.textPrimary;
+      textColor = AppColors.textPrimary;
       label = 'Within your limit';
     }
 
     return Container(
       key: const Key('limit-status-pill'),
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
       decoration: BoxDecoration(
         color: background,
-        borderRadius: BorderRadius.circular(99),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: 6,
-            height: 6,
+            width: 5,
+            height: 5,
             decoration: BoxDecoration(color: dotColor, shape: BoxShape.circle),
           ),
-          const SizedBox(width: 6),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 11.5,
-              fontWeight: FontWeight.w700,
-              color: textColor,
+          const SizedBox(width: 5),
+          Flexible(
+            child: Text(
+              label,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontFamily: AppTextStyles.font,
+                fontSize: 11,
+                fontWeight: FontWeight.w800,
+                color: textColor,
+              ),
             ),
           ),
         ],
@@ -223,7 +240,7 @@ class _AppMiniGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        const spacing = 10.0;
+        const spacing = 12.0;
         final itemWidth = (constraints.maxWidth - spacing) / 2;
         return Wrap(
           spacing: spacing,
@@ -253,87 +270,94 @@ class _AppMiniCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final progressColor = !app.enabled
-        ? TrackingPalette.muted
+        ? AppColors.textSecondary
         : app.isOverLimit
         ? TrackingPalette.dangerAccent
-        : TrackingPalette.lime;
+        : AppColors.actionPrimary;
 
-    return Material(
-      color: TrackingPalette.background,
-      borderRadius: BorderRadius.circular(18),
-      child: InkWell(
-        key: Key('dashboard-app-card-${app.packageName}'),
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: TrackingPalette.border),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  TrackedAppLogo(
-                    packageName: app.packageName,
-                    appName: app.appName,
-                    size: 28,
-                    borderRadius: 8,
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      app.appName,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 13.5,
-                        fontWeight: FontWeight.w700,
-                        color: TrackingPalette.navy,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              Text.rich(
-                TextSpan(
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surfaceDefault,
+        borderRadius: BorderRadius.circular(AppRadius.card),
+        boxShadow: AppShadows.cardSubtle,
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(AppRadius.card),
+        child: InkWell(
+          key: Key('dashboard-app-card-${app.packageName}'),
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(AppRadius.card),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
                   children: [
-                    TextSpan(
-                      text: '${app.usedMinutes} min',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w800,
-                        color: app.isOverLimit
-                            ? TrackingPalette.dangerText
-                            : TrackingPalette.navy,
-                      ),
+                    TrackedAppLogo(
+                      packageName: app.packageName,
+                      appName: app.appName,
+                      size: 26,
+                      borderRadius: 7,
                     ),
-                    TextSpan(
-                      text: app.enabled
-                          ? ' / ${app.dailyLimitMinutes} min'
-                          : ' · Paused',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: TrackingPalette.muted,
+                    const SizedBox(width: 7),
+                    Expanded(
+                      child: Text(
+                        app.appName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontFamily: AppTextStyles.font,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.textPrimary,
+                        ),
                       ),
                     ),
                   ],
                 ),
-              ),
-              const SizedBox(height: 8),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(99),
-                child: LinearProgressIndicator(
-                  value: app.enabled ? app.usageProgress : 0,
-                  minHeight: 6,
-                  backgroundColor: TrackingPalette.track,
-                  color: progressColor,
+                const SizedBox(height: 10),
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: '${app.usedMinutes} min',
+                        style: TextStyle(
+                          fontFamily: AppTextStyles.font,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w900,
+                          color: app.isOverLimit && app.enabled
+                              ? TrackingPalette.dangerText
+                              : AppColors.textPrimary,
+                        ),
+                      ),
+                      TextSpan(
+                        text: app.enabled
+                            ? ' / ${app.dailyLimitMinutes} min'
+                            : ' · Paused',
+                        style: const TextStyle(
+                          fontFamily: AppTextStyles.font,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+                const SizedBox(height: 8),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(AppRadius.pill),
+                  child: LinearProgressIndicator(
+                    value: app.enabled ? app.usageProgress : 0,
+                    minHeight: 5,
+                    backgroundColor: AppColors.progressTrack,
+                    color: progressColor,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/features/tracking/theme/tracking_palette.dart';
 
 class ScreenTimeRing extends StatelessWidget {
@@ -9,7 +10,7 @@ class ScreenTimeRing extends StatelessWidget {
     required this.limitMinutes,
     required this.progress,
     required this.isOverLimit,
-    this.size = 122,
+    this.size = 126,
     super.key,
   });
 
@@ -23,7 +24,7 @@ class ScreenTimeRing extends StatelessWidget {
   Widget build(BuildContext context) {
     final ringColor = isOverLimit
         ? TrackingPalette.dangerAccent
-        : TrackingPalette.lime;
+        : AppColors.actionPrimary;
 
     return SizedBox(
       width: size,
@@ -32,11 +33,11 @@ class ScreenTimeRing extends StatelessWidget {
         painter: _ScreenTimeRingPainter(
           progress: progress.clamp(0.0, 1.0),
           progressColor: ringColor,
-          trackColor: TrackingPalette.track,
+          trackColor: AppColors.progressTrack,
         ),
         child: Center(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 10),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -44,32 +45,38 @@ class ScreenTimeRing extends StatelessWidget {
                   TextSpan(
                     children: [
                       TextSpan(
-                        text: '$usedMinutes',
+                        text: '$usedMinutes ',
                         style: const TextStyle(
-                          fontSize: 26,
-                          fontWeight: FontWeight.w800,
-                          color: TrackingPalette.navy,
-                          height: 1.05,
+                          fontFamily: AppTextStyles.font,
+                          fontSize: 29,
+                          fontWeight: FontWeight.w900,
+                          color: AppColors.textPrimary,
+                          letterSpacing: -1.0,
+                          height: 1.15,
                         ),
                       ),
                       const TextSpan(
-                        text: ' min',
+                        text: 'min',
                         style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                          color: TrackingPalette.navy,
+                          fontFamily: AppTextStyles.font,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w900,
+                          color: AppColors.textPrimary,
+                          letterSpacing: -0.5,
                         ),
                       ),
                     ],
                   ),
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 2),
                 Text(
                   limitMinutes > 0 ? 'of $limitMinutes min' : 'no limit',
                   style: const TextStyle(
+                    fontFamily: AppTextStyles.font,
                     fontSize: 12,
-                    color: TrackingPalette.muted,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textSecondary,
+                    height: 1.4,
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -95,7 +102,7 @@ class _ScreenTimeRingPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    const strokeWidth = 10.0;
+    const strokeWidth = 11.0;
     final radius = (math.min(size.width, size.height) - strokeWidth) / 2;
     final center = Offset(size.width / 2, size.height / 2);
 
