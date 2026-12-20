@@ -15,10 +15,8 @@ import 'package:scrollless/features/tracking/services/hive_limit_rule_repository
 const overlayChannelName = 'scrollless/overlay';
 const overlayEnabledKey = 'overlayEnabled';
 
-/// Level kelipatan limit yang perlu memunculkan overlay, atau null bila belum.
-///
-/// Aturan sama dengan notifikasi berulang: limit, 2x, 3x, ... per hari.
-/// [alreadyResponded] true bila record level ini sudah dipilih pengguna.
+// Menentukan apakah kelipatan batas harian saat ini sudah perlu memunculkan overlay, atau mengembalikan null kalau belum.
+// Aturannya sama seperti notifikasi berulang per kelipatan batas harian, dan melewati level yang sudah ditanggapi pengguna.
 int? nextOverlayLevel({
   required int usageMinutes,
   required int limitMinutes,
@@ -40,11 +38,9 @@ String overlaySeenKey(String packageName, DateTime date) {
   return 'overlaySeen:$packageName:$y-$m-$d';
 }
 
-/// Monitor overlay #20 di isolate utama aplikasi.
-///
-/// Foreground service native menjaga proses tetap hidup; Timer di sini
-/// memeriksa aplikasi foreground (via channel), aturan limit Hive, pemakaian
-/// (UsageRepository), lalu meminta native membuka Activity dialog #19.
+// Pemantau overlay yang berjalan di isolate utama aplikasi.
+// Layanan latar belakang di sisi native menjaga proses tetap aktif, sedangkan timer di sini memeriksa
+// aplikasi yang sedang terbuka, aturan batas harian di Hive, serta durasi pemakaian sebelum meminta sisi native membuka dialog.
 class OverlayMonitor {
   OverlayMonitor._();
 
@@ -101,7 +97,7 @@ class OverlayMonitor {
     try {
       await _channel.invokeMethod<void>('openOverlaySettings');
     } catch (_) {
-      // Channel tidak tersedia (mis. test).
+      // Kalau channel platform belum tersedia, misalnya saat pengujian berjalan, kita lewati saja.
     }
   }
 
@@ -109,7 +105,7 @@ class OverlayMonitor {
     try {
       await _channel.invokeMethod<void>('openAppSettings');
     } catch (_) {
-      // Channel tidak tersedia (mis. test).
+      // Kalau channel platform belum tersedia, misalnya saat pengujian berjalan, kita lewati saja.
     }
   }
 
@@ -119,7 +115,7 @@ class OverlayMonitor {
       final meta = await Hive.openBox<dynamic>(reminderMetaBoxName);
       await meta.put(overlayEnabledKey, enabled);
     } catch (_) {
-      // Biarkan; status UI tetap diperbarui pemanggil.
+      // Biarkan saja karena status tampilan tetap diperbarui oleh pemanggil.
     }
     await _syncEnabledToNative(enabled);
     if (enabled) {
@@ -147,7 +143,7 @@ class OverlayMonitor {
         'enabled': enabled,
       });
     } catch (_) {
-      // Channel tidak tersedia (mis. test).
+      // Kalau channel platform belum tersedia, misalnya saat pengujian berjalan, kita lewati saja.
     }
   }
 
@@ -155,7 +151,7 @@ class OverlayMonitor {
     try {
       await _channel.invokeMethod<void>('startMonitorService');
     } catch (_) {
-      // Channel tidak tersedia.
+      // Lewati apabila channel platform tidak tersedia di lingkungan saat ini.
     }
   }
 
@@ -163,7 +159,7 @@ class OverlayMonitor {
     try {
       await _channel.invokeMethod<void>('stopMonitorService');
     } catch (_) {
-      // Channel tidak tersedia.
+      // Lewati apabila channel platform tidak tersedia di lingkungan saat ini.
     }
   }
 
@@ -182,7 +178,7 @@ class OverlayMonitor {
     try {
       await _checkOnce();
     } catch (_) {
-      // Coba lagi di tick berikutnya.
+      // Kalau gagal pada putaran ini, kita coba lagi otomatis pada jadwal pemeriksaan berikutnya.
     } finally {
       _busy = false;
     }

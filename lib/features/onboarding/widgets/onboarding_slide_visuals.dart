@@ -6,8 +6,7 @@ import 'package:scrollless/features/onboarding/widgets/onboarding_background.dar
 import 'package:scrollless/shared/assets.dart';
 import 'package:scrollless/shared/widgets/tracked_app_logo.dart';
 
-/// Ilustrasi hero Slide 1 ("Stop endless scrolling.") sesuai Figma:
-/// mockup ponsel feed miring, panah lengkung, lencana hati, dan maskot utama.
+// Ilustrasi utama untuk slide pertama yang memperlihatkan ponsel feed miring, panah lengkung, lencana hati, dan maskot.
 class OnboardingSlide1Visual extends StatelessWidget {
   const OnboardingSlide1Visual({super.key});
 
@@ -114,8 +113,7 @@ class OnboardingSlide1Visual extends StatelessWidget {
   }
 }
 
-/// Ilustrasi hero Slide 2 ("Track your screen time") sesuai Figma:
-/// dua kartu mini Instagram & TikTok, speech pill pengingat, dan maskot.
+// Ilustrasi utama untuk slide kedua berisi dua kartu contoh Instagram dan TikTok, balon pengingat, dan maskot.
 class OnboardingSlide2Visual extends StatelessWidget {
   const OnboardingSlide2Visual({super.key});
 
@@ -157,8 +155,7 @@ class OnboardingSlide2Visual extends StatelessWidget {
   }
 }
 
-/// Ilustrasi hero Slide 3 ("Take breaks that actually help") sesuai Figma:
-/// kartu preview Focus challenge 5:00, speech pill, dan maskot.
+// Ilustrasi utama untuk slide ketiga berupa pratinjau Focus Challenge lima menit, balon pesan, dan maskot.
 class OnboardingSlide3Visual extends StatelessWidget {
   const OnboardingSlide3Visual({super.key});
 

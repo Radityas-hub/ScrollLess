@@ -8,11 +8,10 @@ import 'package:scrollless/features/reminder/widgets/notification_permission_car
 import 'package:scrollless/features/tracking/providers/tracking_providers.dart';
 import 'package:scrollless/shared/assets.dart';
 
-/// Layar onboarding "Let’s set things up" (R7).
-///
-/// Halaman ini SHARED: kartu Usage Access dimiliki Dev 1 dan masuk lewat
-/// [usageAccessCard], sehingga modul reminder tidak menyalin logika tracking.
-/// Tombol Continue baru aktif setelah kedua izin granted.
+// Halaman pengaturan izin saat pertama kali memakai aplikasi.
+// Layar ini dipakai bersama lintas modul: kartu izin Usage Access dikirim lewat parameter usageAccessCard
+// supaya modul pengingat tidak perlu menyalin logika dari modul tracking, dan tombol Continue baru aktif
+// setelah kedua izin benar-benar diberikan.
 class OnboardingPermissionsScreen extends ConsumerStatefulWidget {
   const OnboardingPermissionsScreen({
     required this.usageAccessCard,
@@ -21,7 +20,7 @@ class OnboardingPermissionsScreen extends ConsumerStatefulWidget {
     this.onBack,
   });
 
-  /// Slot kartu "Usage Access Permission" (Dev 1).
+  // Slot kartu untuk izin Usage Access dari modul tracking.
   final Widget usageAccessCard;
   final VoidCallback? onContinue;
   final VoidCallback? onBack;
@@ -43,7 +42,7 @@ class _OnboardingPermissionsScreenState
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed) return;
-    // Kembali dari Settings (Usage Access) atau dialog izin sistem.
+    // Begitu pengguna kembali dari pengaturan Android atau dialog izin sistem, kita cek ulang kedua izinnya.
     unawaited(ref.read(usagePermissionProvider.notifier).refresh());
     unawaited(ref.read(notificationPermissionProvider.notifier).refresh());
   }
@@ -176,7 +175,7 @@ class _OnboardingPermissionsScreenState
   }
 }
 
-/// Aksen latar krem: lingkaran pucat di kanan atas dan kiri bawah.
+// Aksen latar berwarna krem dengan dua lingkaran lembut di sudut kanan atas dan kiri bawah.
 class _CornerBlobs extends StatelessWidget {
   const _CornerBlobs();
 

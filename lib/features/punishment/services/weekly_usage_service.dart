@@ -3,7 +3,7 @@ import 'package:scrollless/core/models/limit_rule.dart';
 import 'package:scrollless/core/repositories/limit_rule_repository.dart';
 import 'package:scrollless/core/repositories/usage_repository.dart';
 
-/// Titik pemakaian harian (total menit aplikasi dipantau) untuk grafik 7 hari.
+// Menyimpan titik pemakaian satu hari berupa total menit dari seluruh aplikasi yang dipantau untuk grafik mingguan.
 class DailyUsagePoint {
   const DailyUsagePoint({
     required this.date,
@@ -16,7 +16,7 @@ class DailyUsagePoint {
   final bool isToday;
 }
 
-/// Ringkasan pemakaian 7 hari terakhir untuk kartu Weekly Usage di Insights.
+// Ringkasan pemakaian tujuh hari terakhir yang ditampilkan pada kartu grafik mingguan di halaman Insights.
 class WeeklyUsageSummary {
   const WeeklyUsageSummary({
     required this.days,
@@ -33,8 +33,8 @@ class WeeklyUsageSummary {
   bool get hasAnyUsage => days.any((day) => day.totalMinutes > 0);
 }
 
-/// Mengagregasi data 7 hari terakhir melalui kontrak repository di `core/`
-/// tanpa mengakses plugin `usage_stats` secara langsung.
+// Layanan ini merangkum data pemakaian tujuh hari terakhir lewat kontrak repository di folder core
+// tanpa menyentuh plugin usage_stats secara langsung.
 class WeeklyUsageService {
   const WeeklyUsageService({
     required this.usageRepository,

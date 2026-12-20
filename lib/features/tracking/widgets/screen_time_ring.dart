@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/features/tracking/theme/tracking_palette.dart';
 
-// Progress ring screen time harian (gambar manual pakai CustomPainter biar ringan tanpa library chart tambahan).
+// Cincin progres durasi layar harian yang kita gambar sendiri dengan CustomPainter supaya ringan tanpa tambahan library grafik.
 class ScreenTimeRing extends StatelessWidget {
   const ScreenTimeRing({
     required this.usedMinutes,

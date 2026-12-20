@@ -3,10 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:scrollless/features/onboarding/providers/onboarding_providers.dart';
 import 'package:scrollless/features/onboarding/screens/splash_screen.dart';
 
-/// Memilih layar awal berdasarkan flag "onboarding selesai".
-///
-/// Flag belum ada → onboarding; sudah ada → Home. Bila pembacaan Hive gagal,
-/// aplikasi tetap membuka Home (fail-open) agar pengguna tidak terkunci.
+// Gerbang pembuka yang memilih apakah pengguna diarahkan ke onboarding atau langsung masuk ke halaman Home.
+// Jika pembacaan data dari Hive mengalami kendala, kita tetap membuka Home supaya pengguna tidak terjebak di layar awal.
 class StartupGate extends ConsumerWidget {
   const StartupGate({
     required this.onboardingBuilder,

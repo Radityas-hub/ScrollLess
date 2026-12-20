@@ -29,11 +29,11 @@ void callbackDispatcher() {
     _registerHiveAdapters();
 
     if (task == backgroundLimitCheckTask) {
-      // Eventual check (bukan timer presisi): komposisi concrete repository
-      // dilakukan di sini; logika evaluasi murni ada di limit_evaluator.
+      // Pemeriksaan latar belakang ini berjalan secara berkala, bukan timer yang tepat per detik.
+      // Kita susun repository aslinya di sini, sedangkan logika perhitungannya tetap berada di limit_evaluator.
       await NotificationService.instance.initialize();
-      // SATU-SATUNYA cabang demo di codebase (Bab 9.1, docs/architecture.md).
-      // Jangan tambah if (AppConfig.demoMode) di file lain.
+      // Semua pemilihan cabang untuk mode demo kita kumpulkan di satu tempat ini saja,
+      // jadi jangan menambahkan percabangan demoMode di file lain supaya kode tetap bersih.
       const useDemo = AppConfig.demoMode;
       final UsageRepository usageRepository = useDemo
           ? DemoUsageRepository()
@@ -74,8 +74,8 @@ class AppBootstrap {
   }
 }
 
-// Seed rule awal Instagram & TikTok (30 menit) saat install pertama supaya
-// WorkManager dan OverlayMonitor (Dev 2) langsung punya data tanpa nunggu user edit limit.
+// Waktu aplikasi pertama kali dipasang dan penyimpanan masih kosong, kita isi aturan bawaan
+// untuk Instagram dan TikTok selama tiga puluh menit supaya pemeriksaan latar belakang dan overlay langsung bekerja.
 Future<void> _seedDefaultLimitRules() async {
   final repository = HiveLimitRuleRepository();
   final existing = await repository.getAll();

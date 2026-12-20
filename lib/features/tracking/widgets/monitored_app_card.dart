@@ -4,7 +4,7 @@ import 'package:scrollless/features/tracking/models/tracking_summary.dart';
 import 'package:scrollless/features/tracking/theme/tracking_palette.dart';
 import 'package:scrollless/shared/widgets/tracked_app_logo.dart';
 
-// Kartu per aplikasi di halaman Monitored Apps (toggle tracking, durasi hari ini, dan tombol Edit Limit).
+// Kartu setiap aplikasi di halaman Monitored Apps yang memuat sakelar pemantauan, durasi hari ini, dan tombol Edit Limit.
 class MonitoredAppCard extends StatelessWidget {
   const MonitoredAppCard({
     required this.app,

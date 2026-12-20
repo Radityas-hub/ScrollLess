@@ -3,10 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/features/reminder/widgets/limit_reached_dialog.dart';
 
-/// Isi entrypoint overlay #20: menampilkan LimitReachedDialog #19 di Activity
-/// transparan di atas aplikasi lain.
-///
-/// Dipanggil lewat top-level `overlayDialogMain()` di `lib/main.dart`.
+// Bagian ini menjalankan tampilan LimitReachedDialog di dalam Activity transparan
+// yang muncul di atas aplikasi lain. Fungsi ini dipanggil dari overlayDialogMain di main.dart.
 const _channel = MethodChannel('scrollless/overlay_dialog');
 
 Future<void> runOverlayDialog() async {
@@ -23,7 +21,7 @@ Future<void> runOverlayDialog() async {
     usageMinutes = (payload['usageMinutes'] as num?)?.toInt() ?? usageMinutes;
     limitMinutes = (payload['limitMinutes'] as num?)?.toInt() ?? limitMinutes;
   } catch (_) {
-    // Pakai nilai default bila payload gagal dibaca.
+    // Kalau data payload gagal dibaca dari sisi native, kita pakai nilai bawaan saja supaya dialog tetap bisa tampil.
   }
 
   runApp(
@@ -52,7 +50,7 @@ class _OverlayDialogApp extends StatelessWidget {
         'takenBreak': takenBreak,
       });
     } catch (_) {
-      // Activity tetap ditutup lewat tombol sistem bila channel gagal.
+      // Kalau channel gagal dihubungi, pengguna tetap bisa menutup layar ini lewat tombol kembali dari sistem Android.
     }
   }
 

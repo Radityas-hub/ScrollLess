@@ -3,12 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:scrollless/features/onboarding/providers/onboarding_providers.dart';
 import 'package:scrollless/features/onboarding/screens/onboarding_intro_screen.dart';
 
-/// Alur Onboarding 3 slide yang terhubung dengan [onboardingCompletedProvider].
-///
-/// Bila [permissionsBuilder] diberikan (mis. setelah kartu Usage Access Dev 1
-/// terintegrasi), tombol `Get Started`/`Skip` berpindah ke layar izin tersebut;
-/// bila tidak, langsung menandai onboarding selesai sehingga [StartupGate]
-/// masuk ke Home.
+// Penghubung alur tiga slide pengenalan awal dengan provider status onboarding.
+// Kalau halaman izin diberikan lewat permissionsBuilder, menekan Get Started atau Skip akan melanjutkan
+// ke layar pengaturan izin tersebut; kalau tidak, onboarding langsung ditandai selesai agar StartupGate masuk ke Home.
 class OnboardingIntroFlow extends ConsumerWidget {
   const OnboardingIntroFlow({this.permissionsBuilder, super.key});
 

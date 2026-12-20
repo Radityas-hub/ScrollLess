@@ -1,7 +1,7 @@
 import 'package:hive_ce/hive.dart';
 import 'package:scrollless/core/models/focus_challenge_session.dart';
 
-/// Penyimpanan Hive CE untuk riwayat sesi Focus Challenge yang selesai.
+// Penyimpanan lokal menggunakan Hive CE untuk mencatat seluruh sesi Focus Challenge yang sudah selesai.
 class FocusChallengeStore {
   FocusChallengeStore(this._box);
 

@@ -13,8 +13,7 @@ String resolveTrackedAppName(String packageName) {
   return packageName;
 }
 
-/// Satu baris pelanggaran berpoin yang dipakai bersama oleh kartu ringkasan
-/// dan halaman penuh Penalty History.
+// Satu baris catatan pelanggaran berpoin yang dipakai bersama oleh kartu ringkasan dan halaman lengkap riwayat penalti.
 class PenaltyHistoryRow extends StatelessWidget {
   const PenaltyHistoryRow({required this.violation, super.key});
 
@@ -70,7 +69,7 @@ class PenaltyHistoryRow extends StatelessWidget {
   }
 }
 
-/// Kartu ringkasan Penalty History (5 pelanggaran terbaru) pada tab Progress.
+// Kartu ringkasan yang menampilkan lima pelanggaran terbaru pada halaman Insights.
 class PenaltyHistoryCard extends StatelessWidget {
   const PenaltyHistoryCard({
     required this.violations,

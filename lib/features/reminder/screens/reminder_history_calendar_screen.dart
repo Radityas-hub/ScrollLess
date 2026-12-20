@@ -6,15 +6,13 @@ import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/features/reminder/providers/reminder_providers.dart';
 import 'package:scrollless/features/reminder/widgets/reminder_history_row.dart';
 
-/// Kalender Reminder History (R8).
-///
-/// Satu bulan = grid 7x6; titik di tiap tanggal menunjukkan outcome. Memilih
-/// tanggal menampilkan record hari itu di bawah grid. Hanya membaca
-/// [historyListProvider].
+// Halaman kalender bulanan untuk melihat seluruh riwayat pengingat.
+// Setiap bulan disusun dalam grid tujuh kali enam dengan titik status di setiap tanggal,
+// lalu mengetuk tanggal akan menampilkan daftar catatan hari tersebut di bawah kalender.
 class ReminderHistoryCalendarScreen extends ConsumerStatefulWidget {
   const ReminderHistoryCalendarScreen({super.key, this.now});
 
-  /// Untuk test deterministik; produksi memakai DateTime.now().
+  // Parameter opsional untuk pengujian agar tanggalnya tetap; pada pemakaian biasa langsung memakai waktu sekarang.
   final DateTime? now;
 
   @override

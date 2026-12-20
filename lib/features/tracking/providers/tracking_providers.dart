@@ -7,13 +7,14 @@ import 'package:scrollless/features/tracking/services/android_usage_repository.d
 import 'package:scrollless/features/tracking/services/app_usage_tracking_service.dart';
 import 'package:scrollless/features/tracking/services/hive_limit_rule_repository.dart';
 
-// Provider Riverpod modul tracking (Dev 1).
-// Clock dipisah jadi provider sendiri biar waktu test nggak tergantung jam sistem.
+// Kumpulan provider Riverpod untuk modul tracking.
+// Sumber waktu kita pisahkan ke provider sendiri supaya saat pengujian tidak bergantung pada jam sistem.
 final trackingClockProvider = Provider<DateTime Function()>(
   (ref) => DateTime.now,
 );
 
-// Dipakai bareng sama modul Punishment (WeeklyUsageService) — jangan ganti nama provider ini.
+// Kedua provider repository ini juga dipakai oleh modul Punishment untuk menghitung grafik mingguan,
+// jadi nama dan kontraknya kita jaga supaya tetap sama.
 final usageRepositoryProvider = Provider<UsageRepository>(
   (ref) => AndroidUsageRepository(),
 );
@@ -29,7 +30,7 @@ final appUsageTrackingServiceProvider = Provider<AppUsageTrackingService>(
   ),
 );
 
-// Controller izin Usage Access; dipanggil di onboarding dan banner dashboard.
+// Controller untuk mengecek dan meminta izin Usage Access di halaman onboarding serta banner dashboard.
 class UsagePermissionController extends AsyncNotifier<bool> {
   @override
   Future<bool> build() {
@@ -57,7 +58,7 @@ final usagePermissionProvider =
       UsagePermissionController.new,
     );
 
-// Controller aturan batas harian (simpan menit & toggle aktif/pause).
+// Controller ini menyimpan perubahan batas menit harian dan sakelar aktif atau jeda untuk setiap aplikasi.
 class LimitRulesController extends AsyncNotifier<List<LimitRule>> {
   @override
   Future<List<LimitRule>> build() {
@@ -109,7 +110,7 @@ final limitRulesProvider =
       LimitRulesController.new,
     );
 
-// Gabungan status izin + rule limit + durasi pakai hari ini untuk UI tracking.
+// Controller yang menggabungkan status izin, aturan batas harian, dan durasi pemakaian hari ini untuk tampilan tracking.
 class TrackingSummaryController extends AsyncNotifier<DailyTrackingSummary> {
   @override
   Future<DailyTrackingSummary> build() async {

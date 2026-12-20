@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:scrollless/features/onboarding/services/onboarding_store.dart';
 
-/// Store flag onboarding (bisa di-override di test).
+// Provider untuk penyimpanan penanda onboarding yang bisa diganti saat menjalankan pengujian.
 final onboardingStoreProvider = FutureProvider<OnboardingStore>(
   (ref) => OnboardingStore.open(),
 );
 
-/// Status "onboarding selesai" + aksi untuk menandainya.
+// Controller ini menyimpan status apakah pengguna sudah menyelesaikan onboarding beserta aksinya.
 class OnboardingCompletionController extends AsyncNotifier<bool> {
   @override
   Future<bool> build() async {
@@ -14,8 +14,8 @@ class OnboardingCompletionController extends AsyncNotifier<bool> {
     return store.isCompleted();
   }
 
-  /// Menyimpan flag lalu memperbarui state; StartupGate yang mengalihkan
-  /// ke Home. Idempotent bila dipanggil ulang.
+  // Kita simpan penanda selesai lalu perbarui state supaya StartupGate otomatis mengarahkan pengguna ke halaman utama.
+  // Fungsi ini aman kalau dipanggil lebih dari sekali.
   Future<void> complete() async {
     final store = await ref.read(onboardingStoreProvider.future);
     await store.markCompleted();

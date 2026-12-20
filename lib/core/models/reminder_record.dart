@@ -2,7 +2,7 @@ import 'package:hive_ce/hive.dart';
 
 part 'reminder_record.g.dart';
 
-/// Outcome dialog reminder.
+// Pilihan hasil tanggapan pengguna saat dialog pengingat muncul di layar.
 @HiveType(typeId: 3)
 enum ReminderOutcome {
   @HiveField(0)
@@ -14,15 +14,14 @@ enum ReminderOutcome {
   @HiveField(2)
   continued,
 
-  /// Khusus simulasi DEMO_MODE. BUKAN pelanggaran nyata (Bab 9.1).
+  // Nilai ini khusus dipakai untuk simulasi mode demo, jadi bukan pelanggaran yang sebenarnya.
   @HiveField(3)
   demoSimulated,
 }
 
-/// Satu kejadian notifikasi reminder yang terkirim (owned modul reminder).
-///
-/// Beda dari `Violation`: ini BUKAN pelanggaran berpoin, hanya catatan
-/// "pengguna sudah diingatkan pada ...". Penalty tetap milik alur punishment.
+// Model ini mencatat setiap pengingat yang pernah dikirim oleh modul reminder.
+// Berbeda dari Violation, catatan ini bukan pelanggaran berpoin melainkan sekadar bukti bahwa
+// pengguna sudah diingatkan pada waktu tertentu, sedangkan pemberian poin tetap diurus modul punishment.
 @HiveType(typeId: 2)
 class ReminderRecord {
   const ReminderRecord({
@@ -34,7 +33,7 @@ class ReminderRecord {
     this.outcome = ReminderOutcome.shown,
   });
 
-  /// ID deterministik agar pengiriman idempotent: `{packageName}:{yyyy-MM-dd}`.
+  // Kita buat ID yang konsisten berdasarkan nama paket dan tanggal supaya pengingat yang sama tidak tercatat dua kali.
   static String idFor({required String packageName, required DateTime date}) {
     final y = date.year.toString().padLeft(4, '0');
     final m = date.month.toString().padLeft(2, '0');
@@ -42,10 +41,8 @@ class ReminderRecord {
     return '$packageName:$y-$m-$d';
   }
 
-  /// ID untuk kelipatan limit ke-[level] pada hari tersebut.
-  ///
-  /// Level 1 memakai [idFor] agar record lama tetap kompatibel; level
-  /// berikutnya memakai `{packageName}:{yyyy-MM-dd}:{level}`.
+  // Untuk pengingat kelipatan batas harian pada hari yang sama, level pertama tetap memakai format dasar
+  // supaya data lama tetap terbaca, sedangkan level berikutnya diberi tambahan angka level di belakangnya.
   static String idForLevel({
     required String packageName,
     required DateTime date,
@@ -55,8 +52,8 @@ class ReminderRecord {
     return level <= 1 ? base : '$base:$level';
   }
 
-  /// Kebalikan [idForLevel]: 1 untuk ID dasar, level untuk ID ber-suffix,
-  /// dan 0 bila ID bukan milik package + tanggal tersebut.
+  // Kebalikan dari idForLevel untuk membaca angka level dari sebuah ID catatan.
+  // Hasilnya satu untuk format dasar, angka level untuk format bertingkat, atau nol kalau tidak cocok.
   static int levelFromId({
     required String id,
     required String packageName,
@@ -70,7 +67,7 @@ class ReminderRecord {
     return (parsed == null || parsed < 2) ? 0 : parsed;
   }
 
-  /// Salinan dengan outcome baru (dipakai saat pengguna memilih tombol dialog).
+  // Membuat salinan catatan dengan status tanggapan baru setelah pengguna menekan tombol pada dialog.
   ReminderRecord copyWith({ReminderOutcome? outcome}) {
     return ReminderRecord(
       id: id,

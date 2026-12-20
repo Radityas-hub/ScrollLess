@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:scrollless/core/models/limit_rule.dart';
 
-// Model status pemakaian satu aplikasi hari ini (gabungan rule Hive + durasi usage).
+// Model ini menggabungkan aturan batas harian dari Hive dengan durasi pemakaian aplikasi hari ini.
 @immutable
 class AppTrackingStatus {
   const AppTrackingStatus({
@@ -26,7 +26,7 @@ class AppTrackingStatus {
 
   int get usedMinutes => usedDuration.inMinutes;
 
-  // Kalau sudah pas sama limit kita anggap over-limit biar indikator UI langsung berubah.
+  // Begitu durasi pemakaian sudah tepat menyentuh batas harian, kita langsung menandainya melewati batas supaya tampilan segera memberi peringatan.
   bool get isOverLimit =>
       enabled && dailyLimitMinutes > 0 && usedDuration >= dailyLimit;
 
@@ -77,7 +77,7 @@ class AppTrackingStatus {
   );
 }
 
-// Ringkasan screen time harian untuk Dashboard (Home) dan halaman Monitored Apps.
+// Ringkasan pemakaian layar harian yang kita pakai di halaman Dashboard dan Monitored Apps.
 @immutable
 class DailyTrackingSummary {
   const DailyTrackingSummary({

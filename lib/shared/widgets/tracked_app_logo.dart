@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/shared/assets.dart';
 
-// Widget bersama untuk menampilkan logo Instagram & TikTok di seluruh modul
-// (onboarding, dashboard, monitored apps, limit, reminder, dan penalty history).
+// Widget bersama ini dipakai untuk menampilkan logo Instagram dan TikTok di seluruh halaman aplikasi,
+// mulai dari onboarding, dashboard, daftar aplikasi, pengaturan batas harian, riwayat pengingat, sampai riwayat penalti.
 class TrackedAppLogo extends StatelessWidget {
   const TrackedAppLogo({
     this.packageName,
@@ -25,7 +25,7 @@ class TrackedAppLogo extends StatelessWidget {
     if (pkg == 'com.instagram.android' || name == 'instagram') {
       return AppAssets.logoInstagram;
     }
-    // TikTok di beberapa HP region Asia/Indonesia pakai package trill, jadi kita cocokkan keduanya.
+    // Di beberapa ponsel wilayah Asia dan Indonesia, TikTok memakai nama paket trill, jadi keduanya kita cocokkan sekaligus.
     if (pkg == 'com.zhiliaoapp.musically' ||
         pkg == 'com.ss.android.ugc.trill' ||
         name == 'tiktok') {

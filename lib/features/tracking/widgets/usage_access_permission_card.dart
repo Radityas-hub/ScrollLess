@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:scrollless/features/tracking/providers/tracking_providers.dart';
 import 'package:scrollless/shared/widgets/permission_card.dart';
 
-// Kartu izin Usage Access (slot Dev 1) untuk halaman OnboardingPermissionsScreen (Dev 2).
+// Kartu izin Usage Access dari modul tracking yang dipasang pada halaman OnboardingPermissionsScreen.
 class UsageAccessPermissionCard extends ConsumerStatefulWidget {
   const UsageAccessPermissionCard({super.key});
 

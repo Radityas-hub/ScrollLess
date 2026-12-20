@@ -6,11 +6,8 @@ import 'package:scrollless/features/reminder/providers/reminder_providers.dart';
 import 'package:scrollless/features/reminder/screens/reminder_history_calendar_screen.dart';
 import 'package:scrollless/features/reminder/widgets/reminder_history_row.dart';
 
-/// Kartu Reminder History (R8) di Insights.
-///
-/// Menampilkan 5 snapshot terbaru; daftar lengkap dibuka sebagai kalender.
-/// Hanya membaca [historyListProvider], tidak menyentuh UsageStats atau
-/// Violation.
+// Kartu ringkasan riwayat pengingat di halaman Insights yang menampilkan lima catatan terbaru
+// beserta tombol untuk membuka kalender lengkap, hanya dengan membaca historyListProvider.
 class ReminderHistoryCard extends ConsumerWidget {
   const ReminderHistoryCard({super.key});
 

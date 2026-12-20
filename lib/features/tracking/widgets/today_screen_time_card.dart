@@ -5,7 +5,7 @@ import 'package:scrollless/features/tracking/theme/tracking_palette.dart';
 import 'package:scrollless/features/tracking/widgets/screen_time_ring.dart';
 import 'package:scrollless/shared/widgets/tracked_app_logo.dart';
 
-// Seksi "Today's screen time" di Dashboard: kartu ring total + 2 kartu mini per app.
+// Bagian Today's screen time di Dashboard yang berisi kartu cincin total pemakaian dan dua kartu mini untuk masing-masing aplikasi.
 class TodayScreenTimeCard extends StatelessWidget {
   const TodayScreenTimeCard({required this.summary, this.onAppTap, super.key});
 

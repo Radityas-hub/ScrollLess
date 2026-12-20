@@ -6,8 +6,7 @@ class NotificationService {
 
   static final instance = NotificationService._();
 
-  /// Payload notifikasi yang terakhir diketuk. Didengar HomeScreen untuk
-  /// memindahkan tab (lihat issue #13).
+  // Menyimpan data notifikasi yang terakhir diketuk pengguna agar HomeScreen tahu harus berpindah tab.
   final ValueNotifier<String?> tappedPayload = ValueNotifier<String?>(null);
 
   final FlutterLocalNotificationsPlugin _plugin =
@@ -27,7 +26,7 @@ class NotificationService {
       },
     );
 
-    // Kasus app mati lalu dibuka dari notifikasi.
+    // Bagian ini menangani kondisi ketika aplikasi sedang tertutup lalu dibuka langsung dari ketukan notifikasi.
     final launchDetails = await _plugin.getNotificationAppLaunchDetails();
     if (launchDetails?.didNotificationLaunchApp ?? false) {
       tappedPayload.value = launchDetails?.notificationResponse?.payload;
@@ -44,12 +43,12 @@ class NotificationService {
           >();
       return await android?.requestNotificationsPermission() ?? false;
     } catch (_) {
-      // Plugin tak tersedia (mis. unit test): anggap belum diberi.
+      // Kalau plugin platform belum tersedia, misalnya saat pengujian berjalan, kita anggap izinnya belum aktif.
       return false;
     }
   }
 
-  /// Status saat ini tanpa memicu dialog. false bila belum pernah diberi.
+  // Memeriksa status izin notifikasi saat ini tanpa memunculkan dialog sistem, dan mengembalikan false kalau belum diizinkan.
   Future<bool> areNotificationsEnabled() async {
     try {
       final android = _plugin

@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:scrollless/core/theme/app_theme.dart';
 
-/// Panel simulasi Demo Mode (Bab 9.1) agar demonstrasi penalty & focus
-/// challenge dapat dilakukan secara instan tanpa menunggu limit nyata.
+// Panel simulasi khusus mode demo supaya kita bisa memperagakan penambahan penalti dan Focus Challenge secara instan tanpa menunggu batas waktu asli.
 class PunishmentDemoCard extends StatelessWidget {
   const PunishmentDemoCard({
     required this.onSimulateViolation,

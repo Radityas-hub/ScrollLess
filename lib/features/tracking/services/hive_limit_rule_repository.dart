@@ -2,8 +2,8 @@ import 'package:hive_ce/hive.dart';
 import 'package:scrollless/core/models/limit_rule.dart';
 import 'package:scrollless/core/repositories/limit_rule_repository.dart';
 
-// Penyimpanan lokal LimitRule pakai Hive CE.
-// Box 'limit_rules' ini juga dipakai modul Reminder & WeeklyUsage (Dev 2 & Dev 3).
+// Penyimpanan lokal untuk aturan batas harian menggunakan Hive CE.
+// Box limit_rules ini juga ikut dibaca oleh modul Reminder dan perhitungan grafik mingguan di modul Punishment.
 class HiveLimitRuleRepository implements LimitRuleRepository {
   static const boxName = 'limit_rules';
 

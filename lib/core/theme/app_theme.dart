@@ -13,8 +13,7 @@ abstract class AppColors {
   static const surfaceStatus = Color(0xFFEEF2E3); // badge, statistik
   static const progressTrack = Color(0xFFEEF2E9); // jalur progress
 
-  // Snapshot Reminder History (R8). Hex merah masih sementara sampai mockup
-  // final menentukan warna status over-limit.
+  // Warna indikator status untuk riwayat pengingat ketika masih aman atau sudah melewati batas.
   static const statusWithin = Color(0xFFC7EB80);
   static const statusOver = Color(0xFFE06C6C);
 
@@ -227,7 +226,7 @@ class AppTheme {
         thickness: 1,
         space: 1,
       ),
-      // Banner tonal, app bar, chip, switch, navigasi: flat
+      // Tampilan banner, app bar, chip, switch, dan bar navigasi sengaja kita buat datar tanpa bayangan tebal.
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.backgroundDefault,
         elevation: 0,

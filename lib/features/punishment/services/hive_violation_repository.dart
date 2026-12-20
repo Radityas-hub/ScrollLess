@@ -2,7 +2,7 @@ import 'package:hive_ce/hive.dart';
 import 'package:scrollless/core/models/violation.dart';
 import 'package:scrollless/core/repositories/violation_repository.dart';
 
-/// Penyimpanan Hive CE untuk pelanggaran berpoin (`Violation`).
+// Implementasi penyimpanan lokal berbasis Hive CE untuk seluruh catatan pelanggaran berpoin.
 class HiveViolationRepository implements ViolationRepository {
   const HiveViolationRepository({this.boxName = defaultBoxName});
 

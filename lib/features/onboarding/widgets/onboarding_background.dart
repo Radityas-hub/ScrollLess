@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/shared/assets.dart';
 
-/// Latar belakang khas Splash & Onboarding: krem dengan dua aksen lingkaran
-/// lembut di sudut kanan atas dan kiri bawah.
+// Latar belakang bernuansa krem dengan dua lingkaran lembut di sudut kanan atas dan kiri bawah
+// yang dipakai bersama di layar splash dan halaman onboarding.
 class OnboardingBackground extends StatelessWidget {
   const OnboardingBackground({required this.child, super.key});
 
@@ -53,8 +53,7 @@ class _SoftBlob extends StatelessWidget {
   }
 }
 
-/// Lingkaran tonal + aksen kilau + maskot ScrollLess yang dipakai bersama oleh
-/// Splash Screen dan 3 slide Onboarding.
+// Gabungan lingkaran latar, aksen kilau, dan maskot ScrollLess yang dipakai bersama oleh splash dan slide pengenalan.
 class MascotSpotlight extends StatelessWidget {
   const MascotSpotlight({
     this.backdropSize = 208,

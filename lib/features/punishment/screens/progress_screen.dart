@@ -14,14 +14,13 @@ import 'package:scrollless/features/reminder/providers/reminder_providers.dart';
 import 'package:scrollless/features/reminder/widgets/reminder_history_card.dart';
 import 'package:scrollless/shared/assets.dart';
 
-/// Halaman Insights / Your Progress (Dev 3 — Punishment & Gamification).
-///
-/// Menampilkan grafik pemakaian 7 hari, grid 2x2 "Your small wins", pintu
-/// masuk Focus Challenge, Penalty History, serta Reminder History milik Dev 2.
+// Halaman Insights atau Your Progress untuk memantau perkembangan kebiasaan pengguna.
+// Di sini kita menampilkan grafik tujuh hari terakhir, grid pencapaian kecil, pintu masuk Focus Challenge,
+// riwayat penalti, serta riwayat pengingat dari modul Reminder.
 class ProgressScreen extends ConsumerStatefulWidget {
   const ProgressScreen({this.demoModeOverride, super.key});
 
-  /// Hook opsional untuk widget test agar Demo Mode bisa diuji terpisah.
+  // Parameter opsional ini dipakai dalam pengujian widget supaya mode demo bisa diuji secara terpisah.
   final bool? demoModeOverride;
 
   @override

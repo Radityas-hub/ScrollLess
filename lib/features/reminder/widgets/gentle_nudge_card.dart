@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:scrollless/core/theme/app_theme.dart';
 
-/// Kartu preview reminder untuk layar Set Daily Limit (R6).
-///
-/// Dumb widget: hanya menampilkan data, tidak membaca store dan tidak
-/// mengirim notifikasi.
+// Kartu pratinjau notifikasi pengingat untuk halaman Set Daily Limit.
+// Widget ini murni hanya menampilkan tampilan contoh, jadi tidak membaca penyimpanan dan tidak mengirim notifikasi.
 class GentleNudgeCard extends StatelessWidget {
   const GentleNudgeCard({
     super.key,

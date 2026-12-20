@@ -12,8 +12,8 @@ import 'package:scrollless/features/tracking/theme/tracking_palette.dart';
 import 'package:scrollless/shared/assets.dart';
 import 'package:scrollless/shared/widgets/tracked_app_logo.dart';
 
-// Halaman Set Daily Limit: atur & simpan batas harian (Dev 1) digabung dengan
-// preview GentleNudgeCard, popup over-limit, dan notifikasi uji dari modul Reminder (Dev 2).
+// Halaman Set Daily Limit ini menggabungkan pengaturan dan penyimpanan batas harian
+// dengan pratinjau kartu GentleNudgeCard, dialog batas waktu, dan notifikasi uji dari modul pengingat.
 class SetDailyLimitScreen extends StatefulWidget {
   const SetDailyLimitScreen({
     required this.appName,
@@ -28,10 +28,11 @@ class SetDailyLimitScreen extends StatefulWidget {
   final String packageName;
   final int limitMinutes;
 
-  // Opsional buat widget test biar nggak perlu ProviderScope; default pakai limitRulesProvider.
+  // Callback ini bersifat opsional untuk pengujian widget supaya tidak wajib membungkus ProviderScope;
+  // pada pemakaian normal, penyimpanan langsung diteruskan ke limitRulesProvider.
   final Future<void> Function(int dailyLimitMinutes)? onSaveLimit;
 
-  // Opsional buat widget test; kalau null langsung panggil NotificationService.
+  // Callback ini juga opsional untuk pengujian widget; kalau kosong, tombol uji langsung memanggil NotificationService.
   final Future<void> Function()? onTestNotification;
 
   @override
@@ -69,7 +70,7 @@ class _SetDailyLimitScreenState extends State<SetDailyLimitScreen> {
     return rem == 0 ? '${hours}h' : '${hours}h ${rem}m';
   }
 
-  // Bottom sheet custom time biar layar utama tetap ringkas dan nggak penuh slider.
+  // Pilihan waktu kustom kita taruh di bottom sheet supaya tampilan utama tetap rapi dan tidak penuh dengan slider.
   Future<void> _openCustomTimeSheet() async {
     var draftMinutes = _selectedMinutes;
     final chosen = await showModalBottomSheet<int>(

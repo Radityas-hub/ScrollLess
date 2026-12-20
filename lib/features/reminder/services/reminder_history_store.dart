@@ -1,10 +1,8 @@
 import 'package:hive_ce/hive.dart';
 import 'package:scrollless/core/models/reminder_record.dart';
 
-/// Penyimpanan history pengingat (Box `reminder_history`).
-///
-/// Ditulis SEBELUM notifikasi dikirim (record-before-notify) agar
-/// background check Android aman di-run ulang.
+// Penyimpanan lokal riwayat pengingat pada box reminder_history.
+// Catatan selalu kita tulis sebelum notifikasi dikirim supaya pemeriksaan latar belakang Android aman kalau dijalankan ulang.
 class ReminderHistoryStore {
   ReminderHistoryStore(this._box);
 
@@ -15,21 +13,21 @@ class ReminderHistoryStore {
     return ReminderHistoryStore(box);
   }
 
-  /// Idempotent: id sama = overwrite, tidak duplikat.
+  // Menyimpan catatan berdasarkan ID sehingga ID yang sama akan menimpa catatan lama tanpa membuat duplikat.
   Future<void> save(ReminderRecord record) => _box.put(record.id, record);
 
-  /// Terurut notifiedAt desc (terbaru dulu).
+  // Mengembalikan seluruh riwayat dengan urutan dari waktu notifikasi terbaru ke paling lama.
   List<ReminderRecord> listDesc() {
     final records = _box.values.toList()
       ..sort((a, b) => b.notifiedAt.compareTo(a.notifiedAt));
     return records;
   }
 
-  /// null bila belum pernah dikirim (dipakai guard idempotent R2).
+  // Mengembalikan null kalau pengingat dengan ID tersebut belum pernah dikirim sebelumnya.
   ReminderRecord? getById(String id) => _box.get(id);
 
-  /// Level kelipatan limit tertinggi yang sudah dicatat untuk package pada
-  /// tanggal tersebut (0 bila belum ada). Record lama tanpa suffix = level 1.
+  // Mencari level kelipatan batas tertinggi yang sudah tercatat untuk sebuah aplikasi pada tanggal tertentu,
+  // atau nol kalau belum ada sama sekali; format lama tanpa tambahan level dianggap level satu.
   int latestLevelForDate({
     required String packageName,
     required DateTime date,
@@ -46,8 +44,8 @@ class ReminderHistoryStore {
     return latest;
   }
 
-  /// Ubah outcome record yang sudah ada. false bila record tidak ditemukan,
-  /// sehingga pilihan dialog tidak pernah membuat record baru.
+  // Memperbarui tanggapan pada catatan yang sudah ada, dan mengembalikan false kalau tidak ketemu
+  // supaya pilihan dari dialog tidak pernah menciptakan catatan baru secara tidak sengaja.
   Future<bool> updateOutcome(String id, ReminderOutcome outcome) async {
     final existing = _box.get(id);
     if (existing == null) return false;
@@ -55,8 +53,8 @@ class ReminderHistoryStore {
     return true;
   }
 
-  /// Fallback berbasis package + tanggal (level 1) untuk pemanggil lama.
-  /// Dialog kini memakai [updateOutcome] dengan id record yang ditampilkan.
+  // Cadangan untuk pemanggil lama berdasarkan nama paket dan tanggal level pertama,
+  // sedangkan dialog sekarang langsung memakai updateOutcome dengan ID catatan yang tampil.
   Future<bool> updateOutcomeForDate({
     required String packageName,
     required DateTime date,
@@ -68,6 +66,6 @@ class ReminderHistoryStore {
     );
   }
 
-  /// Untuk testing/dev reset. Jangan dipakai di jalur produksi.
+  // Khusus dipakai untuk mengosongkan data saat pengujian atau pengembangan, jangan dipakai pada alur produksi.
   Future<void> clear() => _box.clear();
 }

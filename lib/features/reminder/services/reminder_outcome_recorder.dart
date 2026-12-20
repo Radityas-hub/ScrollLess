@@ -3,22 +3,16 @@ import 'package:scrollless/features/reminder/services/reminder_history_store.dar
 
 typedef ReminderOutcomeHook = Future<void> Function(ReminderRecord updated);
 
-/// Mencatat pilihan pengguna pada dialog over-limit
-/// (`takenBreak` / `continued`) ke history reminder.
-///
-/// Bila [onRecorded] diberikan, hasil record yang diperbarui diteruskan ke
-/// modul lain (mis. pencatatan penalty Dev 3 saat `continued`) tanpa
-/// mencampur penyimpanan `Violation` secara langsung di sini.
+// Mencatat pilihan pengguna pada dialog batas waktu, baik Take a Break maupun Continue Anyway, ke riwayat pengingat.
+// Kalau callback onRecorded diberikan, catatan yang sudah diperbarui diteruskan ke modul lain,
+// misalnya pencatatan penalti saat pengguna memilih lanjut, tanpa mencampur penyimpanan Violation langsung di sini.
 class ReminderOutcomeRecorder {
   const ReminderOutcomeRecorder({this.onRecorded});
 
   final ReminderOutcomeHook? onRecorded;
 
-  /// false bila record yang dituju tidak ditemukan.
-  ///
-  /// Bila [recordId] diberikan, record itulah yang diubah (dipakai dialog
-  /// untuk reminder milestone mana pun). Tanpa [recordId], fallback ke ID
-  /// tanggal level 1 untuk pemanggil lama.
+  // Mengembalikan false kalau catatan yang dicari tidak ada.
+  // Apabila recordId disertakan, catatan itulah yang diubah; kalau tidak, kita kembali ke format ID level pertama untuk pemanggil lama.
   Future<bool> record({
     String? recordId,
     required String packageName,

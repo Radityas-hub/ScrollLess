@@ -9,8 +9,8 @@ class BackgroundTaskService {
       'scrollless-periodic-limit-check',
       backgroundLimitCheckTask,
       frequency: const Duration(minutes: 15),
-      // `keep` agar membuka aplikasi tidak menjadwal ulang dan menunda cek.
-      // Dengan `update`, setiap app start memindahkan jadwal 15 menit ke depan.
+      // Kita memilih kebijakan keep supaya membuka aplikasi tidak mengulang jadwal dan menunda pemeriksaan.
+      // Kalau memakai update, setiap kali aplikasi dibuka jadwalnya selalu mundur lima belas menit lagi.
       existingWorkPolicy: ExistingPeriodicWorkPolicy.keep,
     );
   }

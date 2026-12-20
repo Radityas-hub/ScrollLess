@@ -4,11 +4,9 @@ import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/features/reminder/providers/reminder_providers.dart';
 import 'package:scrollless/shared/widgets/permission_card.dart';
 
-/// Kartu izin notifikasi untuk layar onboarding (R7).
-///
-/// Hanya meminta/menampilkan status izin; tidak menyentuh evaluasi limit,
-/// history, atau penalty. Setelah permintaan gagal, tombol berubah menjadi
-/// "Open Settings" agar tidak menjadi jalan buntu saat izin ditolak permanen.
+// Kartu permintaan izin notifikasi yang ditampilkan pada halaman izin onboarding.
+// Kartu ini fokus mengecek dan meminta izin saja; kalau permintaan ditolak, tombol otomatis berubah
+// menjadi Open Settings supaya pengguna tidak buntu ketika izin ditolak permanen oleh sistem.
 class NotificationPermissionCard extends ConsumerStatefulWidget {
   const NotificationPermissionCard({super.key});
 

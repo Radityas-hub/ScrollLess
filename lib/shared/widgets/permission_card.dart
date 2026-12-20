@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:scrollless/core/theme/app_theme.dart';
 
-/// Kartu izin presentasional: ikon, judul, deskripsi, status, dan satu aksi.
-///
-/// Tidak meminta izin sendiri dan tidak menyimpan state. Pemanggil menentukan
-/// [granted], [busy], dan [onPressed] agar aturan tiap modul tetap di modulnya.
+// Kartu izin yang fokus mengurus tampilan saja, mulai dari ikon, judul, deskripsi, status, sampai tombol aksi.
+// Kartu ini sengaja tidak meminta izin sendiri dan tidak menyimpan state, karena semua logikanya ditentukan oleh pemanggilnya.
 class PermissionCard extends StatelessWidget {
   const PermissionCard({
     super.key,
@@ -26,7 +24,7 @@ class PermissionCard extends StatelessWidget {
   final String description;
   final bool granted;
 
-  /// Saat true, tombol dinonaktifkan (mis. izin sedang diminta).
+  // Kalau nilainya true, tombol dinonaktifkan sementara, misalnya saat proses permintaan izin sedang berjalan.
   final bool busy;
   final VoidCallback? onPressed;
   final String enableLabel;

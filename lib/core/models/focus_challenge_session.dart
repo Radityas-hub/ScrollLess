@@ -2,7 +2,7 @@ import 'package:hive_ce/hive.dart';
 
 part 'focus_challenge_session.g.dart';
 
-/// Catatan sesi Focus Challenge yang selesai dijalankan pengguna.
+// Model ini menyimpan catatan setiap sesi Focus Challenge yang berhasil diselesaikan oleh pengguna.
 @HiveType(typeId: 4)
 class FocusChallengeSession {
   const FocusChallengeSession({

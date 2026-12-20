@@ -7,12 +7,11 @@ import 'package:scrollless/core/repositories/usage_repository.dart';
 import 'package:scrollless/core/services/notification_service.dart';
 import 'package:scrollless/features/reminder/services/reminder_history_store.dart';
 
-/// Nama Box + key metadata reminder (lastChecked). Box untyped:
-/// hanya String ISO-8601, tanpa adapter.
+// Nama box dan kunci metadata pengingat untuk menyimpan waktu pemeriksaan terakhir sebagai teks tanggal ISO.
 const reminderMetaBoxName = 'reminder_meta';
 const lastCheckedKey = 'lastCheckedIso';
 
-/// Satu kandidat pengingat: rule yang terbukti terlampaui.
+// Satu kandidat pengingat untuk aplikasi yang durasi pemakaiannya sudah terbukti melewati batas harian.
 class PendingReminder {
   const PendingReminder({
     required this.packageName,
@@ -27,11 +26,8 @@ class PendingReminder {
   final int limitMinutes;
 }
 
-/// Fungsi murni: saring rule yang usage-nya MELEBIHI limit.
-///
-/// - Rule `enabled=false` dilewati.
-/// - Package tanpa snapshot dilewati.
-/// - Tepat sama dengan limit (`==`) bukan pelanggaran (strict `>`).
+// Fungsi murni ini menyaring aturan aplikasi yang durasi pemakaiannya sudah benar-benar melewati batas harian.
+// Aturan yang sedang dimatikan atau belum memiliki data pemakaian kita lewati, dan durasi yang tepat sama dengan batas belum dihitung melanggar.
 List<PendingReminder> findOverLimits({
   required List<LimitRule> rules,
   required List<UsageSnapshot> usage,
@@ -59,8 +55,7 @@ List<PendingReminder> findOverLimits({
   return pending;
 }
 
-/// Signature sama persis dengan `NotificationService.showLimitExceeded`
-/// agar tear-off-nya bisa jadi default.
+// Bentuk fungsi pengirim notifikasi yang disamakan persis dengan NotificationService.showLimitExceeded supaya bisa langsung dijadikan bawaan.
 typedef NotifyLimitExceeded = Future<void> Function({
   required int id,
   required String appName,
@@ -68,17 +63,11 @@ typedef NotifyLimitExceeded = Future<void> Function({
   required int limitMinutes,
 });
 
-/// Satu putaran background check.
-///
-/// - Baca via interface repository (komposisi concrete ada di dispatcher).
-/// - Record-before-notify: catat dulu ke store, BARU notify → aman di-run ulang.
-/// - Notif diulang setiap kelipatan limit tercapai (limit, 2x, 3x, ...) dalam
-///   satu hari; level tertinggi yang sudah dikirim dibaca dari history.
-/// - Kegagalan baca usage (mis. plugin tak tersedia di background isolate)
-///   = skip diam-diam, bukan error.
-/// - Bila izin notifikasi sedang mati, jangan catat reminder: pengguna tidak
-///   melihat apa pun, dan record akan menghalangi pengiriman saat izin
-///   dinyalakan kembali di hari yang sama.
+// Menjalankan satu putaran pemeriksaan batas harian di latar belakang.
+// Kita mencatat riwayat terlebih dahulu sebelum mengirim notifikasi supaya aman kalau dijalankan ulang,
+// lalu mengulang pengingat hanya pada kelipatan batas harian dalam satu hari.
+// Kalau izin notifikasi sedang dimatikan atau plugin gagal dibaca, kita tidak mencatat pengingat baru
+// supaya tidak menghalangi pengiriman saat izin dinyalakan lagi pada hari yang sama.
 Future<void> runBackgroundLimitCheck({
   required UsageRepository usageRepository,
   required LimitRuleRepository limitRuleRepository,
@@ -92,7 +81,7 @@ Future<void> runBackgroundLimitCheck({
   if (rules.isEmpty) return;
 
   if (!notificationsEnabled) {
-    // Tetap tandai pengecekan berjalan, tapi tanpa record "shown".
+    // Kita tetap mencatat bahwa pemeriksaan sudah berjalan, tetapi tanpa membuat catatan pengingat baru.
     final meta = await Hive.openBox(reminderMetaBoxName);
     await meta.put(lastCheckedKey, now.toIso8601String());
     return;
@@ -109,8 +98,8 @@ Future<void> runBackgroundLimitCheck({
   final sendNotification =
       notify ?? NotificationService.instance.showLimitExceeded;
   for (final pending in findOverLimits(rules: rules, usage: snapshots)) {
-    // Notif lagi setiap kelipatan limit tercapai: limit, 2x, 3x, dst.
-    // Contoh limit 30: level 1 saat >30, level 2 saat 60, level 3 saat 90.
+    // Notifikasi dikirim ulang hanya setiap kali kelipatan batas harian tercapai, misalnya pada batas tiga puluh menit,
+    // level pertama muncul setelah tiga puluh menit, level kedua di enam puluh menit, dan level ketiga di sembilan puluh menit.
     final level = pending.limitMinutes <= 0
         ? 1
         : pending.usageMinutes ~/ pending.limitMinutes;
@@ -137,8 +126,7 @@ Future<void> runBackgroundLimitCheck({
       ),
     );
     try {
-      // ID notifikasi berbeda per level; pengaman ganda anti-notif-berulang
-      // tetap dijamin record di atas.
+      // Setiap level memakai ID notifikasi berbeda sambil tetap dijaga catatan di atas supaya tidak mengirim ulang.
       await sendNotification(
         id: id.hashCode & 0x7fffffff,
         appName: pending.appName,
@@ -146,7 +134,7 @@ Future<void> runBackgroundLimitCheck({
         limitMinutes: pending.limitMinutes,
       );
     } catch (_) {
-      // Record sudah tersimpan → retry tidak akan spam.
+      // Catatan sudah tersimpan lebih dulu, jadi percobaan ulang berikutnya tidak akan memicu spam notifikasi.
     }
   }
 

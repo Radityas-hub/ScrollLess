@@ -9,10 +9,8 @@ import 'package:scrollless/features/punishment/providers/punishment_providers.da
 import 'package:scrollless/features/punishment/widgets/focus_timer_ring.dart';
 import 'package:scrollless/shared/assets.dart';
 
-/// Halaman Focus Challenge (timer hitung mundur + aktivitas mindful + riwayat).
-///
-/// Mendukung mode halaman penuh ([showAppBar] = true, dibuka dari Progress atau
-/// tombol CTA) maupun mode tab tersemat ([showAppBar] = false).
+// Halaman Focus Challenge yang menampilkan timer hitung mundur, pilihan aktivitas mindful, dan riwayat sesi.
+// Halaman ini bisa dipakai penuh dengan AppBar saat dibuka dari tombol, maupun tertanam langsung di tab Focus.
 class FocusChallengeScreen extends ConsumerWidget {
   const FocusChallengeScreen({this.showAppBar = true, super.key});
 

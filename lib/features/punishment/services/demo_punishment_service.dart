@@ -4,10 +4,8 @@ import 'package:scrollless/core/repositories/violation_repository.dart';
 import 'package:scrollless/features/punishment/services/focus_challenge_store.dart';
 import 'package:scrollless/features/punishment/services/penalty_service.dart';
 
-/// Layanan simulasi KHUSUS Demo Mode (Bab 9.1) untuk presentasi kelas.
-///
-/// Selalu dijalankan terhadap repository/store demo agar tidak mencampur data
-/// produksi pengguna.
+// Layanan simulasi khusus untuk mode demo saat presentasi.
+// Semua datanya selalu ditulis ke penyimpanan khusus demo supaya tidak mengganggu data asli pengguna.
 class DemoPunishmentService {
   const DemoPunishmentService({
     required this.violationRepository,

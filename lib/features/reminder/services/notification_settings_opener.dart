@@ -1,9 +1,7 @@
 import 'package:app_settings/app_settings.dart';
 
-/// Kontrak untuk membuka halaman Notification Settings aplikasi.
-///
-/// Dibuat sebagai interface agar kartu izin bisa dites tanpa memanggil
-/// plugin platform.
+// Kontrak untuk membuka halaman pengaturan notifikasi milik aplikasi.
+// Sengaja dipisahkan menjadi kelas abstrak supaya kartu izin bisa diuji tanpa harus memanggil plugin platform.
 abstract class NotificationSettingsOpener {
   Future<void> openNotificationSettings();
 }

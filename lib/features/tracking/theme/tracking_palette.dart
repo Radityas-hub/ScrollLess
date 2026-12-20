@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:scrollless/core/theme/app_theme.dart';
 
-// Helper warna dan format waktu buat modul tracking.
-// Warnanya ngambil langsung dari AppColors biar tetap selaras dengan modul lain.
+// Kumpulan bantuan warna dan pemformatan waktu khusus untuk modul tracking.
+// Semua warnanya langsung mengambil dari AppColors supaya tampilan tetap konsisten dengan modul lainnya.
 class TrackingPalette {
   const TrackingPalette._();
 

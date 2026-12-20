@@ -2,11 +2,9 @@ import 'package:scrollless/core/models/reminder_record.dart';
 import 'package:scrollless/core/models/violation.dart';
 import 'package:scrollless/core/repositories/violation_repository.dart';
 
-/// Aturan pemberian penalty points yang adil dan idempotent.
-///
-/// Pelanggaran pertama hanya berupa reminder. Penalty (+10 poin) baru dicatat
-/// ketika pengguna secara sadar memilih `Continue Anyway` ([ReminderOutcome.continued])
-/// atau saat pelanggaran terkonfirmasi tercatat dengan ID deterministik.
+// Aturan pemberian poin penalti yang adil dan aman terhadap pencatatan ganda.
+// Pelanggaran pertama hanya berupa pengingat biasa, sedangkan tambahan sepuluh poin baru dicatat
+// ketika pengguna secara sadar memilih Continue Anyway atau ketika pelanggaran lanjutan tercatat dengan ID yang sama.
 class PenaltyService {
   const PenaltyService(this._repository);
 
@@ -14,7 +12,7 @@ class PenaltyService {
 
   final ViolationRepository _repository;
 
-  /// ID deterministik agar satu record reminder tidak pernah memicu penalty ganda.
+  // Kita bentuk ID yang konsisten supaya satu catatan pengingat tidak pernah memicu penambahan poin dua kali.
   static String violationIdForRecord(String recordId) => 'penalty:$recordId';
 
   static int totalPoints(Iterable<Violation> violations) {
@@ -39,11 +37,9 @@ class PenaltyService {
         .toList(growable: false);
   }
 
-  /// Mencatat violation dari hasil pilihan dialog/overlay reminder.
-  ///
-  /// Mengembalikan [Violation] baru bila penalty benar-benar ditambahkan,
-  /// atau `null` bila outcome bukan `continued` atau violation untuk record
-  /// tersebut sudah pernah dicatat sebelumnya.
+  // Mencatat pelanggaran berdasarkan pilihan pengguna pada dialog atau overlay pengingat.
+  // Fungsi ini mengembalikan Violation baru apabila poin benar-benar ditambahkan, atau null kalau
+  // pilihannya bukan Continue Anyway maupun catatan tersebut sudah pernah diproses sebelumnya.
   Future<Violation?> recordFromReminderOutcome({
     required String recordId,
     required String packageName,
@@ -72,8 +68,8 @@ class PenaltyService {
     return violation;
   }
 
-  /// Mencatat pelanggaran terkonfirmasi secara langsung (mis. dari skenario demo
-  /// atau aturan pelanggaran lanjutan). Tetap idempotent berdasarkan [id].
+  // Mencatat pelanggaran terkonfirmasi secara langsung, misalnya dari skenario simulasi demo atau aturan lanjutan.
+  // Pencatatan tetap aman dari duplikasi berdasarkan ID pelanggaran yang diberikan.
   Future<Violation?> recordConfirmedViolation({
     required String id,
     required String packageName,

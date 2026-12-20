@@ -15,10 +15,8 @@ class _OnboardingSlideData {
   final String description;
 }
 
-/// Layar Onboarding 3 slide sesuai desain Figma:
-/// 1. Stop endless scrolling.
-/// 2. Track your screen time
-/// 3. Take breaks that actually help
+// Layar pengenalan awal yang terdiri dari tiga slide untuk menjelaskan cara kerja ScrollLess,
+// mulai dari mengurangi kebiasaan scrolling, memantau durasi layar, sampai mengajak istirahat sejenak.
 class OnboardingIntroScreen extends StatefulWidget {
   const OnboardingIntroScreen({required this.onComplete, super.key});
 

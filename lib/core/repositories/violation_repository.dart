@@ -1,9 +1,8 @@
 import 'package:scrollless/core/models/violation.dart';
 
-/// Kontrak penyimpanan pelanggaran berpoin (penalty) lintas feature.
-///
-/// Implementasi wajib idempotent terhadap [Violation.id] dan mengembalikan
-/// daftar terurut terbaru lebih dulu (`occurredAt` descending).
+// Kontrak penyimpanan pelanggaran berpoin yang dipakai bersama antar modul.
+// Setiap implementasi harus memastikan ID pelanggaran yang sama tidak disimpan ganda dan
+// daftarnya selalu dikembalikan dari waktu kejadian paling baru ke paling lama.
 abstract interface class ViolationRepository {
   Future<List<Violation>> getAll();
 

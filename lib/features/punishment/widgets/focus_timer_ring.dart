@@ -4,8 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/features/punishment/providers/focus_challenge_controller.dart';
 
-/// Cincin hitung mundur Focus Challenge selaras dengan kartu preview
-/// "Focus challenge 5:00" pada Onboarding 3 Figma.
+// Cincin hitung mundur untuk layar Focus Challenge yang tampilannya diselaraskan dengan kartu pratinjau di halaman pengenalan.
 class FocusTimerRing extends StatelessWidget {
   const FocusTimerRing({
     required this.formattedTime,

@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/features/onboarding/widgets/onboarding_background.dart';
 
-/// Splash Screen ScrollLess sesuai desain Figma: maskot di tengah,
-/// wordmark "ScrollLess", dan tagline "Scroll less. Live more.".
+// Halaman pembuka singkat yang menampilkan maskot di tengah layar beserta nama dan slogan ScrollLess.
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
 
@@ -46,8 +45,8 @@ class SplashScreen extends StatelessWidget {
   }
 }
 
-/// Menampilkan [SplashScreen] singkat saat aplikasi baru dibuka dengan transisi
-/// halus sebelum berpindah ke [child].
+// Pembungkus yang menampilkan SplashScreen sebentar saat aplikasi baru dibuka,
+// lalu melakukan transisi halus menuju halaman berikutnya.
 class SplashGate extends StatefulWidget {
   const SplashGate({
     required this.child,

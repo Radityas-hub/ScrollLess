@@ -7,8 +7,8 @@ import 'package:scrollless/features/punishment/services/penalty_service.dart';
 DateTime _dateOnly(DateTime value) =>
     DateTime(value.year, value.month, value.day);
 
-/// Menghitung streak harian, successful breaks, focus challenges, dan total
-/// penalty points dari data lokal secara murni dan deterministik.
+// Fungsi murni ini menghitung streak harian, jeda yang berhasil, sesi fokus, dan total poin penalti
+// langsung dari kumpulan data lokal secara konsisten.
 PunishmentSummary calculatePunishmentSummary({
   required List<Violation> violations,
   required List<ReminderRecord> reminders,

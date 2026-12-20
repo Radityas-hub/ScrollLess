@@ -1,5 +1,4 @@
-/// Ringkasan statistik gamifikasi & punishment yang dipakai bersama oleh
-/// tab Progress (Insights) dan nantinya Home Dashboard.
+// Ringkasan statistik gamifikasi dan penalti yang dipakai bersama oleh halaman Insights dan Dashboard utama.
 class PunishmentSummary {
   const PunishmentSummary({
     required this.currentStreakDays,

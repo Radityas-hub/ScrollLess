@@ -5,14 +5,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:scrollless/features/onboarding/providers/onboarding_providers.dart';
 import 'package:scrollless/features/onboarding/screens/onboarding_permissions_screen.dart';
 
-/// Layar onboarding dengan aksi Continue standar: simpan flag selesai.
-///
-/// StartupGate mendengarkan flag tersebut, jadi begitu [complete] selesai,
-/// layar otomatis berganti ke Home tanpa Navigator tambahan.
+// Pembungkus halaman izin onboarding dengan aksi Continue standar yang menyimpan status selesai.
+// Karena StartupGate mendengarkan perubahan status tersebut, begitu proses simpan selesai layar langsung
+// kembali ke rute awal yang otomatis menampilkan halaman Home.
 class OnboardingPermissionsFlow extends ConsumerWidget {
   const OnboardingPermissionsFlow({required this.usageAccessCard, super.key});
 
-  /// Slot kartu "Usage Access Permission" (Dev 1).
+  // Slot kartu izin Usage Access dari modul tracking.
   final Widget usageAccessCard;
 
   Future<void> _completeOnboarding(BuildContext context, WidgetRef ref) async {

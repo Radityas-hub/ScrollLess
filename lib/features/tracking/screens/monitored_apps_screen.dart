@@ -10,8 +10,8 @@ import 'package:scrollless/features/tracking/widgets/monitored_app_card.dart';
 import 'package:scrollless/shared/assets.dart';
 import 'package:scrollless/shared/widgets/tracked_app_logo.dart';
 
-// Halaman Monitored Apps (tab Apps — bagian Dev 1).
-// Bisa dipakai langsung sebagai tab (showAppBar=false) atau dibuka lewat Navigator.
+// Halaman Monitored Apps untuk tab kedua yang menampilkan daftar aplikasi yang sedang dipantau.
+// Layar ini bisa dipasang langsung sebagai tab maupun dibuka terpisah lewat Navigator.
 class MonitoredAppsScreen extends ConsumerStatefulWidget {
   const MonitoredAppsScreen({
     this.showAppBar = true,
@@ -72,7 +72,8 @@ class _MonitoredAppsScreenState extends ConsumerState<MonitoredAppsScreen> {
     );
   }
 
-  // MVP saat ini fokus ke Instagram & TikTok; sheet ini dipakai buat nyalain lagi app yang sempat di-pause.
+  // Untuk tahap awal ini kita fokus memantau Instagram dan TikTok terlebih dahulu,
+  // jadi lembaran ini membantu pengguna menyalakan kembali aplikasi yang sempat dijeda.
   void _showAddAppSheet(DailyTrackingSummary summary) {
     final pausedApps = summary.apps
         .where((app) => !app.enabled)

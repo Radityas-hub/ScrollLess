@@ -8,8 +8,8 @@ import 'package:scrollless/features/punishment/services/penalty_service.dart';
 import 'package:scrollless/features/punishment/widgets/penalty_history_card.dart';
 import 'package:scrollless/shared/assets.dart';
 
-/// Halaman penuh Punishment & Penalty History: ringkasan poin, aturan fair
-/// gamification, dan daftar kronologis seluruh pelanggaran terkonfirmasi.
+// Halaman lengkap riwayat penalti yang menampilkan total poin, penjelasan aturan gamifikasi yang adil,
+// dan daftar kronologis seluruh pelanggaran yang pernah tercatat.
 class PenaltyHistoryScreen extends ConsumerWidget {
   const PenaltyHistoryScreen({super.key});
 

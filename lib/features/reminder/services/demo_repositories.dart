@@ -3,11 +3,8 @@ import 'package:scrollless/core/models/usage_snapshot.dart';
 import 'package:scrollless/core/repositories/limit_rule_repository.dart';
 import 'package:scrollless/core/repositories/usage_repository.dart';
 
-/// Repository simulasi KHUSUS DEMO_MODE (`--dart-define=DEMO_MODE=true`).
-///
-/// Data kalengan (Instagram 32/30 menit), tidak pernah menyentuh plugin
-/// Android maupun Hive produksi. Dipakai HANYA lewat satu cabang komposisi
-/// di `callbackDispatcher` — dilarang meng-if demo di tempat lain.
+// Repository simulasi khusus untuk mode demo dengan data contoh Instagram tiga puluh dua dari tiga puluh menit.
+// Kelas ini tidak menyentuh plugin Android maupun penyimpanan asli, dan hanya dipakai di satu cabang komposisi dalam callbackDispatcher.
 class DemoUsageRepository implements UsageRepository {
   @override
   Future<bool> hasUsagePermission() async => true;
@@ -30,7 +27,7 @@ class DemoUsageRepository implements UsageRepository {
   }
 }
 
-/// Rule kalengan untuk demo: Instagram, limit 30 menit, enabled.
+// Aturan bawaan khusus mode demo untuk Instagram dengan batas tiga puluh menit dalam keadaan aktif.
 class DemoLimitRuleRepository implements LimitRuleRepository {
   static const demoRule = LimitRule(
     packageName: 'com.instagram.android',

@@ -17,13 +17,13 @@ import 'package:scrollless/features/tracking/theme/tracking_palette.dart';
 import 'package:scrollless/features/tracking/widgets/today_screen_time_card.dart';
 import 'package:scrollless/features/tracking/widgets/usage_permission_banner.dart';
 
-// Halaman Home Dashboard (tab 0 — bagian Dev 1).
-// Menampilkan sapaan harian, banner izin/maskot, ring screen time, kartu app,
-// shortcut Focus Challenge, dan ringkasan mini stats dari modul Dev 3.
+// Halaman utama Home Dashboard yang menjadi tab pertama aplikasi.
+// Di sini kita menampilkan sapaan harian, banner izin akses atau maskot, ring durasi layar,
+// kartu aplikasi, tombol Focus Challenge, dan ringkasan statistik harian dari modul Punishment.
 class TrackingScreen extends ConsumerStatefulWidget {
   const TrackingScreen({this.onStartFocusChallenge, super.key});
 
-  // Callback buat pindah ke tab Focus waktu dipakai di HomeScreen.
+  // Callback ini dipakai oleh HomeScreen supaya tombol Focus Challenge langsung pindah ke tab Focus.
   final VoidCallback? onStartFocusChallenge;
 
   @override
@@ -46,7 +46,8 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    // Otomatis segarkan data pas user balik dari Android Settings atau habis buka IG/TikTok.
+    // Setiap kali pengguna kembali dari pengaturan Android atau selesai membuka Instagram dan TikTok,
+    // kita langsung memuat ulang datanya supaya angka di layar selalu mengikuti kondisi terbaru.
     if (state == AppLifecycleState.resumed) {
       unawaited(_refresh());
     }
@@ -242,7 +243,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen>
   }
 }
 
-// Baris mini stats di bawah tombol Focus; datanya ngambil dari punishmentSummaryProvider (Dev 3).
+// Baris ringkasan statistik di bagian bawah Home yang mengambil data langsung dari punishmentSummaryProvider.
 class _DailyMiniStatsCard extends StatelessWidget {
   const _DailyMiniStatsCard({this.summary, this.onTapInsights});
 

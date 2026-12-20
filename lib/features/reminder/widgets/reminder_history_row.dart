@@ -5,7 +5,7 @@ import 'package:scrollless/core/models/reminder_record.dart';
 import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/shared/widgets/tracked_app_logo.dart';
 
-/// Satu baris snapshot reminder, dipakai kartu Insights dan layar kalender.
+// Satu baris tampilan riwayat pengingat yang dipakai bersama di kartu Insights dan halaman kalender.
 class ReminderHistoryRow extends StatelessWidget {
   const ReminderHistoryRow({
     required this.record,
@@ -15,7 +15,7 @@ class ReminderHistoryRow extends StatelessWidget {
 
   final ReminderRecord record;
 
-  /// Di kalender, tanggal sudah ada di header sehingga cukup jam.
+  // Pada halaman kalender, tanggalnya sudah tampil di bagian judul sehingga cukup menampilkan jam saja.
   final String? timestampLabel;
 
   @override
@@ -124,8 +124,7 @@ String formatReminderTimestamp(DateTime value) {
   return DateFormat('d MMM, HH:mm').format(value);
 }
 
-/// Warna titik di kalender: hijau untuk Taken Break, merah untuk Continued,
-/// abu untuk Reminder sent/Demo.
+// Warna titik penanda di kalender: hijau untuk Taken Break, merah untuk Continued Anyway, dan abu-abu untuk pengingat biasa atau simulasi demo.
 Color reminderOutcomeDotColor(ReminderOutcome outcome) {
   switch (outcome) {
     case ReminderOutcome.takenBreak:

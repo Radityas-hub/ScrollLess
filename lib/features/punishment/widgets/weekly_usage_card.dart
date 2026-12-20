@@ -6,7 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/features/punishment/services/weekly_usage_service.dart';
 
-/// Kartu "Weekly usage" (7 hari terakhir) sesuai desain Insights Figma.
+// Kartu grafik batang yang merangkum pemakaian tujuh hari terakhir beserta garis batas harian.
 class WeeklyUsageCard extends StatelessWidget {
   const WeeklyUsageCard({required this.weeklyUsage, this.onRetry, super.key});
 

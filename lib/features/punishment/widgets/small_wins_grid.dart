@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/features/punishment/models/punishment_summary.dart';
 
-/// Grid 2x2 "Your small wins" sesuai desain Figma Insights.
+// Grid dua kali dua yang menampilkan empat ringkasan pencapaian kecil pengguna di halaman Insights.
 class SmallWinsGrid extends StatelessWidget {
   const SmallWinsGrid({
     required this.summary,

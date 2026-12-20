@@ -5,7 +5,7 @@ import 'package:scrollless/core/repositories/limit_rule_repository.dart';
 import 'package:scrollless/core/repositories/usage_repository.dart';
 import 'package:scrollless/features/tracking/models/tracking_summary.dart';
 
-// Service utama modul tracking (Dev 1): gabungkan data usage Android dengan rule limit lokal.
+// Service utama modul tracking yang menggabungkan data pemakaian dari Android dengan aturan batas harian lokal.
 class AppUsageTrackingService {
   const AppUsageTrackingService({
     required this.usageRepository,
@@ -38,8 +38,8 @@ class AppUsageTrackingService {
     }
   }
 
-  // Kalau storage belum punya rule, kasih default 30 menit buat Instagram & TikTok
-  // supaya tampilan dashboard langsung kebaca dari awal.
+  // Kalau penyimpanan lokal belum memiliki aturan sama sekali, kita tetap mengembalikan batas bawaan
+  // tiga puluh menit untuk Instagram dan TikTok supaya tampilan dashboard langsung terisi sejak awal.
   Future<List<LimitRule>> getLimitRules() async {
     final storedRules = await limitRuleRepository.getAll();
     final storedByPackage = <String, LimitRule>{
@@ -102,7 +102,7 @@ class AppUsageTrackingService {
     return updated;
   }
 
-  // Skip query ke UsageStats kalau izin belum aktif biar aman dari error permission.
+  // Kita langsung melewati permintaan ke UsageStats kalau izinnya belum aktif supaya tidak menimbulkan error izin di perangkat.
   Future<Map<String, UsageSnapshot>> getTodayUsageMap({DateTime? now}) async {
     final hasPermission = await usageRepository.hasUsagePermission();
     if (!hasPermission) {

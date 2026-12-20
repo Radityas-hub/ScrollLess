@@ -3,8 +3,7 @@ import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/features/reminder/services/overlay_monitor.dart';
 import 'package:scrollless/shared/widgets/section_card.dart';
 
-/// Kartu pengaturan overlay #20 di tab Reminder: izin, toggle monitor,
-/// dan panduan whitelist MIUI.
+// Kartu pengaturan overlay di halaman Pengaturan yang mencakup status izin, sakelar pemantau, dan panduan khusus perangkat MIUI.
 class OverlaySettingsCard extends StatefulWidget {
   const OverlaySettingsCard({super.key});
 

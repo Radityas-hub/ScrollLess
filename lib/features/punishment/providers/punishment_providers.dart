@@ -13,13 +13,12 @@ import 'package:scrollless/features/punishment/services/weekly_usage_service.dar
 import 'package:scrollless/features/reminder/providers/reminder_providers.dart';
 import 'package:scrollless/features/tracking/providers/tracking_providers.dart';
 
-/// Sumber waktu yang dapat di-override pada unit/widget test.
+// Sumber waktu saat ini yang bisa kita ganti dengan waktu tetap ketika menjalankan pengujian unit atau widget.
 final punishmentNowProvider = Provider<DateTime Function()>(
   (ref) => DateTime.now,
 );
 
-/// Kontrak penyimpanan violation (memakai box terpisah pada DEMO_MODE agar
-/// data simulasi tidak mencampur data produksi).
+// Penyimpanan pelanggaran memakai nama box terpisah saat mode demo aktif supaya data simulasi tidak bercampur dengan data asli.
 final violationRepositoryProvider = Provider<ViolationRepository>(
   (ref) => const HiveViolationRepository(
     boxName: AppConfig.demoMode
@@ -32,7 +31,7 @@ final penaltyServiceProvider = Provider<PenaltyService>(
   (ref) => PenaltyService(ref.watch(violationRepositoryProvider)),
 );
 
-/// Store sesi Focus Challenge yang selesai (box terpisah pada DEMO_MODE).
+// Penyimpanan sesi Focus Challenge yang selesai, juga memakai box terpisah saat mode demo.
 final focusChallengeStoreProvider = FutureProvider<FocusChallengeStore>(
   (ref) => FocusChallengeStore.open(
     boxName: AppConfig.demoMode
@@ -41,12 +40,12 @@ final focusChallengeStoreProvider = FutureProvider<FocusChallengeStore>(
   ),
 );
 
-/// Daftar pelanggaran berpoin terurut terbaru lebih dulu.
+// Daftar pelanggaran berpoin yang sudah diurutkan dari waktu paling baru ke paling lama.
 final violationListProvider = FutureProvider<List<Violation>>((ref) {
   return ref.watch(violationRepositoryProvider).getAll();
 });
 
-/// Daftar sesi Focus Challenge yang selesai terurut terbaru lebih dulu.
+// Daftar sesi Focus Challenge yang sudah selesai diurutkan dari yang terbaru.
 final focusChallengeListProvider = FutureProvider<List<FocusChallengeSession>>((
   ref,
 ) async {
@@ -54,7 +53,7 @@ final focusChallengeListProvider = FutureProvider<List<FocusChallengeSession>>((
   return store.listDesc(includeDemo: AppConfig.demoMode);
 });
 
-/// Ringkasan pemakaian 7 hari terakhir untuk kartu Weekly Usage di Insights.
+// Ringkasan pemakaian tujuh hari terakhir untuk kartu grafik mingguan di halaman Insights.
 final weeklyUsageProvider = FutureProvider<WeeklyUsageSummary>((ref) async {
   ref.watch(limitRulesProvider);
   final service = WeeklyUsageService(
@@ -64,10 +63,8 @@ final weeklyUsageProvider = FutureProvider<WeeklyUsageSummary>((ref) async {
   return service.loadLast7Days(now: ref.watch(punishmentNowProvider)());
 });
 
-/// Ringkasan statistik gamifikasi (streak, breaks, focus challenges, penalty).
-///
-/// Dirancang agar dapat dikonsumsi langsung oleh tab Progress (Insights)
-/// maupun Home Dashboard (Dev 1).
+// Ringkasan statistik gamifikasi meliputi streak harian, jeda berhasil, tantangan fokus, dan poin penalti
+// yang langsung dipakai oleh halaman Insights dan baris statistik di Home Dashboard.
 final punishmentSummaryProvider = FutureProvider<PunishmentSummary>((
   ref,
 ) async {

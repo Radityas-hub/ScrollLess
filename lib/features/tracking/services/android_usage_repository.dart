@@ -3,13 +3,10 @@ import 'package:scrollless/core/models/usage_snapshot.dart';
 import 'package:scrollless/core/repositories/usage_repository.dart';
 import 'package:usage_stats/usage_stats.dart';
 
-/// Agregasi waktu foreground dari event UsageStats (resume/pause).
-///
-/// `queryAndAggregateUsageStats` memakai bucket `INTERVAL_BEST` yang tidak
-/// dipotong ke rentang query, sehingga angkanya bisa jauh lebih besar dari
-/// Digital Wellbeing (terukur 47 menit vs 25 menit pada perangkat uji).
-/// Menghitung dari event menghasilkan angka yang sama dengan Digital
-/// Wellbeing.
+// Kita menghitung total waktu penggunaan foreground langsung dari urutan event resume dan pause UsageStats.
+// Metode queryAndAggregateUsageStats memakai bucket INTERVAL_BEST yang tidak terpotong ke rentang waktu,
+// sehingga angkanya sering jauh lebih tinggi daripada Digital Wellbeing di perangkat uji,
+// sedangkan menghitung dari event menghasilkan durasi yang sama persis dengan Digital Wellbeing.
 List<UsageSnapshot> aggregateForegroundEvents({
   required List<EventUsageInfo> events,
   required DateTime end,
@@ -29,10 +26,9 @@ List<UsageSnapshot> aggregateForegroundEvents({
       case '1': // ACTIVITY_RESUMED / MOVE_TO_FOREGROUND
         resumedAt[packageName] = timestamp;
       case '2': // ACTIVITY_PAUSED / MOVE_TO_BACKGROUND
-        // ACTIVITY_STOPPED sengaja diabaikan: satu paket bisa punya beberapa
-        // activity, dan STOPPED salah satunya bukan berarti paket keluar dari
-        // foreground. Terverifikasi di perangkat: memakainya memotong durasi
-        // hampir separuh (12.1 vs 25.3 menit).
+        // Event ACTIVITY_STOPPED sengaja tidak kita hitung karena satu aplikasi bisa memiliki
+        // beberapa activity sekaligus, sehingga satu activity berhenti bukan berarti aplikasinya keluar dari layar.
+        // Waktu diuji langsung di ponsel, memasukkan event ini sempat memotong durasi hampir setengahnya.
         final started = resumedAt.remove(packageName);
         if (started != null && timestamp > started) {
           totals[packageName] =
@@ -41,7 +37,7 @@ List<UsageSnapshot> aggregateForegroundEvents({
     }
   }
 
-  // Paket yang belum menerima pause sampai akhir rentang tetap dihitung.
+  // Kalau sampai akhir rentang pemeriksaan aplikasinya belum menerima event pause, durasinya tetap kita hitung sampai waktu akhir.
   resumedAt.forEach((packageName, started) {
     if (endMs > started) {
       totals[packageName] = (totals[packageName] ?? 0) + (endMs - started);

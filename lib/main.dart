@@ -7,7 +7,7 @@ import 'package:scrollless/core/bootstrap/app_bootstrap.dart';
 import 'package:scrollless/features/reminder/services/overlay_monitor.dart';
 import 'package:scrollless/overlay_dialog_main.dart' show runOverlayDialog;
 
-/// Entry point overlay #20: dipanggil OverlayDialogActivity.
+// Titik masuk terpisah khusus untuk dialog overlay yang dipanggil oleh OverlayDialogActivity di sisi Android.
 @pragma('vm:entry-point')
 Future<void> overlayDialogMain() => runOverlayDialog();
 

@@ -82,8 +82,7 @@ class FocusChallengeState {
   }
 }
 
-/// Mengelola state timer hitung mundur Focus Challenge serta menyimpan sesi
-/// yang selesai ke [FocusChallengeStore].
+// Controller ini mengelola status timer hitung mundur Focus Challenge serta menyimpan sesi yang selesai ke FocusChallengeStore.
 class FocusChallengeController extends Notifier<FocusChallengeState> {
   Timer? _timer;
 
@@ -172,8 +171,7 @@ class FocusChallengeController extends Notifier<FocusChallengeState> {
     await _finishSession();
   }
 
-  /// Menyelesaikan sesi saat ini (berguna untuk pengujian deterministik maupun
-  /// alur simulasi cepat di Demo Mode).
+  // Menyelesaikan sesi yang sedang berjalan secara langsung, berguna untuk pengujian terukur maupun simulasi cepat di mode demo.
   Future<void> completeNow() async {
     if (state.status != FocusChallengeStatus.running &&
         state.status != FocusChallengeStatus.paused) {

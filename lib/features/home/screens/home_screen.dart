@@ -13,8 +13,8 @@ import 'package:scrollless/features/reminder/widgets/limit_reached_dialog.dart';
 import 'package:scrollless/features/tracking/screens/monitored_apps_screen.dart';
 import 'package:scrollless/features/tracking/screens/tracking_screen.dart';
 
-// Shell navigasi utama 4 tab (Home, Apps, Focus, Insights).
-// Juga mendengarkan tap notifikasi & dialog over-limit saat aplikasi kembali aktif.
+// Kerangka navigasi utama yang memegang empat tab yaitu Home, Apps, Focus, dan Insights.
+// Layar ini juga ikut mendengarkan ketukan notifikasi dan memeriksa dialog batas waktu ketika aplikasi kembali aktif.
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
@@ -33,7 +33,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     NotificationService.instance.tappedPayload.addListener(
       _handleNotificationTap,
     );
-    // Payload dari cold start sudah terisi sebelum widget dibangun.
+    // Ketika aplikasi baru dibuka dari kondisi mati, data payload sudah terisi sebelum tampilan selesai dibangun.
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => _handleNotificationTap(),
     );
@@ -45,8 +45,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      // Segarkan history bila record/outcome ditulis saat app di background
-      // (WorkManager atau overlay #20).
+      // Kita muat ulang daftar riwayat setiap kali aplikasi kembali dibuka kalau ada catatan baru
+      // yang sempat ditulis dari proses latar belakang atau dari overlay di atas aplikasi lain.
       ref.invalidate(historyListProvider);
       _maybeShowLimitDialog();
     }
@@ -56,9 +56,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     final payload = NotificationService.instance.tappedPayload.value;
     if (payload == null) return;
 
-    // Kosongkan agar tap yang sama tidak memindahkan tab berulang kali.
+    // Kosongkan lagi nilainya supaya ketukan notifikasi yang sama tidak memindahkan tab berulang kali.
     NotificationService.instance.tappedPayload.value = null;
-    // Pindah ke tab Insights (index 3) yang menampilkan Reminder History.
+    // Langsung arahkan ke tab Insights pada indeks ketiga tempat daftar riwayat pengingat berada.
     ref.read(navigationIndexProvider.notifier).select(3);
   }
 
@@ -99,7 +99,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
         ),
       );
     } catch (_) {
-      // Hive belum siap (mis. widget test) — abaikan.
+      // Kalau Hive memang belum siap, misalnya ketika sedang menjalankan pengujian widget, kita lewati saja dengan aman.
     } finally {
       _checkingLimitDialog = false;
     }

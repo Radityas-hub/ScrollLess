@@ -3,10 +3,8 @@ import 'package:scrollless/core/theme/app_theme.dart';
 import 'package:scrollless/shared/assets.dart';
 import 'package:scrollless/shared/widgets/tracked_app_logo.dart';
 
-/// Dialog over-limit (R5). Dumb widget: hanya menerima data dan callback.
-///
-/// Tidak membaca store, tidak mengirim notifikasi, tidak menulis history.
-/// Dalam [isPreview] mode, tombol hanya menutup dialog.
+// Dialog peringatan ketika batas pemakaian harian tercapai yang hanya menerima data dan callback aksi.
+// Dialog ini tidak langsung menulis penyimpanan atau mengirim notifikasi, dan pada mode pratinjau tombolnya hanya menutup jendela.
 class LimitReachedDialog extends StatelessWidget {
   const LimitReachedDialog({
     super.key,

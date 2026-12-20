@@ -1,12 +1,8 @@
 import 'package:scrollless/core/models/reminder_record.dart';
 
-/// Mencari reminder hari ini yang sudah terkirim tetapi belum dipilih
-/// pengguna (`outcome` masih `shown`).
-///
-/// `records` diharapkan terurut terbaru-dulu (lihat `listDesc`). Hanya record
-/// terbaru per aplikasi hari ini yang dipertimbangkan, sehingga record
-/// milestone lama yang sudah digantikan record lebih baru tidak memunculkan
-/// dialog basi. Record aplikasi lain menyusul pada resume berikutnya.
+// Mencari catatan pengingat hari ini yang sudah dikirim tetapi belum mendapat pilihan dari pengguna.
+// Daftar catatan diharapkan sudah terurut dari yang terbaru dan kita hanya memeriksa catatan paling baru
+// untuk setiap aplikasi supaya catatan lama yang sudah tergantikan tidak memunculkan dialog yang sudah lewat.
 ReminderRecord? pendingOutcomeRecord({
   required List<ReminderRecord> records,
   required DateTime now,
